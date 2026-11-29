@@ -1,388 +1,892 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <link rel="icon" href="Logo.png" type="image/png" />
-  <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#0B4F9A" />
-  <title>058online</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #071b3e;
-      --surface: rgba(255, 255, 255, 0.08);
-      --surface-strong: rgba(255, 255, 255, 0.14);
-      --accent: #ffd200;
-      --text: #f6f7ff;
-      --muted: #b9c4e0;
-      --shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="icon" href="Logo.png" type="image/png" />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#0B4F9A" />
+    <title>058online</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #071b3e;
+            --surface: rgba(255, 255, 255, 0.08);
+            --surface-strong: rgba(255, 255, 255, 0.14);
+            --accent: #ffd200;
+            --text: #f6f7ff;
+            --muted: #b9c4e0;
+            --shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { min-height: 100%; background: radial-gradient(circle at top, #0e5bbf 0%, #071b3e 52%, #020814 100%); color: var(--text); scroll-behavior: smooth; }
-    body { display: grid; place-items: center; padding: 24px 16px 120px; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-    .app-shell { width: min(100%, 760px); display: grid; gap: 22px; }
+        html, body {
+            min-height: 100%;
+            background: radial-gradient(circle at top, #0e5bbf 0%, #071b3e 52%, #020814 100%);
+            color: var(--text);
+            scroll-behavior: smooth;
+        }
 
-    #sponsoren, #contact, #doneren, #webshop { scroll-margin-top: 20px; }
+        body {
+            display: grid;
+            place-items: center;
+            padding: 24px 16px 120px;
+        }
 
-    .hero { padding: 28px 28px 26px; border-radius: 32px; background: linear-gradient(180deg, rgba(11, 79, 154, 0.95), rgba(4, 20, 54, 0.92)); box-shadow: var(--shadow); border: 1px solid rgba(255, 255, 255, 0.08); }
-    .hero h1 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.03; letter-spacing: -0.04em; }
-    .hero p { margin-top: 16px; color: var(--muted); font-size: 1rem; line-height: 1.8; }
-    .app-logo { width: 150px; height: auto; margin-bottom: 16px; border-radius: 12px; display: block; }
-    
-    .cards { display: grid; gap: 18px; }
-    .card { border-radius: 28px; background: var(--surface); padding: 22px; backdrop-filter: blur(18px); border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.02); }
-    .card strong { display: block; margin-bottom: 10px; font-size: 1rem; color: var(--accent); letter-spacing: 0.05em; text-transform: uppercase; }
-    .card h2 { font-size: 1.4rem; margin-bottom: 10px; line-height: 1.2; }
-    .card p { color: var(--muted); line-height: 1.75; }
+        .app-shell {
+            width: min(100%, 760px);
+            display: grid;
+            gap: 22px;
+        }
 
-    .card.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
-    .tile { border-radius: 24px; padding: 18px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255,255,255,0.08); min-height: 130px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; position: relative; }
-    .video-tile { grid-column: span 2; height: 250px; padding: 0; }
-    .video-tile iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
-    
-    .section-title { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 18px; }
-    .section-title h2 { font-size: 1.55rem; margin: 0; }
-    
-    .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-    .video-card { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; overflow: hidden; text-decoration: none; color: inherit; transition: transform 0.2s ease, box-shadow 0.2s ease; display: grid; gap: 12px; cursor: pointer; text-align: left; }
-    .video-card:hover { transform: translateY(-3px); box-shadow: 0 18px 45px rgba(0, 0, 0, 0.18); }
-    .thumbnail-wrapper { position: relative; width: 100%; height: 138px; overflow: hidden; }
-    .thumbnail-wrapper img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s ease; }
-    
-    .play-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.1); transition: background 0.3s ease; }
-    .play-icon { width: 60px; height: 42px; border-radius: 12px; background: #ff0000; display: flex; align-items: center; justify-content: center; padding-left: 4px; box-shadow: 0 6px 20px rgba(0,0,0,0.4); }
-    .play-icon svg { width: 20px; height: 20px; fill: #ffffff; }
-    .video-card-content { padding: 16px; display: grid; gap: 10px; }
-    .video-status { margin-top: 12px; color: var(--muted); font-size: 0.95rem; }
+        #sponsoren, #contact, #doneren, #webshop {
+            scroll-margin-top: 20px;
+        }
 
-    .video-modal { position: fixed; inset: 0; background: rgba(4, 20, 54, 0.9); backdrop-filter: blur(8px); z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
-    .video-modal.active { opacity: 1; pointer-events: auto; }
-    .video-modal-wrapper { position: relative; width: 100%; max-width: 800px; }
-    .video-modal-content { position: relative; width: 100%; padding-top: 56.25%; background: #000; border-radius: 16px; overflow: hidden; box-shadow: 0 24px 70px rgba(0,0,0,0.6); border: 1px solid rgba(255, 255, 255, 0.1); }
-    .video-modal-content iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
-    .close-modal { position: absolute; top: -45px; right: 0; background: none; border: none; color: #fff; font-size: 2.5rem; cursor: pointer; line-height: 1; transition: color 0.2s; }
-    .close-modal:hover { color: var(--accent); }
+        .hero {
+            padding: 28px 28px 26px;
+            border-radius: 32px;
+            background: linear-gradient(180deg, rgba(11, 79, 154, 0.95), rgba(4, 20, 54, 0.92));
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
 
-    /* Overige componenten */
-    .shop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; margin-top: 15px; }
-    .shop-item { background: rgba(255, 255, 255, 0.05); padding: 16px; border-radius: 16px; text-align: center; border: 1px solid rgba(255,255,255,0.08); }
-    .shop-item img { width: 100%; border-radius: 8px; margin-bottom: 12px; object-fit: cover; }
-    .shop-item h3 { font-size: 1.1rem; margin-bottom: 5px; color: var(--text); }
-    .shop-item p { color: var(--accent); font-weight: bold; margin-bottom: 10px; }
-    .shop-btn { display: block; background: var(--accent); color: #071b3e; padding: 10px; border-radius: 12px; text-decoration: none; font-weight: bold; transition: opacity 0.2s; border: none; cursor: pointer; }
-    .shop-btn:hover { opacity: 0.9; }
+            .hero h1 {
+                font-size: clamp(2rem, 4vw, 3.2rem);
+                line-height: 1.03;
+                letter-spacing: -0.04em;
+            }
 
-    .sponsor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 16px; align-items: center; }
-    .sponsor-logo { width: 100%; height: auto; border-radius: 12px; background: rgba(255, 255, 255, 0.05); padding: 10px; border: 1px solid rgba(255, 255, 255, 0.1); transition: transform 0.2s; }
-    .sponsor-logo:hover { transform: scale(1.05); }
+            .hero p {
+                margin-top: 16px;
+                color: var(--muted);
+                font-size: 1rem;
+                line-height: 1.8;
+            }
 
-    .contact-form { display: grid; gap: 12px; }
-    .contact-form input, .contact-form textarea { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); padding: 14px; border-radius: 16px; color: var(--text); font-family: inherit; }
-    .contact-form button { background: var(--accent); color: #071b3e; font-weight: 700; border: none; padding: 14px; border-radius: 16px; cursor: pointer; transition: opacity 0.2s; }
-    
-    /* Vaste Doneren knop */
-    .donate-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #ff4757; color: #fff; font-weight: 700; text-decoration: none; padding: 14px 24px; border-radius: 16px; margin-top: 15px; transition: transform 0.2s; white-space: nowrap; }
-    .donate-btn:hover { transform: scale(1.02); }
-    .donate-btn svg { width: 20px; height: 20px; fill: currentColor; flex-shrink: 0; }
+        .app-logo {
+            width: 150px;
+            height: auto;
+            margin-bottom: 16px;
+            border-radius: 12px;
+            display: block;
+        }
 
-    /* Navigatie (5 items) */
-    .bottom-nav { position: fixed; inset: auto 14px 14px; left: 50%; transform: translateX(-50%); width: min(100%, 560px); border-radius: 28px; background: rgba(4, 22, 64, 0.96); backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.08); box-shadow: var(--shadow); padding: 12px 16px; z-index: 20; }
-    .bottom-nav nav { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
-    .nav-item { display: grid; gap: 6px; place-items: center; color: var(--muted); text-decoration: none; font-size: 0.70rem; padding: 5px 0; transition: color 0.2s ease, transform 0.2s ease; }
-    .nav-item:hover, .nav-item.active { color: var(--text); transform: translateY(-1px); }
-    .nav-item svg { width: 22px; height: 22px; fill: currentColor; }
+        .cards {
+            display: grid;
+            gap: 18px;
+        }
 
-    .whatsapp-float { position: fixed; width: 56px; height: 56px; bottom: 90px; right: 20px; background-color: #25d366; color: #FFF; border-radius: 50px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.3); z-index: 100; text-decoration: none; transition: transform 0.3s ease; }
-    .whatsapp-icon { width: 32px; height: 32px; fill: currentColor; }
+        .card {
+            border-radius: 28px;
+            background: var(--surface);
+            padding: 22px;
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.02);
+        }
 
-    /* PWA Installatie Banners */
-    .install-banner { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%); background: var(--accent); color: #071b3e; padding: 14px 24px; border-radius: 50px; box-shadow: var(--shadow); display: none; z-index: 1000; font-weight: 700; text-align: center; width: max-content; cursor: pointer; transition: transform 0.2s; }
-    .ios-install-banner { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%); width: 90%; max-width: 380px; background: #1a2a4a; backdrop-filter: blur(18px); color: var(--text); padding: 16px; border-radius: 24px; border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: var(--shadow); z-index: 99999; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; display: none; flex-direction: column; gap: 12px; }
-    .ios-install-banner.show { display: flex !important; }
-    .ios-install-banner-content { display: flex; align-items: flex-start; gap: 12px; text-align: left; }
-    .ios-install-banner-text { flex: 1; }
-    .ios-install-banner-text p { margin: 0; line-height: 1.4; }
-    .ios-install-banner-btn { background: var(--accent); color: #071b3e; border: none; padding: 10px 0; border-radius: 12px; cursor: pointer; font-weight: bold; width: 100%; font-size: 14px; text-align: center; transition: opacity 0.2s; }
+            .card strong {
+                display: block;
+                margin-bottom: 10px;
+                font-size: 1rem;
+                color: var(--accent);
+                letter-spacing: 0.05em;
+                text-transform: uppercase;
+            }
 
-    @media (min-width: 800px) {
-      .app-shell { width: min(100%, 1200px); }
-      .video-tile { height: 480px; }
-      .bottom-nav { width: 700px; bottom: 24px; padding: 16px 24px; }
-      .hero { padding: 40px; text-align: center; }
-      .app-logo { margin: 0 auto 24px auto; }
-      .whatsapp-float { bottom: 40px; right: 40px; }
-      .install-banner, .ios-install-banner { bottom: 110px; }
-    }
-  </style>
+            .card h2 {
+                font-size: 1.4rem;
+                margin-bottom: 10px;
+                line-height: 1.2;
+            }
+
+            .card p {
+                color: var(--muted);
+                line-height: 1.75;
+            }
+
+            .card.grid {
+                display: grid;
+                gap: 16px;
+                grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            }
+
+        .tile {
+            border-radius: 24px;
+            padding: 18px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            min-height: 130px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .video-tile {
+            grid-column: span 2;
+            height: 250px;
+            padding: 0;
+        }
+
+            .video-tile iframe {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+            }
+
+        .section-title {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+            .section-title h2 {
+                font-size: 1.55rem;
+                margin: 0;
+            }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .video-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 24px;
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: grid;
+            gap: 12px;
+            cursor: pointer;
+            text-align: left;
+        }
+
+            .video-card:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 18px 45px rgba(0, 0, 0, 0.18);
+            }
+
+        .thumbnail-wrapper {
+            position: relative;
+            width: 100%;
+            height: 138px;
+            overflow: hidden;
+        }
+
+            .thumbnail-wrapper img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+                transition: transform 0.3s ease;
+            }
+
+        .play-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.1);
+            transition: background 0.3s ease;
+        }
+
+        .play-icon {
+            width: 60px;
+            height: 42px;
+            border-radius: 12px;
+            background: #ff0000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-left: 4px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+        }
+
+            .play-icon svg {
+                width: 20px;
+                height: 20px;
+                fill: #ffffff;
+            }
+
+        .video-card-content {
+            padding: 16px;
+            display: grid;
+            gap: 10px;
+        }
+
+        .video-status {
+            margin-top: 12px;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .video-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 20, 54, 0.9);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+            .video-modal.active {
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+        .video-modal-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .video-modal-content {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%;
+            background: #000;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 24px 70px rgba(0,0,0,0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+            .video-modal-content iframe {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                border: none;
+            }
+
+        .close-modal {
+            position: absolute;
+            top: -45px;
+            right: 0;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 2.5rem;
+            cursor: pointer;
+            line-height: 1;
+            transition: color 0.2s;
+        }
+
+            .close-modal:hover {
+                color: var(--accent);
+            }
+
+        /* Overige componenten */
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 16px;
+            margin-top: 15px;
+        }
+
+        .shop-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 16px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+            .shop-item img {
+                width: 100%;
+                border-radius: 8px;
+                margin-bottom: 12px;
+                object-fit: cover;
+            }
+
+            .shop-item h3 {
+                font-size: 1.1rem;
+                margin-bottom: 5px;
+                color: var(--text);
+            }
+
+            .shop-item p {
+                color: var(--accent);
+                font-weight: bold;
+                margin-bottom: 10px;
+            }
+
+        .shop-btn {
+            display: block;
+            background: var(--accent);
+            color: #071b3e;
+            padding: 10px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: opacity 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+            .shop-btn:hover {
+                opacity: 0.9;
+            }
+
+        .sponsor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            align-items: center;
+            justify-items: center;
+        }
+
+            .sponsor-grid a {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 100%;
+            }
+
+        .sponsor-logo {
+            width: 100%;
+            max-width: 190px;
+            height: auto;
+            border-radius: 12px;
+            display: block;
+            transition: transform 0.2s ease;
+        }
+
+        .sponsor-logo-pets {
+            max-width: 245px;
+        }
+
+        .sponsor-logo-058 {
+            max-width: 135px;
+        }
+
+        .sponsor-logo:hover {
+            transform: scale(1.05);
+        }
+
+        .contact-form {
+            display: grid;
+            gap: 12px;
+        }
+
+            .contact-form input, .contact-form textarea {
+                background: rgba(255, 255, 255, 0.05);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                padding: 14px;
+                border-radius: 16px;
+                color: var(--text);
+                font-family: inherit;
+            }
+
+            .contact-form button {
+                background: var(--accent);
+                color: #071b3e;
+                font-weight: 700;
+                border: none;
+                padding: 14px;
+                border-radius: 16px;
+                cursor: pointer;
+                transition: opacity 0.2s;
+            }
+
+        /* Vaste Doneren knop */
+        .donate-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: #ff4757;
+            color: #fff;
+            font-weight: 700;
+            text-decoration: none;
+            padding: 14px 24px;
+            border-radius: 16px;
+            margin-top: 15px;
+            transition: transform 0.2s;
+            white-space: nowrap;
+        }
+
+            .donate-btn:hover {
+                transform: scale(1.02);
+            }
+
+            .donate-btn svg {
+                width: 20px;
+                height: 20px;
+                fill: currentColor;
+                flex-shrink: 0;
+            }
+
+        /* Navigatie (5 items) */
+        .bottom-nav {
+            position: fixed;
+            inset: auto 14px 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(100%, 560px);
+            border-radius: 28px;
+            background: rgba(4, 22, 64, 0.96);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: var(--shadow);
+            padding: 12px 16px;
+            z-index: 20;
+        }
+
+            .bottom-nav nav {
+                display: grid;
+                grid-template-columns: repeat(5, 1fr);
+                gap: 5px;
+            }
+
+        .nav-item {
+            display: grid;
+            gap: 6px;
+            place-items: center;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.70rem;
+            padding: 5px 0;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+            .nav-item:hover, .nav-item.active {
+                color: var(--text);
+                transform: translateY(-1px);
+            }
+
+            .nav-item svg {
+                width: 22px;
+                height: 22px;
+                fill: currentColor;
+            }
+
+        .whatsapp-float {
+            position: fixed;
+            width: 56px;
+            height: 56px;
+            bottom: 90px;
+            right: 20px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            z-index: 100;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .whatsapp-icon {
+            width: 32px;
+            height: 32px;
+            fill: currentColor;
+        }
+
+        /* PWA Installatie Banners */
+        .install-banner {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent);
+            color: #071b3e;
+            padding: 14px 24px;
+            border-radius: 50px;
+            box-shadow: var(--shadow);
+            display: none;
+            z-index: 1000;
+            font-weight: 700;
+            text-align: center;
+            width: max-content;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .ios-install-banner {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 380px;
+            background: #1a2a4a;
+            backdrop-filter: blur(18px);
+            color: var(--text);
+            padding: 16px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: var(--shadow);
+            z-index: 99999;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+            .ios-install-banner.show {
+                display: flex !important;
+            }
+
+        .ios-install-banner-content {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            text-align: left;
+        }
+
+        .ios-install-banner-text {
+            flex: 1;
+        }
+
+            .ios-install-banner-text p {
+                margin: 0;
+                line-height: 1.4;
+            }
+
+        .ios-install-banner-btn {
+            background: var(--accent);
+            color: #071b3e;
+            border: none;
+            padding: 10px 0;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            font-size: 14px;
+            text-align: center;
+            transition: opacity 0.2s;
+        }
+
+        @media (min-width: 800px) {
+            .app-shell {
+                width: min(100%, 1200px);
+            }
+
+            .video-tile {
+                height: 480px;
+            }
+
+            .bottom-nav {
+                width: 700px;
+                bottom: 24px;
+                padding: 16px 24px;
+            }
+
+            .hero {
+                padding: 40px;
+                text-align: center;
+            }
+
+            .app-logo {
+                margin: 0 auto 24px auto;
+            }
+
+            .whatsapp-float {
+                bottom: 40px;
+                right: 40px;
+            }
+
+            .install-banner, .ios-install-banner {
+                bottom: 110px;
+            }
+        }
+    </style>
 </head>
 <body>
 
-  <div class="app-shell">
-    <section class="hero">
-      <img src="Logo.png" alt="058online Logo" class="app-logo">
-      <p>Bekijk onze nieuwste video's en blijf op de hoogte van al onze items.</p>
-    </section>
+    <div class="app-shell">
+        <section class="hero">
+            <img src="Logo.png" alt="058online Logo" class="app-logo">
+            <p>Bekijk onze nieuwste video's en blijf op de hoogte van al onze items.</p>
+        </section>
 
-    <section class="cards">
-      
-      <!-- Promo Video bovenaan -->
-      <article class="card grid">
-        <div class="tile video-tile">
-          <iframe src="https://www.youtube.com/embed/qCw9S3FhgJ8?si=SYHK9ig6f3Mg_xGs" frameborder="0" allowfullscreen></iframe>
-        </div>
-      </article>
+        <section class="cards">
 
-      <!-- Vlietzone Oproep direct daaronder -->
-      <article class="card" id="oproep-vlietzone">
-          <strong>Doe mee aan Vlietzone de film!</strong>
-        <h2></h2>
-        <p style="margin-bottom: 12px;">
-            Eind 2026 starten de opnames van speelfilm Vlietzone in Leeuwarden en omgeving — en iedereen kan meedoen, ook zonder ervaring.
-        </p>
-        <p style="margin-bottom: 16px;">
-            Van acteren en figureren tot techniek, decor, grime, catering of ondersteuning op de set: alle hulp is welkom.        
-            Word jij onderdeel van Vlietzone?
+            <!-- Promo Video bovenaan -->
+            <article class="card grid">
+                <div class="tile video-tile">
+                    <iframe src="https://www.youtube.com/embed/qCw9S3FhgJ8?si=SYHK9ig6f3Mg_xGs" frameborder="0" allowfullscreen></iframe>
+                </div>
+            </article>
 
-            Samen maken we een film waarin talent, samenwerking en plezier centraal staan. Wil jij onderdeel worden van Vlietzone?
-        </p>
-        <p style="margin-bottom: 16px; color: var(--accent); font-weight: bold;">
-        </p>
-        <a href="https://www.verskil.nl/vlietzone-de-film" target="_blank" rel="noopener noreferrer" class="shop-btn" style="text-align: center; display: block;">
-            Meld je direct aan
-        </a>
-      </article>
+            <!-- Vlietzone Oproep direct daaronder -->
+            <article class="card" id="oproep-vlietzone">
+                <strong>Doe mee aan Vlietzone de film!</strong>
+                <h2></h2>
+                <p style="margin-bottom: 12px;">
+                    Eind 2026 starten de opnames van speelfilm Vlietzone in Leeuwarden en omgeving — en iedereen kan meedoen, ook zonder ervaring.
+                </p>
+                <p style="margin-bottom: 16px;">
+                    Van acteren en figureren tot techniek, decor, grime, catering of ondersteuning op de set: alle hulp is welkom.
+                    Word jij onderdeel van Vlietzone?
 
-      <section id="videos" class="card">
-        <div class="section-title">
-          <div>
-            <strong>Video's</strong>
-            <h2>Onze laatste items</h2>
-          </div>
-        </div>
-        <div id="video-list" class="video-grid"></div>
-        <div id="video-status" class="video-status">Video’s worden geladen...</div>
-      </section>
+                    Samen maken we een film waarin talent, samenwerking en plezier centraal staan. Wil jij onderdeel worden van Vlietzone?
+                </p>
+                <p style="margin-bottom: 16px; color: var(--accent); font-weight: bold;">
+                </p>
+                <a href="https://www.verskil.nl/vlietzone-de-film" target="_blank" rel="noopener noreferrer" class="shop-btn" style="text-align: center; display: block;">
+                    Meld je direct aan
+                </a>
+            </article>
 
-      <article class="card" id="webshop">
-        <strong>Shop</strong>
-        <h2></h2>
-        <p>Support 058online in stijl! Scoor ons exclusieve T-shirt en steun direct onze redactie.</p>
-        
-        <div class="shop-grid">
-          <div class="shop-item">
-            <img src="merchandise/t-shirt-voorkant-high.webp" alt="T-shirt">
-            <h3></h3>
-            <p></p>
-            <a href="https://www.franabliss.nl/c-7594242/058-online/" class="shop-btn" target="_blank" rel="noopener noreferrer">bestellen</a>
-          </div>
-        </div>
-      </article>
+            <section id="videos" class="card">
+                <div class="section-title">
+                    <div>
+                        <strong>Video's</strong>
+                        <h2>Onze laatste items</h2>
+                    </div>
+                </div>
+                <div id="video-list" class="video-grid"></div>
+                <div id="video-status" class="video-status">Video’s worden geladen...</div>
+            </section>
 
-      <article class="card" id="doneren">
-        <strong>Steun 058online</strong>
-        <h2></h2>
-        <p>Waardeer je onze content? Met een kleine bijdrage help je ons platform draaiende te houden.</p>
-        <a href="https://www.ing.nl/payreq/m/4UKhr9jOrEtFTDJCe0sorFHs7rakmMdl" target="_blank" class="donate-btn">
-          <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-          Doe een donatie
-        </a>
-      </article>
+            <article class="card" id="webshop">
+                <strong>Shop</strong>
+                <h2></h2>
+                <p>Support 058online in stijl! Scoor ons exclusieve T-shirt en steun direct onze redactie.</p>
 
-      <article class="card" id="sponsoren">
-        <strong>Maak 058online mede mogelijk!</strong>
-        <p style="margin-bottom: 20px;">Wij werken samen met geweldige partners en staan altijd open voor nieuwe samenwerkingen. Neem gerust contact met ons op om de mogelijkheden te bespreken.</p>
-        <div class="sponsor-grid">
-          <a href="https://detrilker.nl/" target="_blank" rel="noopener noreferrer">
-            <img src="Sponsoren/De_Trilker.webp" alt="Sponsor 1" class="sponsor-logo">
-          </a>
-          <a href="https://www.facebook.com/kaashandelvandijk" target="_blank" rel="noopener noreferrer">
-            <img src="Sponsoren/Van_Dijk_Kaashandel.webp" alt="Sponsor 2" class="sponsor-logo">
-          </a>
-          <a href="https://petsenco.nl/item/deleeuwerik/" target="_blank" rel="noopener noreferrer">
-            <img src="Sponsoren/Pets_en_Co_de_Leeuwerik.webp" alt="Sponsor 3" class="sponsor-logo">
-          </a>
-        </div>
-      </article>
+                <div class="shop-grid">
+                    <div class="shop-item">
+                        <img src="merchandise/t-shirt-voorkant-high.webp" alt="T-shirt">
+                        <h3></h3>
+                        <p></p>
+                        <a href="https://www.franabliss.nl/c-7594242/058-online/" class="shop-btn" target="_blank" rel="noopener noreferrer">bestellen</a>
+                    </div>
+                </div>
+            </article>
 
-      <article class="card" id="contact">
-        <strong>Contact</strong>
-        <p style="margin-bottom: 20px;">Stuur je vragen, tips of feedback rechtstreeks naar onze redactie.</p>
-        <form action="https://formspree.io/f/xredvdoz" method="POST" class="contact-form">
-          <input type="text" name="name" placeholder="Je naam" required>
-          <input type="email" name="email" placeholder="Je e-mailadres" required>
-          <textarea name="message" placeholder="Je bericht" rows="4" required></textarea>
-          <button type="submit">Versturen</button>
-        </form>
-      </article>
-    </section>
-  </div>
+            <article class="card" id="doneren">
+                <strong>Steun 058online</strong>
+                <h2></h2>
+                <p>Waardeer je onze content? Met een kleine bijdrage help je ons platform draaiende te houden.</p>
+                <a href="https://www.ing.nl/payreq/m/4UKhr9jOrEtFTDJCe0sorFHs7rakmMdl" target="_blank" class="donate-btn">
+                    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
+                    Doe een donatie
+                </a>
+            </article>
 
-  <div class="bottom-nav">
-    <nav>
-      <a class="nav-item active" href="#">
-        <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
-        Home
-      </a>
-      <a class="nav-item" href="#videos">
-        <svg viewBox="0 0 24 24"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zm10 5l-5 3V8l5 3z"/></svg>
-        Video's
-      </a>
-      <a class="nav-item" href="#webshop">
-        <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0 0 20 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
-        Shop
-      </a>
-      <a class="nav-item" href="#sponsoren">
-        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-        Sponsoren
-      </a>
-      <a class="nav-item" href="#contact">
-        <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
-        Contact
-      </a>
-    </nav>
-  </div>
+            <article class="card" id="sponsoren">
+                <strong>Maak 058online mede mogelijk!</strong>
+                <p style="margin-bottom: 20px;">Wij werken samen met geweldige partners en staan altijd open voor nieuwe samenwerkingen. Neem gerust contact met ons op om de mogelijkheden te bespreken.</p>
+                <div class="sponsor-grid">
+                    <a href="https://detrilker.nl/" target="_blank" rel="noopener noreferrer">
+                        <img src="Sponsoren/De_Trilker.webp" alt="De Trilker" class="sponsor-logo">
+                    </a>
+                    <a href="https://www.facebook.com/kaashandelvandijk" target="_blank" rel="noopener noreferrer">
+                        <img src="Sponsoren/Van_Dijk_Kaashandel.webp" alt="Van Dijk Kaashandel" class="sponsor-logo">
+                    </a>
+                    <a href="https://petsenco.nl/item/deleeuwerik/" target="_blank" rel="noopener noreferrer">
+                        <img src="Sponsoren/Pets_en_Co_de_Leeuwerik.webp" alt="Pets & Co de Leeuwerik" class="sponsor-logo sponsor-logo-pets">
+                    </a>
+                    <a href="https://058digital.nl/" target="_blank" rel="noopener noreferrer">
+                        <img src="Sponsoren/058%20Digital%20Logo.png" alt="058 Digital" class="sponsor-logo sponsor-logo-058">
+                    </a>
+                </div>
+            </article>
 
-  <a href="https://wa.me/31619939460?text=Hallo%20redactie!" class="whatsapp-float" target="_blank" rel="noopener noreferrer">
-    <svg class="whatsapp-icon" viewBox="0 0 24 24">
-      <path d="M12.031 0C5.383 0 0 5.383 0 12.031c0 2.623.833 5.068 2.308 7.07L.678 24l5.054-1.625A11.94 11.94 0 0012.031 24c6.648 0 12.031-5.383 12.031-12.031C24.062 5.383 18.679 0 12.031 0zm0 22.012c-2.152 0-4.17-.55-5.932-1.523l-.425-.252-3.418 1.098 1.12-3.333-.276-.438A9.97 9.97 0 012.02 12.031c0-5.541 4.508-10.05 10.011-10.05 5.502 0 10.01 4.509 10.01 10.05 0 5.54-4.508 10.011-10.01 10.011zm5.494-7.513c-.301-.151-1.782-.879-2.058-.98-.276-.1-.477-.151-.678.151-.201.302-.778.98-.954 1.181-.176.202-.352.227-.653.076-.301-.151-1.272-.469-2.423-1.494-.897-.801-1.503-1.791-1.679-2.092-.176-.301-.019-.464.131-.614.136-.136.301-.352.452-.528.151-.176.201-.302.301-.503.1-.202.05-.378-.025-.529-.076-.151-.678-1.633-.929-2.235-.245-.589-.494-.509-.678-.518-.176-.008-.377-.008-.578-.008-.2 0-.527.076-.803.378-.276.302-1.054 1.03-1.054 2.513 0 1.483 1.08 2.915 1.23 3.116.151.202 2.124 3.243 5.143 4.545.718.31 1.278.495 1.714.633.721.23 1.378.197 1.896.12.583-.087 1.782-.729 2.033-1.433.251-.703.251-1.306.176-1.433-.076-.126-.277-.202-.578-.353z"/>
-    </svg>
-  </a>
-
-  <div id="video-modal" class="video-modal">
-    <div class="video-modal-wrapper">
-      <button id="close-modal" class="close-modal" aria-label="Sluit video">&times;</button>
-      <div class="video-modal-content">
-        <iframe id="modal-iframe" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-      </div>
+            <article class="card" id="contact">
+                <strong>Contact</strong>
+                <p style="margin-bottom: 20px;">Stuur je vragen, tips of feedback rechtstreeks naar onze redactie.</p>
+                <form action="https://formspree.io/f/xredvdoz" method="POST" class="contact-form">
+                    <input type="text" name="name" placeholder="Je naam" required>
+                    <input type="email" name="email" placeholder="Je e-mailadres" required>
+                    <textarea name="message" placeholder="Je bericht" rows="4" required></textarea>
+                    <button type="submit">Versturen</button>
+                </form>
+            </article>
+        </section>
     </div>
-  </div>
 
-  <div id="android-install-banner" class="install-banner">Installeer 058online als App</div>
-
-  <div id="ios-install-banner" class="ios-install-banner">
-    <div class="ios-install-banner-content">
-        <div style="font-size: 24px; padding-top: 4px;">📲</div>
-        <div id="ios-banner-text" class="ios-install-banner-text"></div>
+    <div class="bottom-nav">
+        <nav>
+            <a class="nav-item active" href="#">
+                <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" /></svg>
+                Home
+            </a>
+            <a class="nav-item" href="#videos">
+                <svg viewBox="0 0 24 24"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zm10 5l-5 3V8l5 3z" /></svg>
+                Video's
+            </a>
+            <a class="nav-item" href="#webshop">
+                <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0 0 20 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z" /></svg>
+                Shop
+            </a>
+            <a class="nav-item" href="#sponsoren">
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
+                Sponsoren
+            </a>
+            <a class="nav-item" href="#contact">
+                <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" /></svg>
+                Contact
+            </a>
+        </nav>
     </div>
-    <button id="close-ios-banner" class="ios-install-banner-btn">Begrepen</button>
-  </div>
 
-  <script>
-    // --- YouTube Functionaliteit ---
-    const YOUTUBE_API_KEY = 'AIzaSyCZx5wTUj_i7pq0Q3XYbFlTGEG0Y4qIC9Y';
-    const YOUTUBE_CHANNEL_ID = 'UCHVdIoiGJXXUrUM0HtP4_ZQ';
+    <a href="https://wa.me/31619939460?text=Hallo%20redactie!" class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+        <svg class="whatsapp-icon" viewBox="0 0 24 24">
+            <path d="M12.031 0C5.383 0 0 5.383 0 12.031c0 2.623.833 5.068 2.308 7.07L.678 24l5.054-1.625A11.94 11.94 0 0012.031 24c6.648 0 12.031-5.383 12.031-12.031C24.062 5.383 18.679 0 12.031 0zm0 22.012c-2.152 0-4.17-.55-5.932-1.523l-.425-.252-3.418 1.098 1.12-3.333-.276-.438A9.97 9.97 0 012.02 12.031c0-5.541 4.508-10.05 10.011-10.05 5.502 0 10.01 4.509 10.01 10.05 0 5.54-4.508 10.011-10.01 10.011zm5.494-7.513c-.301-.151-1.782-.879-2.058-.98-.276-.1-.477-.151-.678.151-.201.302-.778.98-.954 1.181-.176.202-.352.227-.653.076-.301-.151-1.272-.469-2.423-1.494-.897-.801-1.503-1.791-1.679-2.092-.176-.301-.019-.464.131-.614.136-.136.301-.352.452-.528.151-.176.201-.302.301-.503.1-.202.05-.378-.025-.529-.076-.151-.678-1.633-.929-2.235-.245-.589-.494-.509-.678-.518-.176-.008-.377-.008-.578-.008-.2 0-.527.076-.803.378-.276.302-1.054 1.03-1.054 2.513 0 1.483 1.08 2.915 1.23 3.116.151.202 2.124 3.243 5.143 4.545.718.31 1.278.495 1.714.633.721.23 1.378.197 1.896.12.583-.087 1.782-.729 2.033-1.433.251-.703.251-1.306.176-1.433-.076-.126-.277-.202-.578-.353z" />
+        </svg>
+    </a>
 
-    async function getUploadPlaylistId(channelId) {
-      const url = `https://www.googleapis.com/youtube/v3/channels?part=contentDetails&id=${channelId}&key=${YOUTUBE_API_KEY}`;
-      const response = await fetch(url);
-      const data = await response.json();
-      return data.items?.[0]?.contentDetails?.relatedPlaylists?.uploads;
-    }
-
-    async function loadYoutubeVideos() {
-      const videoList = document.getElementById('video-list');
-      const videoStatus = document.getElementById('video-status');
-      try {
-        const playlistId = await getUploadPlaylistId(YOUTUBE_CHANNEL_ID);
-        const apiUrl = `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=8&playlistId=${playlistId}&key=${YOUTUBE_API_KEY}`;
-        const response = await fetch(apiUrl);
-        const data = await response.json();
-
-        if (!data.items?.length) { videoStatus.textContent = 'Geen video’s beschikbaar.'; return; }
-
-        videoList.innerHTML = data.items.map(item => {
-          const snippet = item.snippet;
-          const videoId = snippet.resourceId.videoId;
-          const thumbnail = snippet.thumbnails?.high?.url;
-          return `
-            <div class="video-card" data-video-id="${videoId}">
-              <div class="thumbnail-wrapper">
-                <img src="${thumbnail}" alt="${snippet.title}" loading="lazy" />
-                <div class="play-overlay"><div class="play-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
-              </div>
-              <div class="video-card-content"><h3>${snippet.title}</h3></div>
+    <div id="video-modal" class="video-modal">
+        <div class="video-modal-wrapper">
+            <button id="close-modal" class="close-modal" aria-label="Sluit video">×</button>
+            <div class="video-modal-content">
+                <iframe id="modal-iframe" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
-          `;
-        }).join('');
+        </div>
+    </div>
 
-        videoList.querySelectorAll('.video-card').forEach(card => {
-          card.addEventListener('click', function() {
-            document.getElementById('modal-iframe').src = `https://www.youtube.com/embed/${this.dataset.videoId}?autoplay=1`;
-            document.getElementById('video-modal').classList.add('active');
-          });
-        });
-        videoStatus.textContent = '';
-      } catch (e) { videoStatus.textContent = 'Kon video’s niet laden.'; }
-    }
-    loadYoutubeVideos();
+    <div id="android-install-banner" class="install-banner">Installeer 058online als App</div>
 
-    // Modals & Nav sluiten
-    const videoModal = document.getElementById('video-modal');
-    function closeVideo() { document.getElementById('modal-iframe').src = ''; videoModal.classList.remove('active'); }
-    document.getElementById('close-modal').addEventListener('click', closeVideo);
-    videoModal.addEventListener('click', (e) => { if (e.target === videoModal) closeVideo(); });
+    <div id="ios-install-banner" class="ios-install-banner">
+        <div class="ios-install-banner-content">
+            <div style="font-size: 24px; padding-top: 4px;">📲</div>
+            <div id="ios-banner-text" class="ios-install-banner-text"></div>
+        </div>
+        <button id="close-ios-banner" class="ios-install-banner-btn">Begrepen</button>
+    </div>
 
-    // --- PWA Installatie Logica ---
-    let deferredPrompt;
-    const androidBanner = document.getElementById('android-install-banner');
-    const iosBanner = document.getElementById('ios-install-banner');
-    const iosBannerText = document.getElementById('ios-banner-text');
-    
-    // Check of de site al als app geïnstalleerd is
-    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    <script>
+        // --- YouTube Functionaliteit ---
+        const YOUTUBE_API_KEY = 'AIzaSyCZx5wTUj_i7pq0Q3XYbFlTGEG0Y4qIC9Y';
+        const YOUTUBE_CHANNEL_ID = 'UCHVdIoiGJXXUrUM0HtP4_ZQ';
 
-    if (!isStandalone) {
-      // 1. Android Installatie
-      window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        deferredPrompt = e;
-        androidBanner.style.display = 'block';
-      });
-      androidBanner.addEventListener('click', () => {
-        if (deferredPrompt) { deferredPrompt.prompt(); androidBanner.style.display = 'none'; }
-      });
+        async function getUploadPlaylistId(channelId) {
+            const url = `https://www.googleapis.com/youtube/v3/channels?part=contentDetails&id=${channelId}&key=${YOUTUBE_API_KEY}`;
+            const response = await fetch(url);
+            const data = await response.json();
+            return data.items?.[0]?.contentDetails?.relatedPlaylists?.uploads;
+        }
 
-      // 2. iOS Installatie
-      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-      const isChromeOnIOS = /CriOS|Chrome/.test(navigator.userAgent) && isIOS;
-      const isSafari = /Safari/.test(navigator.userAgent) && !/Chrome|CriOS|FxiOS|EdgiOS|OPiOS/.test(navigator.userAgent);
+        async function loadYoutubeVideos() {
+            const videoList = document.getElementById('video-list');
+            const videoStatus = document.getElementById('video-status');
+            try {
+                const playlistId = await getUploadPlaylistId(YOUTUBE_CHANNEL_ID);
+                const apiUrl = `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=8&playlistId=${playlistId}&key=${YOUTUBE_API_KEY}`;
+                const response = await fetch(apiUrl);
+                const data = await response.json();
 
-      if (isIOS && !localStorage.getItem('ios-pwa-dismissed')) {
-          if (isSafari) {
-              iosBannerText.innerHTML = `
-                  <p style="font-weight: 600; font-size: 15px; margin-bottom: 4px; color: var(--accent);">Installeer 058online als App</p>
-                  <p style="font-size: 13px; color: var(--text);">
-                      Tik op het <strong>Deel-icoon</strong> 
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: text-bottom; margin: 0 2px;"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><polyline points="16 6 12 2 8 6"></polyline><line x1="12" y1="2" x2="12" y2="15"></line></svg>
-                      <br>en kies <strong>'Toon meer' &gt; 'Zet op beginscherm'</strong>.
-                  </p>`;
-              setTimeout(() => { iosBanner.classList.add('show'); }, 1000);
-          } 
-          else if (isChromeOnIOS) {
-              iosBannerText.innerHTML = `
-                  <p style="font-weight: 600; font-size: 15px; margin-bottom: 4px; color: var(--accent);">Open in Safari</p>
-                  <p style="font-size: 13px; color: var(--text);">
-                      Gebruik Safari om 058online als App te installeren.
-                  </p>`;
-              setTimeout(() => { iosBanner.classList.add('show'); }, 1000);
-          }
-      }
+                if (!data.items?.length) { videoStatus.textContent = 'Geen video’s beschikbaar.'; return; }
 
-      // Banner sluiten via de "Begrepen" knop
-      document.getElementById('close-ios-banner').addEventListener('click', () => {
-        iosBanner.classList.remove('show');
-        localStorage.setItem('ios-pwa-dismissed', 'true');
-      });
-    }
+                videoList.innerHTML = data.items.map(item => {
+                    const snippet = item.snippet;
+                    const videoId = snippet.resourceId.videoId;
+                    const thumbnail = snippet.thumbnails?.high?.url;
+                    return `
+                <div class="video-card" data-video-id="${videoId}">
+                  <div class="thumbnail-wrapper">
+                    <img src="${thumbnail}" alt="${snippet.title}" loading="lazy" />
+                    <div class="play-overlay"><div class="play-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+                  </div>
+                  <div class="video-card-content"><h3>${snippet.title}</h3></div>
+                </div>
+              `;
+                }).join('');
 
-    // Registreer Service Worker
-    if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('/sw.js').catch(err => console.log('SW registratie mislukt:', err));
-    }
-  </script>
+                videoList.querySelectorAll('.video-card').forEach(card => {
+                    card.addEventListener('click', function () {
+                        document.getElementById('modal-iframe').src = `https://www.youtube.com/embed/${this.dataset.videoId}?autoplay=1`;
+                        document.getElementById('video-modal').classList.add('active');
+                    });
+                });
+                videoStatus.textContent = '';
+            } catch (e) { videoStatus.textContent = 'Kon video’s niet laden.'; }
+        }
+        loadYoutubeVideos();
+
+        // Modals & Nav sluiten
+        const videoModal = document.getElementById('video-modal');
+        function closeVideo() { document.getElementById('modal-iframe').src = ''; videoModal.classList.remove('active'); }
+        document.getElementById('close-modal').addEventListener('click', closeVideo);
+        videoModal.addEventListener('click', (e) => { if (e.target === videoModal) closeVideo(); });
+
+        // --- PWA Installatie Logica ---
+        let deferredPrompt;
+        const androidBanner = document.getElementById('android-install-banner');
+        const iosBanner = document.getElementById('ios-install-banner');
+        const iosBannerText = document.getElementById('ios-banner-text');
+
+        // Check of de site al als app geïnstalleerd is
+        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+        if (!isStandalone) {
+            // 1. Android Installatie
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPrompt = e;
+                androidBanner.style.display = 'block';
+            });
+            androidBanner.addEventListener('click', () => {
+                if (deferredPrompt) { deferredPrompt.prompt(); androidBanner.style.display = 'none'; }
+            });
+
+            // 2. iOS Installatie
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+            const isChromeOnIOS = /CriOS|Chrome/.test(navigator.userAgent) && isIOS;
+            const isSafari = /Safari/.test(navigator.userAgent) && !/Chrome|CriOS|FxiOS|EdgiOS|OPiOS/.test(navigator.userAgent);
+
+            if (isIOS && !localStorage.getItem('ios-pwa-dismissed')) {
+                if (isSafari) {
+                    iosBannerText.innerHTML = `
+                      <p style="font-weight: 600; font-size: 15px; margin-bottom: 4px; color: var(--accent);">Installeer 058online als App</p>
+                      <p style="font-size: 13px; color: var(--text);">
+                          Tik op het <strong>Deel-icoon</strong>
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: text-bottom; margin: 0 2px;"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><polyline points="16 6 12 2 8 6"></polyline><line x1="12" y1="2" x2="12" y2="15"></line></svg>
+                          <br>en kies <strong>'Toon meer' > 'Zet op beginscherm'</strong>.
+                      </p>`;
+                    setTimeout(() => { iosBanner.classList.add('show'); }, 1000);
+                }
+                else if (isChromeOnIOS) {
+                    iosBannerText.innerHTML = `
+                      <p style="font-weight: 600; font-size: 15px; margin-bottom: 4px; color: var(--accent);">Open in Safari</p>
+                      <p style="font-size: 13px; color: var(--text);">
+                          Gebruik Safari om 058online als App te installeren.
+                      </p>`;
+                    setTimeout(() => { iosBanner.classList.add('show'); }, 1000);
+                }
+            }
+
+            // Banner sluiten via de "Begrepen" knop
+            document.getElementById('close-ios-banner').addEventListener('click', () => {
+                iosBanner.classList.remove('show');
+                localStorage.setItem('ios-pwa-dismissed', 'true');
+            });
+        }
+
+        // Registreer Service Worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js').catch(err => console.log('SW registratie mislukt:', err));
+        }
+    </script>
 </body>
 </html>
