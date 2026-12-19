@@ -1188,18 +1188,21 @@
 
         .bottom-nav {
             position: fixed;
-            left: 10px;
-            right: 10px;
-            bottom: calc(10px + env(safe-area-inset-bottom));
+            left: 0;
+            right: 0;
+            bottom: 0;
             transform: none;
-            width: auto;
-            max-width: 540px;
-            margin: 0 auto;
-            border-radius: 18px;
+            width: 100%;
+            max-width: none;
+            margin: 0;
+            border-radius: 0;
             background: var(--bottom-nav-bg);
-            border: 1px solid var(--border);
-            box-shadow: var(--shadow);
-            padding: 6px 8px;
+            border-top: 1px solid var(--border);
+            border-left: none;
+            border-right: none;
+            border-bottom: none;
+            box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.25);
+            padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
             z-index: 40;
         }
 
@@ -1207,6 +1210,8 @@
                 display: grid;
                 grid-template-columns: repeat(5, 1fr);
                 gap: 2px;
+                max-width: 540px;
+                margin: 0 auto;
             }
 
         .nav-item {
@@ -1240,7 +1245,7 @@
         .whatsapp-float {
             position: fixed;
             right: 16px;
-            bottom: calc(82px + env(safe-area-inset-bottom));
+            bottom: calc(74px + env(safe-area-inset-bottom));
             width: 52px;
             height: 52px;
             border-radius: 999px;
