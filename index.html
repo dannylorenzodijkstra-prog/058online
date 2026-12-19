@@ -73,6 +73,7 @@
             top: 0;
             z-index: 60;
             margin: 0 -14px;
+            padding-top: env(safe-area-inset-top);
             background: rgba(11, 18, 32, 0.96);
             border-bottom: 1px solid var(--border);
         }
@@ -188,7 +189,7 @@
 
         section[id],
         article[id] {
-            scroll-margin-top: 86px;
+            scroll-margin-top: calc(86px + env(safe-area-inset-top));
         }
 
         .hero {
@@ -236,28 +237,6 @@
             .btn-gold:hover {
                 background: var(--accent-hover);
                 transform: translateY(-1px);
-            }
-
-        .btn-outline {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 11px 18px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.04);
-            color: var(--text);
-            border: 1px solid var(--border);
-            font-weight: 600;
-            font-size: 0.9rem;
-            text-decoration: none;
-            cursor: pointer;
-            transition: border-color 0.15s ease, background-color 0.15s ease;
-        }
-
-            .btn-outline:hover {
-                border-color: var(--border-gold);
-                background: rgba(255, 255, 255, 0.08);
             }
 
         .tag-pill {
@@ -313,17 +292,14 @@
             flex-direction: column;
         }
 
+        .promo-card {
+            order: -1;
+        }
+
         .spotlight-meta {
             padding: 16px 20px 20px;
             display: grid;
             gap: 8px;
-        }
-
-        .spotlight-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 6px;
         }
 
         .video-frame {
@@ -691,6 +667,10 @@
                 grid-template-columns: 1.1fr 0.9fr;
             }
 
+            .promo-card {
+                order: 0;
+            }
+
             .whatsapp-float {
                 right: 28px;
                 bottom: 28px;
@@ -709,7 +689,7 @@
                 </span>
             </a>
 
-            <span class="header-badge">Leeuwarden · PWA</span>
+            <span class="header-badge">Leeuwarden</span>
 
             <nav class="desktop-nav" aria-label="Hoofdnavigatie">
                 <a href="#" class="active">Home</a>
@@ -745,10 +725,6 @@
                     <div class="spotlight-meta">
                         <h2 id="featured-title">Nieuwste item wordt geladen...</h2>
                         <p id="featured-sub" style="color: var(--muted); font-size: 0.9rem;">Schuift automatisch door zodra er een nieuwe video op YouTube staat.</p>
-                        <div class="spotlight-actions">
-                            <button type="button" id="featured-modal-btn" class="btn-gold">Open in speler</button>
-                            <a id="featured-yt-link" href="https://www.youtube.com/channel/UCHVdIoiGJXXUrUM0HtP4_ZQ" target="_blank" rel="noopener noreferrer" class="btn-outline">Bekijk op YouTube</a>
-                        </div>
                     </div>
                 </article>
 
@@ -873,8 +849,6 @@
             const featuredIframe = document.getElementById("featured-iframe");
             const featuredTitle = document.getElementById("featured-title");
             const featuredSub = document.getElementById("featured-sub");
-            const featuredModalBtn = document.getElementById("featured-modal-btn");
-            const featuredYtLink = document.getElementById("featured-yt-link");
 
             let currentFeaturedId = PROMO_VIDEO_ID;
 
@@ -892,9 +866,6 @@
                 videoModal.classList.remove("active");
             }
 
-            featuredModalBtn.addEventListener("click", function () {
-                openVideoModal(currentFeaturedId);
-            });
             document.getElementById("close-modal").addEventListener("click", closeVideo);
             videoModal.addEventListener("click", function (e) {
                 if (e.target === videoModal) closeVideo();
@@ -907,8 +878,6 @@
                 currentFeaturedId = videoId;
                 featuredIframe.src = "https://www.youtube.com/embed/" + encodeURIComponent(videoId) + "?rel=0";
                 featuredTitle.textContent = title || "Nieuwste 058online item";
-                featuredYtLink.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(videoId);
-                featuredYtLink.dataset.videoId = videoId;
 
                 if (subtitleOverride) {
                     featuredSub.textContent = subtitleOverride;
