@@ -20,10 +20,7 @@ jobs:
           node -e '
           const fs = require("fs");
 
-          const FEEDS = [
-            { url: "https://rss.politie.nl/rss/ab/provincies/fryslan.xml", defaultType: null },
-            { url: "https://rss.politie.nl/rss/vermiste-personen.xml", defaultType: "vermist" }
-          ];
+          const FEED_URL = "https://rss.politie.nl/rss/ab/provincies/fryslan.xml";
 
           function decodeEntities(str) {
             return String(str || "")
@@ -45,65 +42,45 @@ jobs:
             return m ? decodeEntities(m[1]) : "";
           }
 
-          function detectCategory(link, defaultType) {
+          function detectCategory(link) {
             const lower = String(link || "").toLowerCase();
             if (lower.includes("/vermist/")) return { type: "vermist", label: "Vermist" };
             if (lower.includes("/gezocht/")) return { type: "gezocht", label: "Gezocht" };
-            if (defaultType === "vermist") return { type: "vermist", label: "Vermist" };
             return { type: "nieuws", label: "Nieuws" };
           }
 
           (async () => {
+            const res = await fetch(FEED_URL, {
+              headers: { "User-Agent": "058online-RSS-Updater/1.0" }
+            });
+            if (!res.ok) {
+              throw new Error("Feed fout: HTTP " + res.status);
+            }
+
+            const xml = await res.text();
+            const matches = xml.match(/<item[\s\S]*?<\/item>/gi) || [];
             const seen = new Set();
             const allItems = [];
 
-            for (const feed of FEEDS) {
-              try {
-                const res = await fetch(feed.url, {
-                  headers: { "User-Agent": "058online-RSS-Updater/1.0" }
-                });
-                if (!res.ok) {
-                  console.warn("Feed overgeslagen:", feed.url, res.status);
-                  continue;
-                }
-                const xml = await res.text();
-                const matches = xml.match(/<item[\s\S]*?<\/item>/gi) || [];
+            for (const raw of matches) {
+              const title = extractTag(raw, "title");
+              const link = extractTag(raw, "link");
+              const description = extractTag(raw, "description");
+              const pubDate = extractTag(raw, "pubDate");
+              if (!title || !link || seen.has(link)) continue;
+              seen.add(link);
 
-                for (const raw of matches) {
-                  const title = extractTag(raw, "title");
-                  const link = extractTag(raw, "link");
-                  const description = extractTag(raw, "description");
-                  const pubDate = extractTag(raw, "pubDate");
-                  if (!title || !link || seen.has(link)) continue;
-
-                  const cat = detectCategory(link, feed.defaultType);
-                  if (feed.defaultType === "vermist") {
-                    const haystack = (title + " " + description + " " + link).toLowerCase();
-                    const isFryslan =
-                      haystack.includes("friesland") ||
-                      haystack.includes("fryslân") ||
-                      haystack.includes("leeuwarden") ||
-                      haystack.includes("drachten") ||
-                      haystack.includes("sneek") ||
-                      haystack.includes("heerenveen");
-                    if (!isFryslan) continue;
-                  }
-
-                  seen.add(link);
-                  const ts = Date.parse(pubDate) || 0;
-                  allItems.push({
-                    type: cat.type,
-                    label: cat.label,
-                    title,
-                    summary: description.length > 180 ? description.slice(0, 177) + "..." : description,
-                    link,
-                    pubDate,
-                    ts
-                  });
-                }
-              } catch (err) {
-                console.warn("Kon feed niet ophalen:", feed.url, err.message);
-              }
+              const cat = detectCategory(link);
+              const ts = Date.parse(pubDate) || 0;
+              allItems.push({
+                type: cat.type,
+                label: cat.label,
+                title,
+                summary: description.length > 180 ? description.slice(0, 177) + "..." : description,
+                link,
+                pubDate,
+                ts
+              });
             }
 
             allItems.sort((a, b) => b.ts - a.ts);
