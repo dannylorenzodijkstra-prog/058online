@@ -1,9 +1,10 @@
-const CACHE_NAME = "058online-v4";
+const CACHE_NAME = "058online-v5";
 const ASSETS = [
     "./",
     "./index.html",
     "./manifest.json",
-    "./Logo.png"
+    "./Logo.png",
+    "./icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {
@@ -36,8 +37,10 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
         fetch(event.request)
             .then((response) => {
-                const clone = response.clone();
-                caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+                if (response && response.ok && event.request.method === "GET") {
+                    const clone = response.clone();
+                    caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+                }
                 return response;
             })
             .catch(() => caches.match(event.request))
