@@ -51,8 +51,8 @@
             --text-body: #cbd5e1;
             --btn-white-bg: #f8fafc;
             --btn-white-ink: #0b1220;
-            --tile-bg: #ffffff;
-            --tile-hover: #f8fafc;
+            --tile-bg: rgba(255, 255, 255, 0.04);
+            --tile-hover: rgba(255, 255, 255, 0.08);
             --nav-hover: rgba(255, 255, 255, 0.08);
             --bottom-nav-bg: rgba(15, 23, 42, 0.97);
             --thumb-bg: #07101f;
@@ -92,7 +92,7 @@
             --text-body: #334155;
             --btn-white-bg: #0f172a;
             --btn-white-ink: #f8fafc;
-            --tile-bg: #ffffff;
+            --tile-bg: #f8fafc;
             --tile-hover: #f1f5f9;
             --nav-hover: rgba(15, 23, 42, 0.06);
             --bottom-nav-bg: rgba(255, 255, 255, 0.97);
@@ -775,17 +775,29 @@
 
         .sponsor-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 12px;
-            margin-top: 12px;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 14px;
+            margin-top: 14px;
+        }
+
+        @media (min-width: 600px) {
+            .sponsor-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (min-width: 860px) {
+            .sponsor-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
         }
 
         .sponsor-tile {
             display: flex;
             align-items: center;
             justify-content: center;
-            height: 88px;
-            padding: 12px;
+            height: 98px;
+            padding: 14px;
             border-radius: var(--radius-md);
             background: var(--tile-bg);
             border: 1px solid var(--border);
@@ -798,20 +810,38 @@
                 background: var(--tile-hover);
             }
 
-            .sponsor-tile img {
-                max-width: 100%;
-                max-height: 100%;
-                object-fit: contain;
-                border-radius: 6px;
+        .sponsor-tile--light {
+            background: #ffffff;
+            border-color: rgba(15, 23, 42, 0.12);
+        }
+
+            .sponsor-tile--light:hover {
+                background: #ffffff;
+                border-color: var(--border-gold);
             }
 
-                .sponsor-tile img.logo-kunstbloemist {
-                    width: 100%;
-                    max-width: 240px;
-                    height: auto;
-                    max-height: none;
-                    object-fit: cover;
-                }
+        .sponsor-tile--dark {
+            background: #07101f;
+        }
+
+            .sponsor-tile--dark:hover {
+                background: #0c1a30;
+            }
+
+        .sponsor-tile img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 6px;
+        }
+
+            .sponsor-tile img.logo-kunstbloemist {
+                width: 100%;
+                max-width: 240px;
+                height: auto;
+                max-height: none;
+                object-fit: cover;
+            }
 
         .contact-form {
             display: grid;
@@ -1113,8 +1143,9 @@
                     <a href="https://www.facebook.com/kaashandelvandijk" target="_blank" rel="noopener noreferrer" class="sponsor-tile"><img src="Sponsoren/Van_Dijk_Kaashandel.webp" alt="Van Dijk Kaashandel" loading="lazy" /></a>
                     <a href="https://petsenco.nl/item/deleeuwerik/" target="_blank" rel="noopener noreferrer" class="sponsor-tile"><img src="Sponsoren/Pets_en_Co_de_Leeuwerik.webp" alt="Pets & Co de Leeuwerik" loading="lazy" /></a>
                     <a href="https://kunstbloemist.nl/" target="_blank" rel="noopener noreferrer" class="sponsor-tile"><img src="Sponsoren/kunstbloemist.png" alt="Kunstbloemist.nl" class="logo-kunstbloemist" loading="lazy" /></a>
-                    <a href="#" class="sponsor-tile" aria-label="Buurthuis Welgelegen"><img src="Sponsoren/welgelegen.webp" alt="Buurthuis Welgelegen" loading="lazy" /></a>
-                    <a href="https://www.verskil.nl/" target="_blank" rel="noopener noreferrer" class="sponsor-tile"><img src="Sponsoren/tverschil.webp" alt="'t Verskil Creatief Collectief" loading="lazy" /></a>
+                    <a href="#" class="sponsor-tile sponsor-tile--light" aria-label="Buurthuis Welgelegen"><img src="Sponsoren/welgelegen.webp" alt="Buurthuis Welgelegen" loading="lazy" /></a>
+                    <a href="https://www.verskil.nl/" target="_blank" rel="noopener noreferrer" class="sponsor-tile sponsor-tile--light"><img src="Sponsoren/tverschil.webp" alt="'t Verskil Creatief Collectief" loading="lazy" /></a>
+                    <a href="#" class="sponsor-tile sponsor-tile--dark" aria-label="058 Digital"><img src="Sponsoren/058 Digital Logo.png" alt="058 Digital" loading="lazy" /></a>
                 </div>
             </article>
 
