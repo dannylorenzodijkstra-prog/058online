@@ -360,7 +360,7 @@
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
             width: 100%;
             justify-content: space-between;
         }
@@ -384,21 +384,29 @@
         .video-pagination {
             display: none;
             align-items: center;
-            gap: 6px;
-            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .page-counter {
+            color: var(--muted);
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-right: 4px;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
         }
 
         .page-btn {
-            min-width: 36px;
+            width: 36px;
             height: 36px;
-            padding: 0 10px;
             border-radius: 10px;
             background: var(--bg-elevated);
             border: 1px solid var(--border);
             color: var(--text);
             font-family: inherit;
-            font-size: 0.86rem;
-            font-weight: 700;
+            font-size: 1.15rem;
+            line-height: 1;
+            font-weight: 600;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
@@ -406,29 +414,15 @@
             transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
         }
 
-            .page-btn:hover:not(:disabled):not(.active) {
+            .page-btn:hover:not(:disabled) {
                 border-color: var(--border-gold);
                 background: var(--surface-hover);
-            }
-
-            .page-btn.active {
-                background: var(--accent);
-                border-color: var(--accent);
-                color: var(--accent-ink);
-                font-weight: 800;
             }
 
             .page-btn:disabled {
                 opacity: 0.35;
                 cursor: not-allowed;
             }
-
-        .page-ellipsis {
-            color: var(--muted);
-            font-size: 0.86rem;
-            padding: 0 2px;
-            user-select: none;
-        }
 
         .video-grid {
             display: grid;
@@ -1021,26 +1015,6 @@
                     });
             }
 
-            function getVisiblePageNumbers(current, total) {
-                if (total <= 5) {
-                    const list = [];
-                    for (let i = 1; i <= total; i++) list.push(i);
-                    return list;
-                }
-                const set = new Set([1, total, current - 1, current, current + 1]);
-                const sorted = Array.from(set)
-                    .filter(function (n) { return n >= 1 && n <= total; })
-                    .sort(function (a, b) { return a - b; });
-                const result = [];
-                for (let i = 0; i < sorted.length; i++) {
-                    if (i > 0 && sorted[i] - sorted[i - 1] > 1) {
-                        result.push("...");
-                    }
-                    result.push(sorted[i]);
-                }
-                return result;
-            }
-
             function renderPagination(totalPages, canFetchMore) {
                 videoPagination.textContent = "";
 
@@ -1050,6 +1024,11 @@
                 }
 
                 videoPagination.style.display = "inline-flex";
+
+                const counter = document.createElement("span");
+                counter.className = "page-counter";
+                counter.textContent = currentPage + " / " + totalPages + (canFetchMore ? "+" : "");
+                videoPagination.appendChild(counter);
 
                 const prevBtn = document.createElement("button");
                 prevBtn.type = "button";
@@ -1064,32 +1043,6 @@
                     }
                 });
                 videoPagination.appendChild(prevBtn);
-
-                const pageTokens = getVisiblePageNumbers(currentPage, totalPages);
-                pageTokens.forEach(function (token) {
-                    if (token === "...") {
-                        const dots = document.createElement("span");
-                        dots.className = "page-ellipsis";
-                        dots.textContent = "…";
-                        videoPagination.appendChild(dots);
-                        return;
-                    }
-                    const btn = document.createElement("button");
-                    btn.type = "button";
-                    btn.className = "page-btn" + (token === currentPage ? " active" : "");
-                    btn.textContent = String(token);
-                    btn.disabled = isLoadingMore;
-                    if (token === currentPage) {
-                        btn.setAttribute("aria-current", "page");
-                    }
-                    btn.addEventListener("click", function () {
-                        if (token !== currentPage) {
-                            currentPage = token;
-                            renderVideos();
-                        }
-                    });
-                    videoPagination.appendChild(btn);
-                });
 
                 const nextBtn = document.createElement("button");
                 nextBtn.type = "button";
