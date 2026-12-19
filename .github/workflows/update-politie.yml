@@ -13,12 +13,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Fetch Politie RSS feed & vermist page
         run: |
-          node -e '
-          const fs = require("fs");
+          mkdir -p /tmp/058
+          cat << 'EOF' > /tmp/058/fetch-politie.mjs
+          import fs from "fs";
 
           const RSS_URL = "https://rss.politie.nl/rss/ab/provincies/fryslan.xml";
           const VERMIST_URL = "https://www.politie.nl/vermist?order=laatsteupdate-desc&subject=";
@@ -27,19 +28,20 @@ jobs:
             return String(str || "")
               .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
               .replace(/<[^>]+>/g, " ")
-              .replace(/&/g, "&")
-              .replace(/</g, "<")
-              .replace(/>/g, ">")
-              .replace(/"/g, "\"")
-              .replace(/'|'/g, "\x27")
-              .replace(/ /g, " ")
+              .replace(/&amp;/g, "&")
+              .replace(/&lt;/g, "<")
+              .replace(/&gt;/g, ">")
+              .replace(/&quot;/g, '"')
+              .replace(/&#39;|&apos;/g, "'")
+              .replace(/&nbsp;/g, " ")
               .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
               .replace(/\s+/g, " ")
               .trim();
           }
 
           function extractTag(block, tag) {
-            const m = block.match(new RegExp("<" + tag + "[^>]*>([\\s\\S]*?)<\\/" + tag + ">", "i"));
+            const re = new RegExp("<" + tag + "[^>]*>([\\s\\S]*?)<\\/" + tag + ">", "i");
+            const m = block.match(re);
             return m ? decodeEntities(m[1]) : "";
           }
 
@@ -52,104 +54,104 @@ jobs:
 
           function looksLikeFryslan(text) {
             const h = String(text || "").toLowerCase();
-            return (
-              h.includes("friesland") ||
-              h.includes("fryslan") ||
-              h.includes("fryslân") ||
-              h.includes("leeuwarden") ||
-              h.includes("drachten") ||
-              h.includes("sneek") ||
-              h.includes("heerenveen") ||
-              h.includes("harlingen") ||
-              h.includes("franeker") ||
-              h.includes("dokkum") ||
-              h.includes("bolsward") ||
-              h.includes("workum") ||
-              h.includes("joure") ||
-              h.includes("wolvega")
-            );
+            return [
+              "friesland",
+              "fryslan",
+              "fryslân",
+              "leeuwarden",
+              "drachten",
+              "sneek",
+              "heerenveen",
+              "harlingen",
+              "franeker",
+              "dokkum",
+              "bolsward",
+              "workum",
+              "joure",
+              "wolvega"
+            ].some((term) => h.includes(term));
           }
 
-          (async () => {
-            const seen = new Set();
-            const allItems = [];
+          const seen = new Set();
+          const allItems = [];
 
-            const res = await fetch(RSS_URL, {
-              headers: { "User-Agent": "058online-RSS-Updater/1.0" }
+          const res = await fetch(RSS_URL, {
+            headers: { "User-Agent": "058online-RSS-Updater/1.0" }
+          });
+          if (!res.ok) {
+            throw new Error("RSS fout: HTTP " + res.status);
+          }
+
+          const xml = await res.text();
+          const matches = xml.match(/<item[\s\S]*?<\/item>/gi) || [];
+
+          for (const raw of matches) {
+            const title = extractTag(raw, "title");
+            const link = extractTag(raw, "link");
+            const description = extractTag(raw, "description");
+            const pubDate = extractTag(raw, "pubDate");
+            if (!title || !link || seen.has(link)) continue;
+            seen.add(link);
+
+            const cat = detectCategory(link);
+            const ts = Date.parse(pubDate) || 0;
+            allItems.push({
+              type: cat.type,
+              label: cat.label,
+              title,
+              summary: description.length > 180 ? description.slice(0, 177) + "..." : description,
+              link,
+              pubDate,
+              ts
             });
-            if (!res.ok) {
-              throw new Error("RSS fout: HTTP " + res.status);
-            }
+          }
 
-            const xml = await res.text();
-            const matches = xml.match(/<item[\s\S]*?<\/item>/gi) || [];
+          try {
+            const vRes = await fetch(VERMIST_URL, {
+              headers: { "User-Agent": "Mozilla/5.0 (compatible; 058online-Updater/1.0)" }
+            });
+            if (vRes.ok) {
+              const html = await vRes.text();
+              const linkMatches = html.match(/href="(\/vermist\/[^"]+)"/gi) || [];
+              for (const m of linkMatches) {
+                const pathMatch = m.match(/href="(\/vermist\/[^"]+)"/i);
+                if (!pathMatch) continue;
+                const fullLink = "https://www.politie.nl" + pathMatch[1].split("?")[0];
+                if (seen.has(fullLink)) continue;
 
-            for (const raw of matches) {
-              const title = extractTag(raw, "title");
-              const link = extractTag(raw, "link");
-              const description = extractTag(raw, "description");
-              const pubDate = extractTag(raw, "pubDate");
-              if (!title || !link || seen.has(link)) continue;
-              seen.add(link);
+                const slug = decodeURIComponent(pathMatch[1].split("/").filter(Boolean).pop() || "")
+                  .split("-")
+                  .join(" ")
+                  .trim();
+                if (!slug || !looksLikeFryslan(slug + " " + fullLink)) continue;
 
-              const cat = detectCategory(link);
-              const ts = Date.parse(pubDate) || 0;
-              allItems.push({
-                type: cat.type,
-                label: cat.label,
-                title,
-                summary: description.length > 180 ? description.slice(0, 177) + "..." : description,
-                link,
-                pubDate,
-                ts
-              });
-            }
-
-            try {
-              const vRes = await fetch(VERMIST_URL, {
-                headers: { "User-Agent": "Mozilla/5.0 (compatible; 058online-Updater/1.0)" }
-              });
-              if (vRes.ok) {
-                const html = await vRes.text();
-                const linkMatches = html.match(/href="(\/vermist\/[^"]+)"/gi) || [];
-                for (const m of linkMatches) {
-                  const pathMatch = m.match(/href="(\/vermist\/[^"]+)"/i);
-                  if (!pathMatch) continue;
-                  const fullLink = "https://www.politie.nl" + pathMatch[1].split("?")[0];
-                  if (seen.has(fullLink)) continue;
-
-                  const slug = decodeURIComponent(pathMatch[1].split("/").filter(Boolean).pop() || "")
-                    .replace(/-/g, " ")
-                    .trim();
-                  if (!slug || !looksLikeFryslan(slug + " " + fullLink)) continue;
-
-                  seen.add(fullLink);
-                  allItems.push({
-                    type: "vermist",
-                    label: "Vermist",
-                    title: slug.charAt(0).toUpperCase() + slug.slice(1),
-                    summary: "",
-                    link: fullLink,
-                    pubDate: "",
-                    ts: 0
-                  });
-                }
+                seen.add(fullLink);
+                allItems.push({
+                  type: "vermist",
+                  label: "Vermist",
+                  title: slug.charAt(0).toUpperCase() + slug.slice(1),
+                  summary: "",
+                  link: fullLink,
+                  pubDate: "",
+                  ts: 0
+                });
               }
-            } catch (err) {
-              console.warn("Vermistpagina niet extra te parsen:", err.message);
             }
+          } catch (err) {
+            console.warn("Vermistpagina niet extra te parsen:", err.message);
+          }
 
-            allItems.sort((a, b) => b.ts - a.ts);
+          allItems.sort((a, b) => b.ts - a.ts);
 
-            const payload = {
-              updatedAt: new Date().toISOString(),
-              items: allItems.slice(0, 40)
-            };
+          const payload = {
+            updatedAt: new Date().toISOString(),
+            items: allItems.slice(0, 40)
+          };
 
-            fs.writeFileSync("politie.json", JSON.stringify(payload, null, 2) + "\n", "utf8");
-            console.log("Opgeslagen items:", payload.items.length);
-          })();
-          '
+          fs.writeFileSync("politie.json", JSON.stringify(payload, null, 2) + "\n", "utf8");
+          console.log("Opgeslagen items:", payload.items.length);
+          EOF
+          node /tmp/058/fetch-politie.mjs
 
       - name: Commit politie.json
         run: |
