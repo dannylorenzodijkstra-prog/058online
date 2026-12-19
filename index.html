@@ -306,6 +306,69 @@
                 margin-top: 6px;
             }
 
+        .install-banner {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            background: var(--surface);
+            border: 1px solid var(--border-gold);
+            border-radius: var(--radius-lg);
+            padding: 14px 18px;
+            box-shadow: var(--shadow);
+        }
+
+            .install-banner.is-visible {
+                display: flex;
+            }
+
+        .install-banner-copy {
+            display: grid;
+            gap: 2px;
+            min-width: 0;
+        }
+
+            .install-banner-copy strong {
+                font-size: 0.96rem;
+                font-weight: 800;
+            }
+
+            .install-banner-copy span {
+                font-size: 0.85rem;
+                color: var(--muted);
+            }
+
+        .install-banner-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .install-dismiss {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 700;
+            padding: 9px 13px;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+
+            .install-dismiss:hover {
+                color: var(--text);
+                border-color: var(--border-gold);
+            }
+
+        @media (min-width: 860px) {
+            .install-banner {
+                display: none !important;
+            }
+        }
+
         .btn-gold {
             display: inline-flex;
             align-items: center;
@@ -907,7 +970,6 @@
             cursor: pointer;
         }
 
-        /* 058 Dagelijkse Uitdaging */
         .challenge-card-layout {
             display: grid;
             gap: 16px;
@@ -1276,6 +1338,17 @@
                 <p>Bekijk onze video's en blijf op de hoogte van al onze items. 058 Online voor en door Leeuwarders.</p>
             </div>
         </section>
+
+        <div id="install-banner" class="install-banner" role="region" aria-label="App installeren">
+            <div class="install-banner-copy">
+                <strong>Installeer 058online als app</strong>
+                <span id="install-banner-text">Zet op je beginscherm voor snelle toegang, zonder adresbalk.</span>
+            </div>
+            <div class="install-banner-actions">
+                <button type="button" id="install-app-btn" class="btn-gold">Installeer app</button>
+                <button type="button" id="install-dismiss-btn" class="install-dismiss" aria-label="Verberg installatiemelding">Sluiten</button>
+            </div>
+        </div>
 
         <div>
             <span class="tag-pill">Uitgelicht · Nieuwste upload</span>
@@ -2027,6 +2100,83 @@
                     navigator.serviceWorker.register("./service-worker.js").catch(function () { });
                 });
             }
+        })();
+    </script>
+
+    <script>
+        (function () {
+            "use strict";
+
+            const DISMISS_KEY = "058online-install-dismissed";
+            const banner = document.getElementById("install-banner");
+            const installBtn = document.getElementById("install-app-btn");
+            const dismissBtn = document.getElementById("install-dismiss-btn");
+            const bannerText = document.getElementById("install-banner-text");
+
+            if (!banner || !installBtn || !dismissBtn) return;
+
+            let deferredPrompt = null;
+
+            const isStandalone =
+                window.matchMedia("(display-mode: standalone)").matches ||
+                window.navigator.standalone === true;
+
+            let isDismissed = false;
+            try {
+                isDismissed = localStorage.getItem(DISMISS_KEY) === "1";
+            } catch (_) { }
+
+            const ua = navigator.userAgent || "";
+            const isAndroid = /Android/i.test(ua);
+            const isIos = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+            const isSafariIos = isIos && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS/.test(ua);
+            const isMobile = isAndroid || isIos;
+
+            function showBanner() {
+                if (!isMobile || isStandalone || isDismissed) return;
+                banner.classList.add("is-visible");
+            }
+
+            if (!isMobile || isStandalone) return;
+
+            if (isSafariIos) {
+                installBtn.style.display = "none";
+                if (bannerText) {
+                    bannerText.textContent = "Tik op het Deel-icoon en kies 'Zet op beginscherm' om 058online als app te gebruiken.";
+                }
+                showBanner();
+            }
+
+            window.addEventListener("beforeinstallprompt", function (e) {
+                e.preventDefault();
+                if (!isMobile) return;
+                deferredPrompt = e;
+                installBtn.style.display = "";
+                if (bannerText) {
+                    bannerText.textContent = "Zet op je beginscherm voor snelle toegang, zonder adresbalk.";
+                }
+                showBanner();
+            });
+
+            installBtn.addEventListener("click", async function () {
+                if (!deferredPrompt) return;
+                deferredPrompt.prompt();
+                await deferredPrompt.userChoice.catch(function () { });
+                deferredPrompt = null;
+                banner.classList.remove("is-visible");
+            });
+
+            dismissBtn.addEventListener("click", function () {
+                banner.classList.remove("is-visible");
+                try {
+                    localStorage.setItem(DISMISS_KEY, "1");
+                } catch (_) { }
+            });
+
+            window.addEventListener("appinstalled", function () {
+                deferredPrompt = null;
+                banner.classList.remove("is-visible");
+            });
         })();
     </script>
 
