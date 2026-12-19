@@ -1,0 +1,150 @@
+{
+  "riddles": [
+    {
+      "id": "r-1",
+      "prompt": "Ik ben het bekendste scheve gezicht van Leeuwarden en ik ben nooit helemaal afgemaakt.",
+      "hints": [
+        "Ik sta aan het Oldehoofsterkerkhof.",
+        "Mijn bouw begon in 1529.",
+        "Mijn naam begint met een O."
+      ],
+      "options": [ "Oldehove", "Achmeatoren", "Waagtoren", "Sint-Jacobstoren" ],
+      "answer": "Oldehove",
+      "accept": [ "de oldehove", "oldehove" ],
+      "fact": "De Oldehove helt ongeveer 1,5 tot 2 graden uit het lood."
+    },
+    {
+      "id": "r-2",
+      "prompt": "Vroeger zat je hier achter tralies, nu drink je er koffie of bezoek je de bieb.",
+      "hints": [
+        "Het ligt aan de rand van de binnenstad bij het water.",
+        "Het is omgebouwd tot een cultureel centrum.",
+        "Het woord 'poort' zit in de naam."
+      ],
+      "options": [ "Blokhuispoort", "Kanselarij", "Stadhuis", "Beursgebouw" ],
+      "answer": "Blokhuispoort",
+      "accept": [ "de blokhuispoort", "blokhuispoort" ],
+      "fact": "De Blokhuispoort was tot 2007 een huis van bewaring."
+    },
+    {
+      "id": "r-3",
+      "prompt": "Mijn werk hangt over de hele wereld vanwege onmogelijke trappen, maar ik ben in Leeuwarden geboren.",
+      "hints": [
+        "Ik ben geboren in 1898.",
+        "Mijn geboortehuis is nu het Princessehof.",
+        "Mijn achternaam begint met een E."
+      ],
+      "options": [ "M.C. Escher", "Rembrandt van Rijn", "Vincent van Gogh", "Pieter Mondriaan" ],
+      "answer": "M.C. Escher",
+      "accept": [ "m.c. escher", "mc escher", "maurits cornelis escher", "escher" ],
+      "fact": "M.C. Escher is geboren in het huidige Keramiekmuseum Princessehof."
+    },
+    {
+      "id": "r-4",
+      "prompt": "Elke vrijdag hoor je hier marktkooplieden en op gewone dagen zit het vol terrassen.",
+      "hints": [
+        "In de volksmond noemen veel mensen dit het 'Minne'.",
+        "Het is het bekendste grote plein van de stad.",
+        "Het is vernoemd naar een koningin."
+      ],
+      "options": [ "Wilhelminaplein", "Hofplein", "Beestenmarkt", "Ruiterskwartier" ],
+      "answer": "Wilhelminaplein",
+      "accept": [ "het wilhelminaplein", "zaailand", "wilhelminaplein" ],
+      "fact": "Op het Wilhelminaplein (Zaailand) is elke vrijdag een grote weekmarkt."
+    },
+    {
+      "id": "r-5",
+      "prompt": "Ik ben een groen park direct aan de gracht aan de noordkant van het centrum, met een theekoepel.",
+      "hints": [
+        "Op zomerse dagen zit het hier vol Leeuwarders.",
+        "Je vindt me vlak bij de Oldehove.",
+        "Mijn naam doet denken aan een vorstelijk hof."
+      ],
+      "options": [ "Prinsentuin", "Noorderplantage", "Julianapark", "Drachtsterhout" ],
+      "answer": "Prinsentuin",
+      "accept": [ "de prinsentuin", "prinsentuin" ],
+      "fact": "De Prinsentuin is al sinds de 17e eeuw een populaire ontmoetingsplek."
+    },
+    {
+      "id": "r-6",
+      "prompt": "Ik ben het hoogste gebouw van de stad en je ziet me al van ver als je Leeuwarden binnenrijdt.",
+      "hints": [
+        "Ik sta bij het treinstation.",
+        "Ik ben vernoemd naar een grote verzekeraar.",
+        "Ik ben 115 meter hoog."
+      ],
+      "options": [ "Achmeatoren", "Oldehove", "Martinitoren", "Watertoren" ],
+      "answer": "Achmeatoren",
+      "accept": [ "de achmeatoren", "achmea toren", "achmeatoren" ],
+      "fact": "De Achmeatoren is met 115 meter het hoogste gebouw van Friesland."
+    },
+    {
+      "id": "r-7",
+      "prompt": "Een beroemde spionne uit de Eerste Wereldoorlog werd in 1876 in Leeuwarden geboren.",
+      "hints": [
+        "Haar echte naam was Margaretha Geertruida Zelle.",
+        "Er staat een beeld van haar bij het Waagplein.",
+        "Haar artiestennaam bestaat uit twee korte woorden."
+      ],
+      "options": [ "Mata Hari", "Anne Frank", "Sisi", "Coco Chanel" ],
+      "answer": "Mata Hari",
+      "accept": [ "mata hari", "matahari", "margaretha zelle" ],
+      "fact": "Mata Hari groeide op aan de Kelders in de Leeuwarder binnenstad."
+    },
+    {
+      "id": "r-8",
+      "prompt": "Op het Stationsplein staan twee grote, spiegelende hoofden van kunstenaar Jaume Plensa.",
+      "hints": [
+        "Ze spuiten af en toe een wolk van nevel uit.",
+        "Het is een van de bekendste 11Fountains van de stad.",
+        "De naam betekent 'liefde' in het Engels."
+      ],
+      "options": [ "Love", "Peace", "Hope", "Dream" ],
+      "answer": "Love",
+      "accept": [ "love", "de fontein love", "love fontein" ],
+      "fact": "De fontein Love werd geplaatst voor Leeuwarden Culturele Hoofdstad 2018."
+    }
+  ],
+  "anagrams": [
+    {
+      "id": "a-1",
+      "answer": "OLDEHOVE",
+      "clue": "De bekendste scheve toren van de stad."
+    },
+    {
+      "id": "a-2",
+      "answer": "BILGAARD",
+      "clue": "Grote woonwijk in het noorden van Leeuwarden."
+    },
+    {
+      "id": "a-3",
+      "answer": "HUIZUM",
+      "clue": "Oud dorp dat is vastgegroeid aan de zuidkant van de stad."
+    },
+    {
+      "id": "a-4",
+      "answer": "NIEUWESTAD",
+      "clue": "De bekendste winkelstraat langs de gracht."
+    },
+    {
+      "id": "a-5",
+      "answer": "CAMBUUR",
+      "clue": "Naam van de voetbalclub én het bijbehorende plein/wijk."
+    },
+    {
+      "id": "a-6",
+      "answer": "HARMONIE",
+      "clue": "De grote stadsschouwburg aan het Ruiterskwartier."
+    },
+    {
+      "id": "a-7",
+      "answer": "GROENEWEG",
+      "clue": "Bekende wijk/straat vlak bij het centrum en de Noorderplantage."
+    },
+    {
+      "id": "a-8",
+      "answer": "TECHUM",
+      "clue": "Nieuwe wijk aan de zuidkant van Leeuwarden."
+    }
+  ]
+}

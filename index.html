@@ -323,9 +323,14 @@
             transition: background-color 0.15s ease, transform 0.15s ease;
         }
 
-            .btn-gold:hover {
+            .btn-gold:hover:not(:disabled) {
                 background: var(--accent-hover);
                 transform: translateY(-1px);
+            }
+
+            .btn-gold:disabled {
+                opacity: 0.45;
+                cursor: not-allowed;
             }
 
         .tag-pill {
@@ -902,6 +907,215 @@
             cursor: pointer;
         }
 
+        /* 058 Dagelijkse Uitdaging */
+        .challenge-card-layout {
+            display: grid;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .challenge-art {
+            width: 100%;
+            height: 148px;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid var(--border-gold);
+            background: #071b3e;
+            flex-shrink: 0;
+        }
+
+            .challenge-art svg {
+                width: 100%;
+                height: 100%;
+                display: block;
+            }
+
+        .challenge-card-content {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        @media (min-width: 720px) {
+            .challenge-card-layout {
+                grid-template-columns: 270px 1fr;
+                gap: 20px;
+            }
+
+            .challenge-art {
+                height: 168px;
+            }
+        }
+
+        .challenge-modal-card {
+            width: min(100%, 620px);
+            max-height: 92dvh;
+            overflow-y: auto;
+            gap: 14px;
+        }
+
+        .challenge-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .challenge-panel {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            display: grid;
+            gap: 10px;
+        }
+
+        .challenge-input {
+            width: 100%;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 11px 13px;
+            border-radius: 10px;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 0.94rem;
+        }
+
+            .challenge-input:focus {
+                border-color: var(--border-gold);
+                outline: none;
+            }
+
+        .challenge-timer {
+            font-variant-numeric: tabular-nums;
+            font-weight: 800;
+            font-size: 1.15rem;
+            color: var(--accent);
+        }
+
+        html[data-theme="light"] .challenge-timer {
+            color: #854d0e;
+        }
+
+        .hint-box {
+            padding: 9px 12px;
+            border-radius: 10px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            font-size: 0.88rem;
+            color: var(--text-body);
+        }
+
+        .mc-options {
+            display: grid;
+            gap: 8px;
+        }
+
+        .mc-option {
+            width: 100%;
+            text-align: left;
+            padding: 11px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+            .mc-option:hover:not(:disabled) {
+                border-color: var(--border-gold);
+                background: var(--surface-hover);
+            }
+
+            .mc-option.wrong {
+                border-color: var(--danger);
+                background: rgba(239, 68, 68, 0.14);
+                color: #f87171;
+            }
+
+        .anagram-slots,
+        .anagram-pool {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: center;
+        }
+
+        .letter-tile {
+            min-width: 36px;
+            height: 40px;
+            padding: 0 8px;
+            border-radius: 9px;
+            border: 1px solid var(--border-gold);
+            background: var(--surface);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.1s ease, background-color 0.15s ease;
+        }
+
+            .letter-tile:hover:not(:disabled) {
+                background: var(--accent-soft);
+                transform: translateY(-1px);
+            }
+
+            .letter-tile:disabled {
+                opacity: 0.28;
+                cursor: default;
+            }
+
+        .letter-slot {
+            min-width: 34px;
+            height: 38px;
+            border-radius: 8px;
+            border: 1px dashed var(--border);
+            background: var(--surface);
+            color: var(--text);
+            font-weight: 800;
+            display: inline-grid;
+            place-items: center;
+            cursor: pointer;
+        }
+
+            .letter-slot.filled {
+                border-style: solid;
+                border-color: var(--border-gold);
+                background: var(--accent-soft);
+            }
+
+        .lb-row {
+            display: grid;
+            grid-template-columns: 28px 1fr auto;
+            gap: 10px;
+            align-items: center;
+            padding: 9px 12px;
+            border-radius: 10px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            font-size: 0.88rem;
+        }
+
+        .lb-rank {
+            font-weight: 800;
+            color: var(--muted);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .lb-time {
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            color: var(--accent);
+        }
+
+        html[data-theme="light"] .lb-time {
+            color: #854d0e;
+        }
+
         .bottom-nav {
             position: fixed;
             left: 50%;
@@ -1037,7 +1251,7 @@
             <nav class="desktop-nav" aria-label="Hoofdnavigatie">
                 <a href="#" class="active">Home</a>
                 <a href="#videos">Video's</a>
-                <a href="#politie-nieuws">Nieuws</a>
+                <a href="#uitdaging">Game</a>
                 <a href="#sponsoren">Sponsoren</a>
                 <a href="#webshop">Shop</a>
                 <a href="#contact">Contact</a>
@@ -1117,6 +1331,49 @@
                 <div id="video-list" class="video-grid"></div>
                 <div id="video-status" class="video-status">Video’s worden geladen...</div>
             </section>
+
+            <article class="card" id="uitdaging">
+                <div class="challenge-card-layout">
+                    <div class="challenge-art" aria-hidden="true">
+                        <svg viewBox="0 0 360 220" role="presentation">
+                            <defs>
+                                <linearGradient id="gameBg" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#071b3e" />
+                                    <stop offset="100%" stop-color="#111b2e" />
+                                </linearGradient>
+                            </defs>
+                            <rect width="360" height="220" fill="url(#gameBg)" />
+                            <circle cx="305" cy="42" r="78" fill="#ffd200" opacity="0.14" />
+                            <circle cx="52" cy="195" r="95" fill="#0e5bbf" opacity="0.22" />
+                            <g transform="translate(88 188) rotate(-2.2)" fill="#ffd200" opacity="0.9">
+                                <rect x="-26" y="-44" width="52" height="44" rx="2" />
+                                <rect x="-21" y="-84" width="42" height="40" rx="2" />
+                                <rect x="-16" y="-120" width="32" height="36" rx="2" />
+                                <polygon points="-20,-120 0,-152 20,-120" />
+                                <rect x="-3" y="-168" width="6" height="18" rx="1" />
+                            </g>
+                            <g transform="translate(242 108)">
+                                <circle r="48" fill="#0f172a" stroke="#ffd200" stroke-width="3.5" />
+                                <rect x="-9" y="-60" width="18" height="10" rx="3" fill="#ffd200" />
+                                <line x1="0" y1="-34" x2="0" y2="-25" stroke="#ffd200" stroke-width="3" stroke-linecap="round" />
+                                <line x1="0" y1="0" x2="20" y2="-16" stroke="#ffd200" stroke-width="3.5" stroke-linecap="round" />
+                                <circle r="5" fill="#f8fafc" />
+                                <text x="0" y="28" text-anchor="middle" fill="#ffd200" font-family="Inter, sans-serif" font-size="14" font-weight="900">058</text>
+                            </g>
+                            <text x="172" y="54" text-anchor="middle" fill="#ffd200" opacity="0.45" font-family="Inter, sans-serif" font-size="42" font-weight="900">?</text>
+                        </svg>
+                    </div>
+                    <div class="challenge-card-content">
+                        <span class="tag-pill">Game · Op tijd</span>
+                        <h2>058 Dagelijkse Uitdaging</h2>
+                        <p>Speel een Leeuwarder multiplechoice-raadsel met hints (+10s per extra hint) of een snelle anagram-sprint. Vul eerst je naam in en druk daarna op Start — zo verlies je geen seconde.</p>
+                        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px;">
+                            <span id="challenge-card-status" style="color: var(--muted); font-size: 0.88rem; font-weight: 700;">Onbeperkt spelen · telkens een nieuwe</span>
+                            <button type="button" id="open-challenge-btn" class="btn-gold">Open 058 Uitdaging</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
 
             <div class="split-row">
                 <article class="card" id="doneren">
@@ -1214,6 +1471,26 @@
             <div class="video-frame" style="border-radius: 14px; overflow: hidden;">
                 <iframe id="modal-iframe" title="YouTube video" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
+        </div>
+    </div>
+
+    <div id="challenge-modal" class="video-modal" role="dialog" aria-modal="true" aria-label="058 Dagelijkse Uitdaging">
+        <div class="card challenge-modal-card">
+            <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;">
+                <div>
+                    <span class="tag-pill" style="margin-bottom: 4px;">058 Uitdaging</span>
+                    <h2 style="margin: 0;">Raadsel & Anagram op tijd</h2>
+                </div>
+                <button type="button" id="close-challenge-modal" class="page-btn" aria-label="Sluit uitdaging">×</button>
+            </div>
+
+            <div class="challenge-tabs" role="tablist">
+                <button type="button" class="filter-chip active" data-cmode="riddle">Raadsel</button>
+                <button type="button" class="filter-chip" data-cmode="anagram">Anagram</button>
+                <button type="button" class="filter-chip" data-cmode="board">Scorebord</button>
+            </div>
+
+            <div id="challenge-body" style="display: grid; gap: 12px;"></div>
         </div>
     </div>
 
@@ -1568,7 +1845,7 @@
             const newsList = document.getElementById("news-list");
             const newsStatus = document.getElementById("news-status");
             const newsPagination = document.getElementById("news-pagination");
-            const newsFilterBtns = Array.from(document.querySelectorAll(".filter-chip"));
+            const newsFilterBtns = Array.from(document.querySelectorAll(".filter-chip[data-filter]"));
 
             let allPoliceItems = [];
             let currentNewsFilter = "nieuws";
@@ -1738,7 +2015,7 @@
                         if (entry.isIntersecting) setActiveNav("#" + entry.target.id);
                     });
                 }, { rootMargin: "-30% 0px -55% 0px" });
-                ["videos", "politie-nieuws", "sponsoren", "webshop", "contact"].forEach(function (id) {
+                ["videos", "uitdaging", "sponsoren", "webshop", "contact"].forEach(function (id) {
                     const el = document.getElementById(id);
                     if (el) obs.observe(el);
                 });
@@ -1750,6 +2027,639 @@
                     navigator.serviceWorker.register("./service-worker.js").catch(function () { });
                 });
             }
+        })();
+    </script>
+
+    <script>
+        (function () {
+            "use strict";
+
+            const SUPABASE_URL = "";
+            const SUPABASE_ANON_KEY = "";
+
+            const NAME_KEY = "058online-player-name";
+            const SEEN_RIDDLE_KEY = "058online-seen-riddles";
+            const SEEN_ANAGRAM_KEY = "058online-seen-anagrams";
+            const LB_KEY = "058online-challenge-lb";
+
+            const FALLBACK_BANK = {
+                riddles: [
+                    {
+                        id: "r-1",
+                        prompt: "Ik ben het bekendste scheve gezicht van Leeuwarden en ik ben nooit helemaal afgemaakt.",
+                        hints: ["Ik sta aan het Oldehoofsterkerkhof.", "Mijn bouw begon in 1529.", "Mijn naam begint met een O."],
+                        options: ["Oldehove", "Achmeatoren", "Waagtoren", "Sint-Jacobstoren"],
+                        answer: "Oldehove",
+                        accept: ["de oldehove", "oldehove"],
+                        fact: "De Oldehove helt ongeveer 1,5 tot 2 graden uit het lood."
+                    },
+                    {
+                        id: "r-2",
+                        prompt: "Vroeger zat je hier achter tralies, nu drink je er koffie of bezoek je de bieb.",
+                        hints: ["Het ligt aan de rand van de binnenstad bij het water.", "Het is omgebouwd tot een cultureel centrum.", "Het woord 'poort' zit in de naam."],
+                        options: ["Blokhuispoort", "Kanselarij", "Stadhuis", "Beursgebouw"],
+                        answer: "Blokhuispoort",
+                        accept: ["de blokhuispoort", "blokhuispoort"],
+                        fact: "De Blokhuispoort was tot 2007 een huis van bewaring."
+                    },
+                    {
+                        id: "r-3",
+                        prompt: "Mijn werk hangt over de hele wereld vanwege onmogelijke trappen, maar ik ben in Leeuwarden geboren.",
+                        hints: ["Ik ben geboren in 1898.", "Mijn geboortehuis is nu het Princessehof.", "Mijn achternaam begint met een E."],
+                        options: ["M.C. Escher", "Rembrandt van Rijn", "Vincent van Gogh", "Pieter Mondriaan"],
+                        answer: "M.C. Escher",
+                        accept: ["m.c. escher", "mc escher", "maurits cornelis escher", "escher"],
+                        fact: "M.C. Escher is geboren in het huidige Keramiekmuseum Princessehof."
+                    }
+                ],
+                anagrams: [
+                    { id: "a-1", answer: "OLDEHOVE", clue: "De bekendste scheve toren van de stad." },
+                    { id: "a-2", answer: "BILGAARD", clue: "Grote woonwijk in het noorden van Leeuwarden." },
+                    { id: "a-3", answer: "HUIZUM", clue: "Oud dorp dat is vastgegroeid aan de zuidkant van de stad." }
+                ]
+            };
+
+            const modal = document.getElementById("challenge-modal");
+            const openBtn = document.getElementById("open-challenge-btn");
+            const closeBtn = document.getElementById("close-challenge-modal");
+            const bodyEl = document.getElementById("challenge-body");
+            const tabBtns = Array.from(document.querySelectorAll("[data-cmode]"));
+            const cardStatus = document.getElementById("challenge-card-status");
+
+            let bank = {
+                riddles: FALLBACK_BANK.riddles.slice(),
+                anagrams: FALLBACK_BANK.anagrams.slice()
+            };
+            let mode = "riddle";
+            let lbPeriod = "week";
+            let timerId = null;
+            let startMs = 0;
+            let penaltySec = 0;
+            let running = false;
+            let currentItem = null;
+            let hintIndex = 0;
+            let anagramGuess = [];
+            let anagramLetters = [];
+
+            function getPlayerName() {
+                try { return localStorage.getItem(NAME_KEY) || ""; } catch (_) { return ""; }
+            }
+
+            function savePlayerName(name) {
+                try { localStorage.setItem(NAME_KEY, name.trim()); } catch (_) { }
+            }
+
+            function getSeen(key) {
+                try {
+                    const arr = JSON.parse(localStorage.getItem(key) || "[]");
+                    return Array.isArray(arr) ? arr : [];
+                } catch (_) { return []; }
+            }
+
+            function saveSeen(key, arr) {
+                try { localStorage.setItem(key, JSON.stringify(arr)); } catch (_) { }
+            }
+
+            function pickNextUnseen(items, key) {
+                if (!items.length) return { item: null, remaining: 0 };
+                let seen = getSeen(key);
+                let pool = items.filter((it) => !seen.includes(it.id));
+                if (!pool.length) {
+                    seen = [];
+                    pool = items.slice();
+                }
+                const picked = pool[Math.floor(Math.random() * pool.length)];
+                seen.push(picked.id);
+                saveSeen(key, seen);
+                return { item: picked, remaining: items.length - seen.length };
+            }
+
+            function stopTimer() {
+                if (timerId) {
+                    clearInterval(timerId);
+                    timerId = null;
+                }
+                running = false;
+            }
+
+            function formatTime(sec) {
+                const s = Math.max(0, Number(sec) || 0);
+                return s.toFixed(1).replace(".", ",") + "s";
+            }
+
+            function getElapsed() {
+                return (Date.now() - startMs) / 1000 + penaltySec;
+            }
+
+            function getWeekStartIso() {
+                const d = new Date();
+                const day = (d.getDay() + 6) % 7;
+                d.setHours(0, 0, 0, 0);
+                d.setDate(d.getDate() - day);
+                return d.toISOString();
+            }
+
+            function getMonthStartIso() {
+                const d = new Date();
+                return new Date(d.getFullYear(), d.getMonth(), 1).toISOString();
+            }
+
+            function isSupabaseReady() {
+                return Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
+            }
+
+            async function saveScore(entry) {
+                let local = [];
+                try { local = JSON.parse(localStorage.getItem(LB_KEY) || "[]"); } catch (_) { }
+                local.push(entry);
+                try { localStorage.setItem(LB_KEY, JSON.stringify(local.slice(-200))); } catch (_) { }
+
+                if (isSupabaseReady()) {
+                    try {
+                        await fetch(SUPABASE_URL.replace(/\/$/, "") + "/rest/v1/scores", {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                                "apikey": SUPABASE_ANON_KEY,
+                                "Authorization": "Bearer " + SUPABASE_ANON_KEY,
+                                "Prefer": "return=minimal"
+                            },
+                            body: JSON.stringify({
+                                player_name: entry.player_name,
+                                game_type: entry.game_type,
+                                total_seconds: Number(entry.total_seconds.toFixed(2)),
+                                penalty_seconds: entry.penalty_seconds,
+                                item_id: entry.item_id
+                            })
+                        });
+                    } catch (err) {
+                        console.warn("Supabase opslaan mislukt:", err);
+                    }
+                }
+            }
+
+            async function loadLeaderboard(period) {
+                const sinceIso = period === "month" ? getMonthStartIso() : getWeekStartIso();
+
+                if (isSupabaseReady()) {
+                    try {
+                        const url = SUPABASE_URL.replace(/\/$/, "") +
+                            "/rest/v1/scores?select=player_name,game_type,total_seconds,penalty_seconds,created_at" +
+                            "&created_at=gte." + encodeURIComponent(sinceIso) +
+                            "&order=total_seconds.asc&limit=15";
+                        const res = await fetch(url, {
+                            headers: {
+                                "apikey": SUPABASE_ANON_KEY,
+                                "Authorization": "Bearer " + SUPABASE_ANON_KEY
+                            }
+                        });
+                        if (res.ok) return await res.json();
+                    } catch (err) {
+                        console.warn("Supabase laden mislukt:", err);
+                    }
+                }
+
+                let local = [];
+                try { local = JSON.parse(localStorage.getItem(LB_KEY) || "[]"); } catch (_) { }
+                return local
+                    .filter((e) => (e.created_at || "") >= sinceIso)
+                    .sort((a, b) => a.total_seconds - b.total_seconds)
+                    .slice(0, 15);
+            }
+
+            async function loadBank() {
+                if (location.protocol === "file:") {
+                    if (cardStatus) {
+                        cardStatus.textContent = "Lokale set actief · " + bank.riddles.length + " raadsels · " + bank.anagrams.length + " anagrammen";
+                    }
+                    return;
+                }
+                try {
+                    const res = await fetch("./uitdagingen.json", { cache: "no-store" });
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (Array.isArray(data.riddles) && data.riddles.length) bank.riddles = data.riddles;
+                        if (Array.isArray(data.anagrams) && data.anagrams.length) bank.anagrams = data.anagrams;
+                    }
+                } catch (err) {
+                    console.warn("Kon uitdagingen.json niet laden:", err);
+                }
+                if (cardStatus) {
+                    cardStatus.textContent = bank.riddles.length + " raadsels · " + bank.anagrams.length + " anagrammen";
+                }
+            }
+
+            function renderStartScreen(type) {
+                stopTimer();
+                bodyEl.textContent = "";
+
+                const panel = document.createElement("div");
+                panel.className = "challenge-panel";
+
+                const title = document.createElement("p");
+                title.style.cssText = "color:var(--text);font-weight:700;";
+                title.textContent = type === "riddle"
+                    ? "Vul eerst je naam in. Zodra je op Start drukt, verschijnt het multiplechoice-raadsel en loopt de tijd."
+                    : "Vul eerst je naam in. Zodra je op Start drukt, verschijnen de letters en loopt de tijd.";
+
+                const nameInput = document.createElement("input");
+                nameInput.type = "text";
+                nameInput.className = "challenge-input";
+                nameInput.placeholder = "Jouw naam (voor het scorebord)";
+                nameInput.maxLength = 24;
+                nameInput.value = getPlayerName();
+
+                const startBtn = document.createElement("button");
+                startBtn.type = "button";
+                startBtn.className = "btn-gold";
+                startBtn.textContent = "Start stopwatch";
+                startBtn.disabled = !nameInput.value.trim();
+
+                nameInput.addEventListener("input", () => {
+                    startBtn.disabled = !nameInput.value.trim();
+                });
+
+                startBtn.addEventListener("click", () => {
+                    const clean = nameInput.value.trim();
+                    if (!clean) return;
+                    savePlayerName(clean);
+                    if (type === "riddle") startRiddle();
+                    else startAnagram();
+                });
+
+                panel.appendChild(title);
+                panel.appendChild(nameInput);
+                panel.appendChild(startBtn);
+                bodyEl.appendChild(panel);
+            }
+
+            function shuffleArray(arr) {
+                const copy = arr.slice();
+                for (let i = copy.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [copy[i], copy[j]] = [copy[j], copy[i]];
+                }
+                return copy;
+            }
+
+            function startRiddle() {
+                const picked = pickNextUnseen(bank.riddles, SEEN_RIDDLE_KEY);
+                if (!picked.item) {
+                    bodyEl.textContent = "Nog geen raadsels beschikbaar.";
+                    return;
+                }
+                currentItem = picked.item;
+                hintIndex = 0;
+                penaltySec = 0;
+                startMs = Date.now();
+                running = true;
+
+                bodyEl.textContent = "";
+                const top = document.createElement("div");
+                top.style.cssText = "display:flex;justify-content:space-between;align-items:center;";
+                const rem = document.createElement("span");
+                rem.style.cssText = "font-size:0.82rem;color:var(--muted);font-weight:700;";
+                rem.textContent = "Nog " + picked.remaining + " nieuwe raadsels over";
+                const timerEl = document.createElement("span");
+                timerEl.className = "challenge-timer";
+                timerEl.textContent = "0,0s";
+                top.appendChild(rem);
+                top.appendChild(timerEl);
+                bodyEl.appendChild(top);
+
+                timerId = setInterval(() => {
+                    if (running) timerEl.textContent = formatTime(getElapsed());
+                }, 100);
+
+                const panel = document.createElement("div");
+                panel.className = "challenge-panel";
+
+                const prompt = document.createElement("p");
+                prompt.style.cssText = "color:var(--text);font-size:1.05rem;font-weight:700;";
+                prompt.textContent = currentItem.prompt;
+                panel.appendChild(prompt);
+
+                const hintsWrap = document.createElement("div");
+                hintsWrap.style.cssText = "display:grid;gap:6px;";
+                panel.appendChild(hintsWrap);
+
+                const hintBtn = document.createElement("button");
+                hintBtn.type = "button";
+                hintBtn.className = "filter-chip";
+                hintBtn.style.width = "fit-content";
+                hintBtn.textContent = "Toon hint (+10s)";
+                hintBtn.addEventListener("click", () => {
+                    if (!running || hintIndex >= currentItem.hints.length) return;
+                    const h = document.createElement("div");
+                    h.className = "hint-box";
+                    h.textContent = "Hint " + (hintIndex + 1) + ": " + currentItem.hints[hintIndex];
+                    hintsWrap.appendChild(h);
+                    hintIndex++;
+                    penaltySec += 10;
+                    if (hintIndex >= currentItem.hints.length) hintBtn.disabled = true;
+                });
+                panel.appendChild(hintBtn);
+
+                const optionsWrap = document.createElement("div");
+                optionsWrap.className = "mc-options";
+
+                const feedback = document.createElement("p");
+                feedback.style.cssText = "font-size:0.86rem;color:var(--muted);min-height:1.1em;";
+
+                const rawOptions = Array.isArray(currentItem.options) && currentItem.options.length
+                    ? currentItem.options
+                    : [currentItem.answer];
+                const options = shuffleArray(rawOptions);
+
+                options.forEach((opt) => {
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = "mc-option";
+                    btn.textContent = opt;
+                    btn.addEventListener("click", async () => {
+                        if (!running || btn.disabled) return;
+                        const isCorrect = opt.trim().toLowerCase() === currentItem.answer.trim().toLowerCase();
+                        if (!isCorrect) {
+                            penaltySec += 3;
+                            btn.disabled = true;
+                            btn.classList.add("wrong");
+                            feedback.textContent = "Niet goed (+3s). Kies een ander antwoord.";
+                            return;
+                        }
+                        const total = getElapsed();
+                        stopTimer();
+                        timerEl.textContent = formatTime(total);
+                        await saveScore({
+                            player_name: getPlayerName(),
+                            game_type: "raadsel",
+                            total_seconds: total,
+                            penalty_seconds: penaltySec,
+                            item_id: currentItem.id,
+                            created_at: new Date().toISOString()
+                        });
+                        renderWinScreen("Goed geraden!", currentItem.answer, total, penaltySec, currentItem.fact, "riddle");
+                    });
+                    optionsWrap.appendChild(btn);
+                });
+
+                panel.appendChild(optionsWrap);
+                panel.appendChild(feedback);
+                bodyEl.appendChild(panel);
+            }
+
+            function startAnagram() {
+                const picked = pickNextUnseen(bank.anagrams, SEEN_ANAGRAM_KEY);
+                if (!picked.item) {
+                    bodyEl.textContent = "Nog geen anagrammen beschikbaar.";
+                    return;
+                }
+                currentItem = picked.item;
+                const target = currentItem.answer.toUpperCase();
+                anagramLetters = target.split("").map((ch, idx) => ({ ch, idx, used: false }));
+                for (let i = anagramLetters.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [anagramLetters[i], anagramLetters[j]] = [anagramLetters[j], anagramLetters[i]];
+                }
+                anagramGuess = [];
+                penaltySec = 0;
+                startMs = Date.now();
+                running = true;
+
+                bodyEl.textContent = "";
+                const top = document.createElement("div");
+                top.style.cssText = "display:flex;justify-content:space-between;align-items:center;";
+                const rem = document.createElement("span");
+                rem.style.cssText = "font-size:0.82rem;color:var(--muted);font-weight:700;";
+                rem.textContent = "Nog " + picked.remaining + " nieuwe woorden over";
+                const timerEl = document.createElement("span");
+                timerEl.className = "challenge-timer";
+                timerEl.textContent = "0,0s";
+                top.appendChild(rem);
+                top.appendChild(timerEl);
+                bodyEl.appendChild(top);
+
+                timerId = setInterval(() => {
+                    if (running) timerEl.textContent = formatTime(getElapsed());
+                }, 100);
+
+                const panel = document.createElement("div");
+                panel.className = "challenge-panel";
+
+                const clue = document.createElement("p");
+                clue.style.cssText = "color:var(--text);font-weight:700;";
+                clue.textContent = currentItem.clue;
+                panel.appendChild(clue);
+
+                const slotsEl = document.createElement("div");
+                slotsEl.className = "anagram-slots";
+                const poolEl = document.createElement("div");
+                poolEl.className = "anagram-pool";
+                const feedback = document.createElement("p");
+                feedback.style.cssText = "font-size:0.86rem;color:var(--muted);text-align:center;min-height:1.1em;";
+
+                async function redraw() {
+                    slotsEl.textContent = "";
+                    poolEl.textContent = "";
+
+                    for (let i = 0; i < target.length; i++) {
+                        const slot = document.createElement("button");
+                        slot.type = "button";
+                        slot.className = "letter-slot" + (anagramGuess[i] ? " filled" : "");
+                        slot.textContent = anagramGuess[i] ? anagramGuess[i].ch : "";
+                        slot.addEventListener("click", () => {
+                            if (!running || !anagramGuess[i]) return;
+                            anagramGuess[i].used = false;
+                            anagramGuess.splice(i, 1);
+                            redraw();
+                        });
+                        slotsEl.appendChild(slot);
+                    }
+
+                    anagramLetters.forEach((l) => {
+                        const btn = document.createElement("button");
+                        btn.type = "button";
+                        btn.className = "letter-tile";
+                        btn.textContent = l.ch;
+                        btn.disabled = l.used;
+                        btn.addEventListener("click", async () => {
+                            if (!running || l.used) return;
+                            l.used = true;
+                            anagramGuess.push(l);
+                            if (anagramGuess.length === target.length) {
+                                const word = anagramGuess.map((x) => x.ch).join("");
+                                if (word === target) {
+                                    const total = getElapsed();
+                                    stopTimer();
+                                    timerEl.textContent = formatTime(total);
+                                    await saveScore({
+                                        player_name: getPlayerName(),
+                                        game_type: "anagram",
+                                        total_seconds: total,
+                                        penalty_seconds: penaltySec,
+                                        item_id: currentItem.id,
+                                        created_at: new Date().toISOString()
+                                    });
+                                    renderWinScreen("Goed opgelost!", target, total, penaltySec, currentItem.clue, "anagram");
+                                    return;
+                                } else {
+                                    penaltySec += 3;
+                                    feedback.textContent = "Dat is nog niet goed (+3s). Tik op letters om ze terug te zetten.";
+                                }
+                            }
+                            redraw();
+                        });
+                        poolEl.appendChild(btn);
+                    });
+                }
+
+                panel.appendChild(slotsEl);
+                panel.appendChild(poolEl);
+                panel.appendChild(feedback);
+                bodyEl.appendChild(panel);
+                redraw();
+            }
+
+            function renderWinScreen(heading, answer, total, penalty, fact, nextType) {
+                bodyEl.textContent = "";
+                const panel = document.createElement("div");
+                panel.className = "challenge-panel";
+
+                const h = document.createElement("h3");
+                h.style.cssText = "font-size:1.2rem;color:var(--text);";
+                h.textContent = heading + " — " + answer;
+
+                const t = document.createElement("p");
+                t.style.cssText = "color:var(--text);font-weight:800;";
+                t.textContent = "Eindtijd: " + formatTime(total) + (penalty ? " (incl. +" + penalty + "s straf)" : " (geen straftijd!)");
+
+                const f = document.createElement("p");
+                f.style.cssText = "font-size:0.9rem;color:var(--muted);";
+                f.textContent = fact || "";
+
+                const actions = document.createElement("div");
+                actions.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;";
+
+                const again = document.createElement("button");
+                again.type = "button";
+                again.className = "btn-gold";
+                again.textContent = "Volgende spelen";
+                again.addEventListener("click", () => {
+                    if (nextType === "riddle") startRiddle();
+                    else startAnagram();
+                });
+
+                const wa = document.createElement("a");
+                wa.href = "https://wa.me/?text=" + encodeURIComponent("Ik haalde " + formatTime(total) + " op de 058 Uitdaging (" + answer + ")! Kun jij sneller?");
+                wa.target = "_blank";
+                wa.rel = "noopener noreferrer";
+                wa.className = "btn-white";
+                wa.style.width = "auto";
+                wa.textContent = "Deel op WhatsApp";
+
+                actions.appendChild(again);
+                actions.appendChild(wa);
+                panel.appendChild(h);
+                panel.appendChild(t);
+                panel.appendChild(f);
+                panel.appendChild(actions);
+                bodyEl.appendChild(panel);
+            }
+
+            async function renderBoard() {
+                stopTimer();
+                bodyEl.textContent = "";
+
+                const filterRow = document.createElement("div");
+                filterRow.className = "challenge-tabs";
+                ["week", "month"].forEach((p) => {
+                    const b = document.createElement("button");
+                    b.type = "button";
+                    b.className = "filter-chip" + (lbPeriod === p ? " active" : "");
+                    b.textContent = p === "week" ? "Deze week" : "Deze maand";
+                    b.addEventListener("click", () => {
+                        lbPeriod = p;
+                        renderBoard();
+                    });
+                    filterRow.appendChild(b);
+                });
+                bodyEl.appendChild(filterRow);
+
+                const list = document.createElement("div");
+                list.style.cssText = "display:grid;gap:6px;";
+                list.textContent = "Scorebord laden...";
+                bodyEl.appendChild(list);
+
+                const rows = await loadLeaderboard(lbPeriod);
+                list.textContent = "";
+
+                if (!rows.length) {
+                    const empty = document.createElement("p");
+                    empty.style.cssText = "color:var(--muted);font-size:0.9rem;";
+                    empty.textContent = "Nog geen tijden in deze periode. Speel een ronde!";
+                    list.appendChild(empty);
+                    return;
+                }
+
+                rows.forEach((r, idx) => {
+                    const row = document.createElement("div");
+                    row.className = "lb-row";
+                    const rank = document.createElement("span");
+                    rank.className = "lb-rank";
+                    rank.textContent = idx === 0 ? "🏆" : "#" + (idx + 1);
+                    const name = document.createElement("span");
+                    name.textContent = r.player_name + " · " + (r.game_type === "anagram" ? "Anagram" : "Raadsel");
+                    const time = document.createElement("span");
+                    time.className = "lb-time";
+                    time.textContent = formatTime(r.total_seconds);
+                    row.appendChild(rank);
+                    row.appendChild(name);
+                    row.appendChild(time);
+                    list.appendChild(row);
+                });
+            }
+
+            function renderCurrentMode() {
+                tabBtns.forEach((b) => b.classList.toggle("active", b.dataset.cmode === mode));
+                if (mode === "board") renderBoard();
+                else renderStartScreen(mode);
+            }
+
+            tabBtns.forEach((b) => {
+                b.addEventListener("click", () => {
+                    mode = b.dataset.cmode;
+                    renderCurrentMode();
+                });
+            });
+
+            if (openBtn) {
+                openBtn.addEventListener("click", async () => {
+                    if (modal) modal.classList.add("active");
+                    renderCurrentMode();
+                    await loadBank();
+                });
+            }
+            if (closeBtn) {
+                closeBtn.addEventListener("click", () => {
+                    stopTimer();
+                    if (modal) modal.classList.remove("active");
+                });
+            }
+            if (modal) {
+                modal.addEventListener("click", (e) => {
+                    if (e.target === modal) {
+                        stopTimer();
+                        modal.classList.remove("active");
+                    }
+                });
+            }
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape" && modal && modal.classList.contains("active")) {
+                    stopTimer();
+                    modal.classList.remove("active");
+                }
+            });
+
+            loadBank();
         })();
     </script>
 </body>
