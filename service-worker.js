@@ -1,7 +1,8 @@
-const CACHE_NAME = "058online-v5";
+const CACHE_NAME = "058online-v6";
 const ASSETS = [
     "./",
     "./index.html",
+    "./uitdagingen.json",
     "./manifest.json",
     "./Logo.png",
     "./icon-512.png"
@@ -28,12 +29,10 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
-    // Laat YouTube API-calls en externe verzoeken altijd rechtstreeks via het netwerk gaan
     if (!event.request.url.startsWith(self.location.origin)) {
         return;
     }
 
-    // Network-first: altijd de nieuwste versie laden als er internet is, anders uit cache
     event.respondWith(
         fetch(event.request)
             .then((response) => {
