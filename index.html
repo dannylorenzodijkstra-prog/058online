@@ -239,6 +239,33 @@
                 transform: translateY(-1px);
             }
 
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 20px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text);
+            border: 1px solid var(--border);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+            .btn-outline:hover {
+                border-color: var(--border-gold);
+                background: rgba(255, 255, 255, 0.08);
+            }
+
+            .btn-outline:disabled {
+                opacity: 0.6;
+                cursor: wait;
+            }
+
         .tag-pill {
             display: inline-flex;
             align-items: center;
@@ -342,13 +369,34 @@
             }
 
         .section-head {
-            margin-bottom: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
         }
 
             .section-head p {
                 color: var(--muted);
                 font-size: 0.9rem;
                 margin-top: 2px;
+            }
+
+        .video-search {
+            width: 100%;
+            max-width: 280px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            padding: 10px 14px;
+            border-radius: var(--radius-md);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+
+            .video-search:focus {
+                border-color: var(--border-gold);
             }
 
         .video-grid {
@@ -434,6 +482,12 @@
             margin-top: 10px;
             color: var(--muted);
             font-size: 0.9rem;
+        }
+
+        .load-more-wrap {
+            display: flex;
+            justify-content: center;
+            margin-top: 18px;
         }
 
         .shop-item {
@@ -730,7 +784,7 @@
 
                 <article class="card" id="oproep-vlietzone">
                     <h2>Doe mee aan Vlietzone de film!</h2>
-                    <p>Eind februari 2027 starten de opnames van speelfilm Vlietzone in Leeuwarden — iedereen kan meedoen, met of zonder ervaring.</p>
+                    <p>Eind 2026 starten de opnames van speelfilm Vlietzone in Leeuwarden — iedereen kan meedoen, met of zonder ervaring.</p>
                     <p style="margin-top: 8px; color: var(--muted);">Van acteren en figureren tot techniek, decor, grime, catering of ondersteuning op de set: alle hulp is welkom.</p>
                     <a href="https://www.verskil.nl/vlietzone-de-film" target="_blank" rel="noopener noreferrer" class="btn-white">Meld je direct aan</a>
                 </article>
@@ -740,11 +794,17 @@
         <section class="cards">
             <section id="videos" class="card">
                 <div class="section-head">
-                    <h2>Laatste items</h2>
-                    <p></p>
+                    <div>
+                        <h2>Laatste items</h2>
+                        <p>Eerdere uploads die zijn doorgeschoven vanuit de uitgelichte plek.</p>
+                    </div>
+                    <input type="search" id="video-search" class="video-search" placeholder="Zoek een video..." aria-label="Zoek een video" />
                 </div>
                 <div id="video-list" class="video-grid"></div>
                 <div id="video-status" class="video-status">Video’s worden geladen...</div>
+                <div class="load-more-wrap">
+                    <button type="button" id="load-more-btn" class="btn-outline" style="display: none;">Laad volgende 8 video's</button>
+                </div>
             </section>
 
             <div class="split-row">
@@ -843,14 +903,25 @@
             const YOUTUBE_API_KEY = "AIzaSyCZx5wTUj_i7pq0Q3XYbFlTGEG0Y4qIC9Y";
             const YOUTUBE_CHANNEL_ID = "UCHVdIoiGJXXUrUM0HtP4_ZQ";
             const PROMO_VIDEO_ID = "qCw9S3FhgJ8";
+            const PAGE_SIZE = 8;
 
             const videoModal = document.getElementById("video-modal");
             const modalIframe = document.getElementById("modal-iframe");
             const featuredIframe = document.getElementById("featured-iframe");
             const featuredTitle = document.getElementById("featured-title");
             const featuredSub = document.getElementById("featured-sub");
+            const videoList = document.getElementById("video-list");
+            const videoStatus = document.getElementById("video-status");
+            const videoSearch = document.getElementById("video-search");
+            const loadMoreBtn = document.getElementById("load-more-btn");
 
             let currentFeaturedId = PROMO_VIDEO_ID;
+            let uploadsPlaylistId = null;
+            let nextPageToken = null;
+            let allOlderVideos = [];
+            let visibleCount = PAGE_SIZE;
+            let currentQuery = "";
+            let isLoadingMore = false;
 
             function openVideoModal(videoId) {
                 if (!videoId) return;
@@ -895,10 +966,130 @@
                 }
             }
 
-            async function loadYoutubeVideos() {
-                const videoList = document.getElementById("video-list");
-                const videoStatus = document.getElementById("video-status");
+            function mapPlaylistItems(items) {
+                return (items || [])
+                    .filter(function (item) {
+                        return item.snippet && item.snippet.resourceId && item.snippet.resourceId.videoId;
+                    })
+                    .map(function (item) {
+                        const thumbs = item.snippet.thumbnails || {};
+                        return {
+                            id: item.snippet.resourceId.videoId,
+                            title: String(item.snippet.title || "Video"),
+                            publishedAt: item.snippet.publishedAt || "",
+                            thumb: (thumbs.high && thumbs.high.url) || (thumbs.medium && thumbs.medium.url) || ""
+                        };
+                    });
+            }
 
+            function renderVideos() {
+                const q = currentQuery.trim().toLowerCase();
+                const filtered = q
+                    ? allOlderVideos.filter(function (v) {
+                        return v.title.toLowerCase().indexOf(q) !== -1;
+                    })
+                    : allOlderVideos;
+
+                const toShow = filtered.slice(0, visibleCount);
+                videoList.textContent = "";
+
+                if (!toShow.length) {
+                    videoStatus.textContent = q
+                        ? 'Geen video\'s gevonden voor "' + currentQuery.trim() + '".'
+                        : "Nog geen eerdere items om door te schuiven.";
+                } else {
+                    videoStatus.textContent = "";
+                    toShow.forEach(function (v) {
+                        const btn = document.createElement("button");
+                        btn.type = "button";
+                        btn.className = "video-card";
+                        btn.addEventListener("click", function () {
+                            openVideoModal(v.id);
+                        });
+
+                        const thumbWrap = document.createElement("div");
+                        thumbWrap.className = "thumbnail-wrapper";
+
+                        const img = document.createElement("img");
+                        img.src = v.thumb;
+                        img.alt = v.title;
+                        img.loading = "lazy";
+
+                        const overlay = document.createElement("div");
+                        overlay.className = "play-overlay";
+                        overlay.innerHTML = '<span class="play-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>';
+
+                        thumbWrap.appendChild(img);
+                        thumbWrap.appendChild(overlay);
+
+                        const content = document.createElement("div");
+                        content.className = "video-card-content";
+
+                        const heading = document.createElement("h3");
+                        heading.textContent = v.title;
+                        content.appendChild(heading);
+
+                        btn.appendChild(thumbWrap);
+                        btn.appendChild(content);
+                        videoList.appendChild(btn);
+                    });
+                }
+
+                const hasMoreLocal = filtered.length > visibleCount;
+                const canFetchMore = Boolean(nextPageToken && uploadsPlaylistId);
+                loadMoreBtn.style.display = (hasMoreLocal || canFetchMore) ? "inline-flex" : "none";
+            }
+
+            async function fetchNextPlaylistPage() {
+                if (!uploadsPlaylistId || !nextPageToken || isLoadingMore) return;
+                isLoadingMore = true;
+                loadMoreBtn.disabled = true;
+                loadMoreBtn.textContent = "Laden...";
+
+                try {
+                    const plUrl = "https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=50&playlistId=" +
+                        encodeURIComponent(uploadsPlaylistId) +
+                        "&pageToken=" + encodeURIComponent(nextPageToken) +
+                        "&key=" + encodeURIComponent(YOUTUBE_API_KEY);
+                    const plRes = await fetch(plUrl);
+                    const plData = await plRes.json();
+
+                    if (plRes.ok) {
+                        const moreItems = mapPlaylistItems(plData.items);
+                        allOlderVideos = allOlderVideos.concat(moreItems);
+                        nextPageToken = plData.nextPageToken || null;
+                    }
+                } catch (err) {
+                    console.error("Extra video's laden mislukt:", err);
+                } finally {
+                    isLoadingMore = false;
+                    loadMoreBtn.disabled = false;
+                    loadMoreBtn.textContent = "Laad volgende 8 video's";
+                    renderVideos();
+                }
+            }
+
+            loadMoreBtn.addEventListener("click", async function () {
+                visibleCount += PAGE_SIZE;
+                const q = currentQuery.trim().toLowerCase();
+                const filteredCount = q
+                    ? allOlderVideos.filter(function (v) { return v.title.toLowerCase().indexOf(q) !== -1; }).length
+                    : allOlderVideos.length;
+
+                if (visibleCount > filteredCount && nextPageToken) {
+                    await fetchNextPlaylistPage();
+                } else {
+                    renderVideos();
+                }
+            });
+
+            videoSearch.addEventListener("input", function (e) {
+                currentQuery = e.target.value;
+                visibleCount = PAGE_SIZE;
+                renderVideos();
+            });
+
+            async function loadYoutubeVideos() {
                 if (location.protocol === "file:") {
                     setFeaturedVideo(
                         PROMO_VIDEO_ID,
@@ -924,19 +1115,19 @@
                         return;
                     }
 
-                    const uploadsId = chData.items && chData.items[0] &&
+                    uploadsPlaylistId = chData.items && chData.items[0] &&
                         chData.items[0].contentDetails &&
                         chData.items[0].contentDetails.relatedPlaylists &&
                         chData.items[0].contentDetails.relatedPlaylists.uploads;
 
-                    if (!uploadsId) {
+                    if (!uploadsPlaylistId) {
                         setFeaturedVideo(PROMO_VIDEO_ID, "058online Promo", null, "Geen uploads-playlist gevonden; kanaalpromo wordt getoond.");
                         videoStatus.textContent = "Geen video's beschikbaar.";
                         return;
                     }
 
-                    const plUrl = "https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=9&playlistId=" +
-                        encodeURIComponent(uploadsId) +
+                    const plUrl = "https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=50&playlistId=" +
+                        encodeURIComponent(uploadsPlaylistId) +
                         "&key=" + encodeURIComponent(YOUTUBE_API_KEY);
                     const plRes = await fetch(plUrl);
                     const plData = await plRes.json();
@@ -948,15 +1139,11 @@
                         return;
                     }
 
-                    const items = (plData.items || [])
-                        .filter(function (item) {
-                            return item.snippet && item.snippet.resourceId && item.snippet.resourceId.videoId;
-                        })
-                        .sort(function (a, b) {
-                            const da = Date.parse(a.snippet.publishedAt || 0) || 0;
-                            const db = Date.parse(b.snippet.publishedAt || 0) || 0;
-                            return db - da;
-                        });
+                    const items = mapPlaylistItems(plData.items).sort(function (a, b) {
+                        const da = Date.parse(a.publishedAt || 0) || 0;
+                        const db = Date.parse(b.publishedAt || 0) || 0;
+                        return db - da;
+                    });
 
                     if (!items.length) {
                         setFeaturedVideo(PROMO_VIDEO_ID, "058online Promo", null, "Geen recente uploads gevonden; kanaalpromo wordt getoond.");
@@ -965,61 +1152,11 @@
                     }
 
                     const newest = items[0];
-                    const older = items.slice(1);
-                    setFeaturedVideo(
-                        newest.snippet.resourceId.videoId,
-                        newest.snippet.title,
-                        newest.snippet.publishedAt
-                    );
+                    allOlderVideos = items.slice(1);
+                    nextPageToken = plData.nextPageToken || null;
 
-                    videoList.textContent = "";
-
-                    if (!older.length) {
-                        videoStatus.textContent = "Nog geen eerdere items om door te schuiven.";
-                        return;
-                    }
-
-                    older.forEach(function (item) {
-                        const id = item.snippet.resourceId.videoId;
-                        const title = String(item.snippet.title || "Video");
-                        const thumbs = item.snippet.thumbnails || {};
-                        const thumb = (thumbs.high && thumbs.high.url) || (thumbs.medium && thumbs.medium.url) || "";
-
-                        const btn = document.createElement("button");
-                        btn.type = "button";
-                        btn.className = "video-card";
-                        btn.addEventListener("click", function () {
-                            openVideoModal(id);
-                        });
-
-                        const thumbWrap = document.createElement("div");
-                        thumbWrap.className = "thumbnail-wrapper";
-
-                        const img = document.createElement("img");
-                        img.src = thumb;
-                        img.alt = title;
-                        img.loading = "lazy";
-
-                        const overlay = document.createElement("div");
-                        overlay.className = "play-overlay";
-                        overlay.innerHTML = '<span class="play-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>';
-
-                        thumbWrap.appendChild(img);
-                        thumbWrap.appendChild(overlay);
-
-                        const content = document.createElement("div");
-                        content.className = "video-card-content";
-
-                        const heading = document.createElement("h3");
-                        heading.textContent = title;
-                        content.appendChild(heading);
-
-                        btn.appendChild(thumbWrap);
-                        btn.appendChild(content);
-                        videoList.appendChild(btn);
-                    });
-
-                    videoStatus.textContent = "";
+                    setFeaturedVideo(newest.id, newest.title, newest.publishedAt);
+                    renderVideos();
                 } catch (err) {
                     console.error("YouTube laden mislukt:", err);
                     setFeaturedVideo(PROMO_VIDEO_ID, "058online Promo", null, "Kon nieuwste YouTube-upload niet laden; kanaalpromo wordt getoond.");
