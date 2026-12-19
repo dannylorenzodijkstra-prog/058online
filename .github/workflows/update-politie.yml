@@ -15,23 +15,24 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Fetch Politie RSS feed
+      - name: Fetch Politie RSS feed & vermist page
         run: |
           node -e '
           const fs = require("fs");
 
-          const FEED_URL = "https://rss.politie.nl/rss/ab/provincies/fryslan.xml";
+          const RSS_URL = "https://rss.politie.nl/rss/ab/provincies/fryslan.xml";
+          const VERMIST_URL = "https://www.politie.nl/vermist?order=laatsteupdate-desc&subject=";
 
           function decodeEntities(str) {
             return String(str || "")
               .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
               .replace(/<[^>]+>/g, " ")
-              .replace(/&amp;/g, "&")
-              .replace(/&lt;/g, "<")
-              .replace(/&gt;/g, ">")
-              .replace(/&quot;/g, "\"")
-              .replace(/&#39;|&apos;/g, "\x27")
-              .replace(/&nbsp;/g, " ")
+              .replace(/&/g, "&")
+              .replace(/</g, "<")
+              .replace(/>/g, ">")
+              .replace(/"/g, "\"")
+              .replace(/'|'/g, "\x27")
+              .replace(/ /g, " ")
               .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
               .replace(/\s+/g, " ")
               .trim();
@@ -49,18 +50,39 @@ jobs:
             return { type: "nieuws", label: "Nieuws" };
           }
 
+          function looksLikeFryslan(text) {
+            const h = String(text || "").toLowerCase();
+            return (
+              h.includes("friesland") ||
+              h.includes("fryslan") ||
+              h.includes("fryslân") ||
+              h.includes("leeuwarden") ||
+              h.includes("drachten") ||
+              h.includes("sneek") ||
+              h.includes("heerenveen") ||
+              h.includes("harlingen") ||
+              h.includes("franeker") ||
+              h.includes("dokkum") ||
+              h.includes("bolsward") ||
+              h.includes("workum") ||
+              h.includes("joure") ||
+              h.includes("wolvega")
+            );
+          }
+
           (async () => {
-            const res = await fetch(FEED_URL, {
+            const seen = new Set();
+            const allItems = [];
+
+            const res = await fetch(RSS_URL, {
               headers: { "User-Agent": "058online-RSS-Updater/1.0" }
             });
             if (!res.ok) {
-              throw new Error("Feed fout: HTTP " + res.status);
+              throw new Error("RSS fout: HTTP " + res.status);
             }
 
             const xml = await res.text();
             const matches = xml.match(/<item[\s\S]*?<\/item>/gi) || [];
-            const seen = new Set();
-            const allItems = [];
 
             for (const raw of matches) {
               const title = extractTag(raw, "title");
@@ -81,6 +103,40 @@ jobs:
                 pubDate,
                 ts
               });
+            }
+
+            try {
+              const vRes = await fetch(VERMIST_URL, {
+                headers: { "User-Agent": "Mozilla/5.0 (compatible; 058online-Updater/1.0)" }
+              });
+              if (vRes.ok) {
+                const html = await vRes.text();
+                const linkMatches = html.match(/href="(\/vermist\/[^"]+)"/gi) || [];
+                for (const m of linkMatches) {
+                  const pathMatch = m.match(/href="(\/vermist\/[^"]+)"/i);
+                  if (!pathMatch) continue;
+                  const fullLink = "https://www.politie.nl" + pathMatch[1].split("?")[0];
+                  if (seen.has(fullLink)) continue;
+
+                  const slug = decodeURIComponent(pathMatch[1].split("/").filter(Boolean).pop() || "")
+                    .replace(/-/g, " ")
+                    .trim();
+                  if (!slug || !looksLikeFryslan(slug + " " + fullLink)) continue;
+
+                  seen.add(fullLink);
+                  allItems.push({
+                    type: "vermist",
+                    label: "Vermist",
+                    title: slug.charAt(0).toUpperCase() + slug.slice(1),
+                    summary: "",
+                    link: fullLink,
+                    pubDate: "",
+                    ts: 0
+                  });
+                }
+              }
+            } catch (err) {
+              console.warn("Vermistpagina niet extra te parsen:", err.message);
             }
 
             allItems.sort((a, b) => b.ts - a.ts);
