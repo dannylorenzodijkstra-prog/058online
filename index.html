@@ -268,6 +268,8 @@
             border-radius: var(--radius-lg);
             padding: 20px;
             box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
         }
 
             .card h2 {
@@ -288,18 +290,21 @@
         .promo-card {
             padding: 0;
             overflow: hidden;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .promo-card {
-            order: -1;
         }
 
         .spotlight-meta {
             padding: 16px 20px 20px;
             display: grid;
             gap: 8px;
+        }
+
+        .featured-desc {
+            color: var(--text-body);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            white-space: pre-line;
+            word-break: break-word;
+            margin-top: 4px;
         }
 
         .video-frame {
@@ -332,7 +337,7 @@
             text-decoration: none;
             border: none;
             cursor: pointer;
-            margin-top: 14px;
+            margin-top: auto;
             transition: opacity 0.15s ease, transform 0.15s ease;
         }
 
@@ -509,10 +514,7 @@
             font-size: 0.9rem;
         }
 
-        /* Compacte Nieuws, Gezocht & Vermist kaart naast de uitgelichte video */
         .news-panel {
-            display: flex;
-            flex-direction: column;
             gap: 12px;
         }
 
@@ -635,9 +637,13 @@
             text-decoration: none;
         }
 
-        .vlietzone-banner p + p {
+        .vlietzone-card p + p {
             margin-top: 8px;
             color: var(--muted);
+        }
+
+        .vlietzone-card .btn-white {
+            margin-top: 16px;
         }
 
         .shop-item {
@@ -645,7 +651,7 @@
             border: 1px solid var(--border);
             border-radius: var(--radius-md);
             padding: 14px;
-            margin-top: 12px;
+            margin-top: auto;
         }
 
             .shop-item img {
@@ -668,7 +674,8 @@
             text-decoration: none;
             padding: 12px 20px;
             border-radius: var(--radius-md);
-            margin-top: 14px;
+            margin-top: auto;
+            width: fit-content;
         }
 
             .donate-btn svg {
@@ -877,11 +884,8 @@
             }
 
             .split-row {
-                grid-template-columns: 1.1fr 0.9fr;
-            }
-
-            .promo-card {
-                order: 0;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                align-items: stretch;
             }
 
             .video-controls {
@@ -913,8 +917,8 @@
                 <a href="#" class="active">Home</a>
                 <a href="#videos">Video's</a>
                 <a href="#politie-nieuws">Nieuws</a>
-                <a href="#webshop">Shop</a>
                 <a href="#sponsoren">Sponsoren</a>
+                <a href="#webshop">Shop</a>
                 <a href="#contact">Contact</a>
                 <a href="#doneren" class="nav-cta">Steun ons</a>
             </nav>
@@ -944,6 +948,7 @@
                     <div class="spotlight-meta">
                         <h2 id="featured-title">Nieuwste item wordt geladen...</h2>
                         <p id="featured-sub" style="color: var(--muted); font-size: 0.9rem;">Schuift automatisch door zodra er een nieuwe video op YouTube staat.</p>
+                        <p id="featured-desc" class="featured-desc" style="display: none;"></p>
                     </div>
                 </article>
 
@@ -954,10 +959,10 @@
                         <p style="font-size: 0.88rem; color: var(--muted);">Actuele meldingen uit regio Leeuwarden en Fryslân.</p>
                     </div>
                     <div class="news-filters" role="tablist" aria-label="Filter politieberichten">
-                        <button type="button" class="filter-chip active" data-filter="all">Alles</button>
-                        <button type="button" class="filter-chip" data-filter="nieuws">Nieuws</button>
+                        <button type="button" class="filter-chip active" data-filter="nieuws">Nieuws</button>
                         <button type="button" class="filter-chip" data-filter="gezocht">Gezocht</button>
                         <button type="button" class="filter-chip" data-filter="vermist">Vermist</button>
+                        <button type="button" class="filter-chip" data-filter="all">Alles</button>
                     </div>
                     <div id="news-list" class="news-panel-list"></div>
                     <div id="news-status" class="video-status" style="margin-top: 0;">Berichten worden geladen...</div>
@@ -968,14 +973,6 @@
                 </article>
             </div>
         </div>
-
-        <article class="card vlietzone-banner" id="oproep-vlietzone">
-            <span class="tag-pill">Oproep</span>
-            <h2>Doe mee aan Vlietzone de film!</h2>
-            <p>Eind februari 2027 starten de opnames van speelfilm Vlietzone in Leeuwarden — iedereen kan meedoen, met of zonder ervaring.</p>
-            <p>Van acteren en figureren tot techniek, decor, grime, catering of ondersteuning op de set: alle hulp is welkom.</p>
-            <a href="https://www.verskil.nl/vlietzone-de-film" target="_blank" rel="noopener noreferrer" class="btn-white">Meld je direct aan</a>
-        </article>
 
         <section class="cards">
             <section id="videos" class="card">
@@ -994,16 +991,6 @@
             </section>
 
             <div class="split-row">
-                <article class="card" id="webshop">
-                    <span class="tag-pill">Shop</span>
-                    <h2>Support 058online in stijl</h2>
-                    <p>Scoor ons exclusieve T-shirt en steun ons.</p>
-                    <div class="shop-item">
-                        <img src="merchandise/t-shirt-voorkant-high.webp" alt="058online T-shirt voorkant" loading="lazy" />
-                        <a href="https://www.franabliss.nl/c-7594242/058-online/" class="btn-gold" style="width: 100%; margin-top: 12px; border-radius: 12px;" target="_blank" rel="noopener noreferrer">Bestellen</a>
-                    </div>
-                </article>
-
                 <article class="card" id="doneren">
                     <span class="tag-pill">Steun 058online</span>
                     <h2>Help jij ons om lokale verhalen mogelijk te blijven maken?</h2>
@@ -1012,6 +999,14 @@
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
                         Doe een donatie
                     </a>
+                </article>
+
+                <article class="card vlietzone-card" id="oproep-vlietzone">
+                    <span class="tag-pill">Oproep</span>
+                    <h2>Doe mee aan Vlietzone de film!</h2>
+                    <p>Eind februari 2027 starten de opnames van speelfilm Vlietzone in Leeuwarden — iedereen kan meedoen, met of zonder ervaring.</p>
+                    <p>Van acteren en figureren tot techniek, decor, grime, catering of ondersteuning op de set: alle hulp is welkom.</p>
+                    <a href="https://www.verskil.nl/vlietzone-de-film" target="_blank" rel="noopener noreferrer" class="btn-white">Meld je direct aan</a>
                 </article>
             </div>
 
@@ -1028,16 +1023,14 @@
             </article>
 
             <div class="split-row">
-                <article class="card" id="contact">
-                    <span class="tag-pill">Contact</span>
-                    <h2>Redactie & tips</h2>
-                    <p>Stuur je vragen, tips of feedback rechtstreeks naar onze redactie.</p>
-                    <form action="https://formspree.io/f/xredvdoz" method="POST" class="contact-form">
-                        <input type="text" name="name" placeholder="Je naam" required />
-                        <input type="email" name="email" placeholder="Je e-mailadres" required />
-                        <textarea name="message" placeholder="Je bericht" rows="4" required></textarea>
-                        <button type="submit" class="btn-gold" style="width: 100%; border-radius: 12px;">Versturen</button>
-                    </form>
+                <article class="card" id="webshop">
+                    <span class="tag-pill">Shop</span>
+                    <h2>Support 058online in stijl</h2>
+                    <p>Scoor ons exclusieve T-shirt en steun ons.</p>
+                    <div class="shop-item">
+                        <img src="merchandise/t-shirt-voorkant-high.webp" alt="058online T-shirt voorkant" loading="lazy" />
+                        <a href="https://www.franabliss.nl/c-7594242/058-online/" class="btn-gold" style="width: 100%; margin-top: 12px; border-radius: 12px;" target="_blank" rel="noopener noreferrer">Bestellen</a>
+                    </div>
                 </article>
 
                 <article class="card promo-card" id="promo">
@@ -1056,6 +1049,18 @@
                     </div>
                 </article>
             </div>
+
+            <article class="card" id="contact">
+                <span class="tag-pill">Contact</span>
+                <h2>Redactie & tips</h2>
+                <p>Stuur je vragen, tips of feedback rechtstreeks naar onze redactie.</p>
+                <form action="https://formspree.io/f/xredvdoz" method="POST" class="contact-form">
+                    <input type="text" name="name" placeholder="Je naam" required />
+                    <input type="email" name="email" placeholder="Je e-mailadres" required />
+                    <textarea name="message" placeholder="Je bericht" rows="4" required></textarea>
+                    <button type="submit" class="btn-gold" style="width: 100%; border-radius: 12px;">Versturen</button>
+                </form>
+            </article>
         </section>
     </div>
 
@@ -1097,6 +1102,7 @@
             const featuredIframe = document.getElementById("featured-iframe");
             const featuredTitle = document.getElementById("featured-title");
             const featuredSub = document.getElementById("featured-sub");
+            const featuredDesc = document.getElementById("featured-desc");
             const videoList = document.getElementById("video-list");
             const videoStatus = document.getElementById("video-status");
             const videoSearch = document.getElementById("video-search");
@@ -1132,10 +1138,21 @@
                 if (e.key === "Escape" && videoModal.classList.contains("active")) closeVideo();
             });
 
-            function setFeaturedVideo(videoId, title, publishedAt, subtitleOverride) {
+            function setFeaturedVideo(videoId, title, publishedAt, subtitleOverride, description) {
                 currentFeaturedId = videoId;
                 featuredIframe.src = "https://www.youtube.com/embed/" + encodeURIComponent(videoId) + "?rel=0";
                 featuredTitle.textContent = title || "Nieuwste 058online item";
+
+                const cleanDesc = String(description || "").trim();
+                if (featuredDesc) {
+                    if (cleanDesc) {
+                        featuredDesc.textContent = cleanDesc;
+                        featuredDesc.style.display = "block";
+                    } else {
+                        featuredDesc.textContent = "";
+                        featuredDesc.style.display = "none";
+                    }
+                }
 
                 if (subtitleOverride) {
                     featuredSub.textContent = subtitleOverride;
@@ -1163,6 +1180,7 @@
                         return {
                             id: item.snippet.resourceId.videoId,
                             title: String(item.snippet.title || "Video"),
+                            description: String(item.snippet.description || ""),
                             publishedAt: item.snippet.publishedAt || "",
                             thumb: (thumbs.high && thumbs.high.url) || (thumbs.medium && thumbs.medium.url) || ""
                         };
@@ -1380,7 +1398,7 @@
                     nextPageToken = plData.nextPageToken || null;
                     currentPage = 1;
 
-                    setFeaturedVideo(newest.id, newest.title, newest.publishedAt);
+                    setFeaturedVideo(newest.id, newest.title, newest.publishedAt, null, newest.description);
                     renderVideos();
                 } catch (err) {
                     console.error("YouTube laden mislukt:", err);
@@ -1396,7 +1414,7 @@
             const newsFilterBtns = Array.from(document.querySelectorAll(".filter-chip"));
 
             let allPoliceItems = [];
-            let currentNewsFilter = "all";
+            let currentNewsFilter = "nieuws";
             let currentNewsPage = 1;
 
             function formatDutchDate(dateStr) {
@@ -1504,7 +1522,7 @@
 
             newsFilterBtns.forEach(function (btn) {
                 btn.addEventListener("click", function () {
-                    currentNewsFilter = btn.dataset.filter || "all";
+                    currentNewsFilter = btn.dataset.filter || "nieuws";
                     currentNewsPage = 1;
                     newsFilterBtns.forEach(function (b) {
                         b.classList.toggle("active", b === btn);
@@ -1555,7 +1573,7 @@
                         if (entry.isIntersecting) setActiveNav("#" + entry.target.id);
                     });
                 }, { rootMargin: "-30% 0px -55% 0px" });
-                ["videos", "politie-nieuws", "webshop", "sponsoren", "contact"].forEach(function (id) {
+                ["videos", "politie-nieuws", "sponsoren", "webshop", "contact"].forEach(function (id) {
                     const el = document.getElementById(id);
                     if (el) obs.observe(el);
                 });
