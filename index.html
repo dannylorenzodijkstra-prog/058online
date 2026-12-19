@@ -953,7 +953,6 @@
                         <button type="button" class="filter-chip active" data-filter="nieuws">Nieuws</button>
                         <button type="button" class="filter-chip" data-filter="gezocht">Gezocht</button>
                         <button type="button" class="filter-chip" data-filter="vermist">Vermist</button>
-                        <button type="button" class="filter-chip" data-filter="all">Alles</button>
                     </div>
                     <div id="news-list" class="news-panel-list"></div>
                     <div id="news-status" class="video-status" style="margin-top: 0;">Berichten worden geladen...</div>
@@ -1448,11 +1447,9 @@
             }
 
             function renderPoliceNews() {
-                const filtered = currentNewsFilter === "all"
-                    ? allPoliceItems
-                    : allPoliceItems.filter(function (item) {
-                        return item.type === currentNewsFilter;
-                    });
+                const filtered = allPoliceItems.filter(function (item) {
+                    return item.type === currentNewsFilter;
+                });
 
                 const totalPages = Math.max(1, Math.ceil(filtered.length / NEWS_PAGE_SIZE));
                 if (currentNewsPage > totalPages) currentNewsPage = totalPages;
