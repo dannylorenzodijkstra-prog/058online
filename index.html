@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <title>058online — Media uit Leeuwarden</title>
     <meta name="description" content="Voor en door Leeuwarders. Altijd op de hoogte van lokale verhalen, cultuur en nieuws." />
     <link rel="icon" href="Logo.png?v=5" type="image/png" />
@@ -117,10 +117,17 @@
 
         html {
             scroll-behavior: smooth;
+            overflow-x: clip;
+            max-width: 100%;
+            touch-action: pan-y;
         }
 
         body {
             min-height: 100dvh;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: clip;
+            touch-action: pan-y;
             background: var(--body-glow), var(--bg);
             color: var(--text);
             padding: 0 14px calc(104px + env(safe-area-inset-bottom));
@@ -431,6 +438,7 @@
             box-shadow: var(--shadow);
             display: flex;
             flex-direction: column;
+            min-width: 0;
         }
 
             .card h2 {
@@ -524,14 +532,14 @@
 
         .video-search {
             flex: 1 1 200px;
-            max-width: 260px;
+            max-width: 280px;
             background: var(--bg-elevated);
             border: 1px solid var(--border);
             padding: 10px 14px;
             border-radius: var(--radius-md);
             color: var(--text);
             font-family: inherit;
-            font-size: 0.9rem;
+            font-size: 16px;
         }
 
             .video-search:focus {
@@ -926,7 +934,7 @@
                 border-radius: var(--radius-md);
                 color: var(--text);
                 font-family: inherit;
-                font-size: 0.94rem;
+                font-size: 16px;
             }
 
             .contact-form textarea {
@@ -1039,7 +1047,7 @@
             border-radius: 10px;
             color: var(--text);
             font-family: inherit;
-            font-size: 0.94rem;
+            font-size: 16px;
         }
 
             .challenge-input:focus {
@@ -1180,10 +1188,13 @@
 
         .bottom-nav {
             position: fixed;
-            left: 50%;
+            left: 10px;
+            right: 10px;
             bottom: calc(10px + env(safe-area-inset-bottom));
-            transform: translateX(-50%);
-            width: min(calc(100% - 20px), 540px);
+            transform: none;
+            width: auto;
+            max-width: 540px;
+            margin: 0 auto;
             border-radius: 18px;
             background: var(--bottom-nav-bg);
             border: 1px solid var(--border);
