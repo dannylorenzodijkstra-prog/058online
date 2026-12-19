@@ -73,8 +73,7 @@
             top: 0;
             z-index: 60;
             margin: 0 -14px;
-            background: rgba(11, 18, 32, 0.88);
-            backdrop-filter: blur(14px);
+            background: rgba(11, 18, 32, 0.96);
             border-bottom: 1px solid var(--border);
         }
 
@@ -560,8 +559,7 @@
         .video-modal {
             position: fixed;
             inset: 0;
-            background: rgba(2, 6, 23, 0.92);
-            backdrop-filter: blur(8px);
+            background: rgba(2, 6, 23, 0.95);
             z-index: 1000;
             display: flex;
             align-items: center;
@@ -601,8 +599,7 @@
             transform: translateX(-50%);
             width: min(calc(100% - 20px), 540px);
             border-radius: 18px;
-            background: rgba(15, 23, 42, 0.95);
-            backdrop-filter: blur(16px);
+            background: rgba(15, 23, 42, 0.97);
             border: 1px solid var(--border);
             box-shadow: var(--shadow);
             padding: 6px 8px;
@@ -752,7 +749,7 @@
                 <article class="card spotlight-card" id="uitgelicht">
                     <div class="video-frame">
                         <iframe id="featured-iframe"
-                                src="https://www.youtube.com/embed/qCw9S3FhgJ8?rel=0"
+                                src="about:blank"
                                 title="058online uitgelichte video"
                                 referrerpolicy="strict-origin-when-cross-origin"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -838,6 +835,7 @@
                     <div class="video-frame">
                         <iframe src="https://www.youtube.com/embed/qCw9S3FhgJ8?rel=0"
                                 title="058online kanaalpromo"
+                                loading="lazy"
                                 referrerpolicy="strict-origin-when-cross-origin"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                                 allowfullscreen></iframe>
@@ -895,6 +893,9 @@
 
             function openVideoModal(videoId) {
                 if (!videoId) return;
+                if (featuredIframe && currentFeaturedId) {
+                    featuredIframe.src = "https://www.youtube.com/embed/" + encodeURIComponent(currentFeaturedId) + "?rel=0";
+                }
                 modalIframe.src = "https://www.youtube.com/embed/" + encodeURIComponent(videoId) + "?autoplay=1&rel=0";
                 videoModal.classList.add("active");
             }
