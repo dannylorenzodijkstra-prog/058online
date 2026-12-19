@@ -239,33 +239,6 @@
                 transform: translateY(-1px);
             }
 
-        .btn-outline {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 11px 20px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.04);
-            color: var(--text);
-            border: 1px solid var(--border);
-            font-weight: 600;
-            font-size: 0.9rem;
-            text-decoration: none;
-            cursor: pointer;
-            transition: border-color 0.15s ease, background-color 0.15s ease;
-        }
-
-            .btn-outline:hover {
-                border-color: var(--border-gold);
-                background: rgba(255, 255, 255, 0.08);
-            }
-
-            .btn-outline:disabled {
-                opacity: 0.6;
-                cursor: wait;
-            }
-
         .tag-pill {
             display: inline-flex;
             align-items: center;
@@ -383,9 +356,18 @@
                 margin-top: 2px;
             }
 
-        .video-search {
+        .video-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
             width: 100%;
-            max-width: 280px;
+            justify-content: space-between;
+        }
+
+        .video-search {
+            flex: 1 1 200px;
+            max-width: 260px;
             background: var(--bg-elevated);
             border: 1px solid var(--border);
             padding: 10px 14px;
@@ -398,6 +380,55 @@
             .video-search:focus {
                 border-color: var(--border-gold);
             }
+
+        .video-pagination {
+            display: none;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .page-btn {
+            min-width: 36px;
+            height: 36px;
+            padding: 0 10px;
+            border-radius: 10px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+        }
+
+            .page-btn:hover:not(:disabled):not(.active) {
+                border-color: var(--border-gold);
+                background: var(--surface-hover);
+            }
+
+            .page-btn.active {
+                background: var(--accent);
+                border-color: var(--accent);
+                color: var(--accent-ink);
+                font-weight: 800;
+            }
+
+            .page-btn:disabled {
+                opacity: 0.35;
+                cursor: not-allowed;
+            }
+
+        .page-ellipsis {
+            color: var(--muted);
+            font-size: 0.86rem;
+            padding: 0 2px;
+            user-select: none;
+        }
 
         .video-grid {
             display: grid;
@@ -482,12 +513,6 @@
             margin-top: 10px;
             color: var(--muted);
             font-size: 0.9rem;
-        }
-
-        .load-more-wrap {
-            display: flex;
-            justify-content: center;
-            margin-top: 18px;
         }
 
         .shop-item {
@@ -734,6 +759,11 @@
                 order: 0;
             }
 
+            .video-controls {
+                width: auto;
+                justify-content: flex-end;
+            }
+
             .whatsapp-float {
                 right: 28px;
                 bottom: 28px;
@@ -807,13 +837,13 @@
                         <h2>Laatste items</h2>
                         <p>Eerdere uploads die zijn doorgeschoven vanuit de uitgelichte plek.</p>
                     </div>
-                    <input type="search" id="video-search" class="video-search" placeholder="Zoek een video..." aria-label="Zoek een video" />
+                    <div class="video-controls">
+                        <input type="search" id="video-search" class="video-search" placeholder="Zoek een video..." aria-label="Zoek een video" />
+                        <nav id="video-pagination" class="video-pagination" aria-label="Videopagina's"></nav>
+                    </div>
                 </div>
                 <div id="video-list" class="video-grid"></div>
                 <div id="video-status" class="video-status">Video’s worden geladen...</div>
-                <div class="load-more-wrap">
-                    <button type="button" id="load-more-btn" class="btn-outline" style="display: none;">Laad volgende 8 video's</button>
-                </div>
             </section>
 
             <div class="split-row">
@@ -922,13 +952,13 @@
             const videoList = document.getElementById("video-list");
             const videoStatus = document.getElementById("video-status");
             const videoSearch = document.getElementById("video-search");
-            const loadMoreBtn = document.getElementById("load-more-btn");
+            const videoPagination = document.getElementById("video-pagination");
 
             let currentFeaturedId = PROMO_VIDEO_ID;
             let uploadsPlaylistId = null;
             let nextPageToken = null;
             let allOlderVideos = [];
-            let visibleCount = PAGE_SIZE;
+            let currentPage = 1;
             let currentQuery = "";
             let isLoadingMore = false;
 
@@ -991,6 +1021,93 @@
                     });
             }
 
+            function getVisiblePageNumbers(current, total) {
+                if (total <= 5) {
+                    const list = [];
+                    for (let i = 1; i <= total; i++) list.push(i);
+                    return list;
+                }
+                const set = new Set([1, total, current - 1, current, current + 1]);
+                const sorted = Array.from(set)
+                    .filter(function (n) { return n >= 1 && n <= total; })
+                    .sort(function (a, b) { return a - b; });
+                const result = [];
+                for (let i = 0; i < sorted.length; i++) {
+                    if (i > 0 && sorted[i] - sorted[i - 1] > 1) {
+                        result.push("...");
+                    }
+                    result.push(sorted[i]);
+                }
+                return result;
+            }
+
+            function renderPagination(totalPages, canFetchMore) {
+                videoPagination.textContent = "";
+
+                if (totalPages <= 1 && !canFetchMore) {
+                    videoPagination.style.display = "none";
+                    return;
+                }
+
+                videoPagination.style.display = "inline-flex";
+
+                const prevBtn = document.createElement("button");
+                prevBtn.type = "button";
+                prevBtn.className = "page-btn";
+                prevBtn.textContent = "‹";
+                prevBtn.setAttribute("aria-label", "Vorige pagina");
+                prevBtn.disabled = currentPage <= 1 || isLoadingMore;
+                prevBtn.addEventListener("click", function () {
+                    if (currentPage > 1) {
+                        currentPage--;
+                        renderVideos();
+                    }
+                });
+                videoPagination.appendChild(prevBtn);
+
+                const pageTokens = getVisiblePageNumbers(currentPage, totalPages);
+                pageTokens.forEach(function (token) {
+                    if (token === "...") {
+                        const dots = document.createElement("span");
+                        dots.className = "page-ellipsis";
+                        dots.textContent = "…";
+                        videoPagination.appendChild(dots);
+                        return;
+                    }
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = "page-btn" + (token === currentPage ? " active" : "");
+                    btn.textContent = String(token);
+                    btn.disabled = isLoadingMore;
+                    if (token === currentPage) {
+                        btn.setAttribute("aria-current", "page");
+                    }
+                    btn.addEventListener("click", function () {
+                        if (token !== currentPage) {
+                            currentPage = token;
+                            renderVideos();
+                        }
+                    });
+                    videoPagination.appendChild(btn);
+                });
+
+                const nextBtn = document.createElement("button");
+                nextBtn.type = "button";
+                nextBtn.className = "page-btn";
+                nextBtn.textContent = isLoadingMore ? "…" : "›";
+                nextBtn.setAttribute("aria-label", "Volgende pagina");
+                nextBtn.disabled = (currentPage >= totalPages && !canFetchMore) || isLoadingMore;
+                nextBtn.addEventListener("click", async function () {
+                    if (currentPage < totalPages) {
+                        currentPage++;
+                        renderVideos();
+                    } else if (canFetchMore) {
+                        await fetchNextPlaylistPage(true);
+                    }
+                });
+                videoPagination.appendChild(nextBtn);
+            }
+
             function renderVideos() {
                 const q = currentQuery.trim().toLowerCase();
                 const filtered = q
@@ -999,7 +1116,13 @@
                     })
                     : allOlderVideos;
 
-                const toShow = filtered.slice(0, visibleCount);
+                const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+                if (currentPage > totalPages) {
+                    currentPage = totalPages;
+                }
+
+                const start = (currentPage - 1) * PAGE_SIZE;
+                const toShow = filtered.slice(start, start + PAGE_SIZE);
                 videoList.textContent = "";
 
                 if (!toShow.length) {
@@ -1044,16 +1167,14 @@
                     });
                 }
 
-                const hasMoreLocal = filtered.length > visibleCount;
-                const canFetchMore = Boolean(nextPageToken && uploadsPlaylistId);
-                loadMoreBtn.style.display = (hasMoreLocal || canFetchMore) ? "inline-flex" : "none";
+                const canFetchMore = Boolean(!q && nextPageToken && uploadsPlaylistId);
+                renderPagination(totalPages, canFetchMore);
             }
 
-            async function fetchNextPlaylistPage() {
+            async function fetchNextPlaylistPage(advancePage) {
                 if (!uploadsPlaylistId || !nextPageToken || isLoadingMore) return;
                 isLoadingMore = true;
-                loadMoreBtn.disabled = true;
-                loadMoreBtn.textContent = "Laden...";
+                renderVideos();
 
                 try {
                     const plUrl = "https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=50&playlistId=" +
@@ -1067,34 +1188,21 @@
                         const moreItems = mapPlaylistItems(plData.items);
                         allOlderVideos = allOlderVideos.concat(moreItems);
                         nextPageToken = plData.nextPageToken || null;
+                        if (advancePage && moreItems.length) {
+                            currentPage++;
+                        }
                     }
                 } catch (err) {
                     console.error("Extra video's laden mislukt:", err);
                 } finally {
                     isLoadingMore = false;
-                    loadMoreBtn.disabled = false;
-                    loadMoreBtn.textContent = "Laad volgende 8 video's";
                     renderVideos();
                 }
             }
 
-            loadMoreBtn.addEventListener("click", async function () {
-                visibleCount += PAGE_SIZE;
-                const q = currentQuery.trim().toLowerCase();
-                const filteredCount = q
-                    ? allOlderVideos.filter(function (v) { return v.title.toLowerCase().indexOf(q) !== -1; }).length
-                    : allOlderVideos.length;
-
-                if (visibleCount > filteredCount && nextPageToken) {
-                    await fetchNextPlaylistPage();
-                } else {
-                    renderVideos();
-                }
-            });
-
             videoSearch.addEventListener("input", function (e) {
                 currentQuery = e.target.value;
-                visibleCount = PAGE_SIZE;
+                currentPage = 1;
                 renderVideos();
             });
 
@@ -1163,6 +1271,7 @@
                     const newest = items[0];
                     allOlderVideos = items.slice(1);
                     nextPageToken = plData.nextPageToken || null;
+                    currentPage = 1;
 
                     setFeaturedVideo(newest.id, newest.title, newest.publishedAt);
                     renderVideos();
