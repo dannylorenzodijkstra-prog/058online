@@ -1,0 +1,108 @@
+name: Update Politie Fryslan RSS
+
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch Politie RSS feed
+        run: |
+          node -e '
+          const fs = require("fs");
+
+          const FEED_URL = "https://rss.politie.nl/rss/ab/provincies/fryslan.xml";
+
+          function decodeEntities(str) {
+            return String(str || "")
+              .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
+              .replace(/<[^>]+>/g, " ")
+              .replace(/&amp;/g, "&")
+              .replace(/&lt;/g, "<")
+              .replace(/&gt;/g, ">")
+              .replace(/&quot;/g, "\"")
+              .replace(/&#39;|&apos;/g, "\x27")
+              .replace(/&nbsp;/g, " ")
+              .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
+              .replace(/\s+/g, " ")
+              .trim();
+          }
+
+          function extractTag(block, tag) {
+            const m = block.match(new RegExp("<" + tag + "[^>]*>([\\s\\S]*?)<\\/" + tag + ">", "i"));
+            return m ? decodeEntities(m[1]) : "";
+          }
+
+          function detectCategory(link) {
+            const lower = String(link || "").toLowerCase();
+            if (lower.includes("/vermist/")) return { type: "vermist", label: "Vermist" };
+            if (lower.includes("/gezocht/")) return { type: "gezocht", label: "Gezocht" };
+            return { type: "nieuws", label: "Nieuws" };
+          }
+
+          (async () => {
+            const res = await fetch(FEED_URL, {
+              headers: { "User-Agent": "058online-RSS-Updater/1.0" }
+            });
+            if (!res.ok) {
+              throw new Error("Feed fout: HTTP " + res.status);
+            }
+
+            const xml = await res.text();
+            const matches = xml.match(/<item[\s\S]*?<\/item>/gi) || [];
+            const seen = new Set();
+            const allItems = [];
+
+            for (const raw of matches) {
+              const title = extractTag(raw, "title");
+              const link = extractTag(raw, "link");
+              const description = extractTag(raw, "description");
+              const pubDate = extractTag(raw, "pubDate");
+              if (!title || !link || seen.has(link)) continue;
+              seen.add(link);
+
+              const cat = detectCategory(link);
+              const ts = Date.parse(pubDate) || 0;
+              allItems.push({
+                type: cat.type,
+                label: cat.label,
+                title,
+                summary: description.length > 180 ? description.slice(0, 177) + "..." : description,
+                link,
+                pubDate,
+                ts
+              });
+            }
+
+            allItems.sort((a, b) => b.ts - a.ts);
+
+            const payload = {
+              updatedAt: new Date().toISOString(),
+              items: allItems.slice(0, 40)
+            };
+
+            fs.writeFileSync("politie.json", JSON.stringify(payload, null, 2) + "\n", "utf8");
+            console.log("Opgeslagen items:", payload.items.length);
+          })();
+          '
+
+      - name: Commit politie.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add politie.json
+          if git diff --staged --quiet; then
+            echo "Geen wijzigingen in politie.json"
+          else
+            git commit -m "Update politie.json"
+            git push
+          fi
