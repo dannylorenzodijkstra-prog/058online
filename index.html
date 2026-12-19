@@ -1447,6 +1447,16 @@
             }
 
             function renderPoliceNews() {
+                const sourceLink = document.querySelector("#politie-nieuws .news-source-link");
+                if (sourceLink) {
+                    sourceLink.href = currentNewsFilter === "vermist"
+                        ? "https://www.politie.nl/vermist?order=laatsteupdate-desc&subject="
+                        : "https://www.politie.nl/nieuws";
+                    sourceLink.textContent = currentNewsFilter === "vermist"
+                        ? "Alle vermissingen op Politie.nl →"
+                        : "Alle berichten op Politie.nl →";
+                }
+
                 const filtered = allPoliceItems.filter(function (item) {
                     return item.type === currentNewsFilter;
                 });
