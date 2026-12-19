@@ -543,6 +543,7 @@
             border-radius: var(--radius-md);
             background: rgba(255, 255, 255, 0.04);
             border: 1px solid var(--border);
+            overflow: hidden;
             transition: border-color 0.15s ease, background-color 0.15s ease;
         }
 
@@ -557,6 +558,14 @@
                 object-fit: contain;
                 border-radius: 6px;
             }
+
+                .sponsor-tile img.logo-kunstbloemist {
+                    width: 100%;
+                    max-width: 240px;
+                    height: auto;
+                    max-height: none;
+                    object-fit: cover;
+                }
 
         .contact-form {
             display: grid;
@@ -811,7 +820,7 @@
                 <article class="card" id="webshop">
                     <span class="tag-pill">Shop</span>
                     <h2>Support 058online in stijl</h2>
-                    <p>Scoor ons exclusieve T-shirt en steun direct onze redactie.</p>
+                    <p>Scoor ons exclusieve T-shirt en steun ons.</p>
                     <div class="shop-item">
                         <img src="merchandise/t-shirt-voorkant-high.webp" alt="058online T-shirt voorkant" loading="lazy" />
                         <a href="https://www.franabliss.nl/c-7594242/058-online/" class="btn-gold" style="width: 100%; margin-top: 12px; border-radius: 12px;" target="_blank" rel="noopener noreferrer">Bestellen</a>
@@ -820,7 +829,7 @@
 
                 <article class="card" id="doneren">
                     <span class="tag-pill">Steun 058online</span>
-                    <h2>Blijf lokale verhalen mogelijk maken</h2>
+                    <h2>Help jij ons om lokale verhalen mogelijk te blijven maken?</h2>
                     <p>Waardeer je onze content? Met een kleine bijdrage help je ons platform draaiende te houden.</p>
                     <a href="https://www.ing.nl/payreq/m/4UKhr9jOrEtFTDJCe0sorFHs7rakmMdl" target="_blank" rel="noopener noreferrer" class="donate-btn">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
@@ -837,8 +846,7 @@
                     <a href="https://detrilker.nl/" target="_blank" rel="noopener noreferrer" class="sponsor-tile"><img src="Sponsoren/De_Trilker.webp" alt="De Trilker" loading="lazy" /></a>
                     <a href="https://www.facebook.com/kaashandelvandijk" target="_blank" rel="noopener noreferrer" class="sponsor-tile"><img src="Sponsoren/Van_Dijk_Kaashandel.webp" alt="Van Dijk Kaashandel" loading="lazy" /></a>
                     <a href="https://petsenco.nl/item/deleeuwerik/" target="_blank" rel="noopener noreferrer" class="sponsor-tile"><img src="Sponsoren/Pets_en_Co_de_Leeuwerik.webp" alt="Pets & Co de Leeuwerik" loading="lazy" /></a>
-                    <a href="https://058digital.nl/" target="_blank" rel="noopener noreferrer" class="sponsor-tile"><img src="Sponsoren/058%20Digital%20Logo.png" alt="058 Digital" loading="lazy" /></a>
-                    <a href="https://kunstbloemist.nl/" target="_blank" rel="noopener noreferrer" class="sponsor-tile"><img src="Sponsoren/kunstbloemist.png" alt="Kunstbloemist.nl" loading="lazy" /></a>
+                    <a href="https://kunstbloemist.nl/" target="_blank" rel="noopener noreferrer" class="sponsor-tile"><img src="Sponsoren/kunstbloemist.png" alt="Kunstbloemist.nl" class="logo-kunstbloemist" loading="lazy" /></a>
                 </div>
             </article>
 
@@ -866,8 +874,8 @@
                     </div>
                     <div class="spotlight-meta">
                         <span class="tag-pill" style="margin-bottom: 2px;">Over 058online</span>
-                        <h2>Kanaalpromo</h2>
-                        <p style="color: var(--muted); font-size: 0.9rem;">Vaste plek voor onze introductievideo over straatitems en ondernemers in Leeuwarden.</p>
+                        <h2>Promo</h2>
+                        <p style="color: var(--muted); font-size: 0.9rem;"></p>
                     </div>
                 </article>
             </div>
