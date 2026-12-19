@@ -1007,6 +1007,10 @@
                 align-items: stretch;
             }
 
+            .video-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+
             .video-controls {
                 width: auto;
                 justify-content: flex-end;
@@ -1142,10 +1146,10 @@
                     <a href="https://detrilker.nl/" target="_blank" rel="noopener noreferrer" class="sponsor-tile"><img src="Sponsoren/De_Trilker.webp" alt="De Trilker" loading="lazy" /></a>
                     <a href="https://www.facebook.com/kaashandelvandijk" target="_blank" rel="noopener noreferrer" class="sponsor-tile"><img src="Sponsoren/Van_Dijk_Kaashandel.webp" alt="Van Dijk Kaashandel" loading="lazy" /></a>
                     <a href="https://petsenco.nl/item/deleeuwerik/" target="_blank" rel="noopener noreferrer" class="sponsor-tile"><img src="Sponsoren/Pets_en_Co_de_Leeuwerik.webp" alt="Pets & Co de Leeuwerik" loading="lazy" /></a>
-                    <a href="https://kunstbloemist.nl/" target="_blank" rel="noopener noreferrer" class="sponsor-tile"><img src="Sponsoren/kunstbloemist.png" alt="Kunstbloemist.nl" class="logo-kunstbloemist" loading="lazy" /></a>
+                    <a href="https://kunstbloemist.nl/" target="_blank" rel="noopener noreferrer" class="sponsor-tile sponsor-tile--dark"><img src="Sponsoren/kunstbloemist.png" alt="Kunstbloemist.nl" class="logo-kunstbloemist" loading="lazy" /></a>
                     <a href="#" class="sponsor-tile sponsor-tile--light" aria-label="Buurthuis Welgelegen"><img src="Sponsoren/welgelegen.webp" alt="Buurthuis Welgelegen" loading="lazy" /></a>
                     <a href="https://www.verskil.nl/" target="_blank" rel="noopener noreferrer" class="sponsor-tile sponsor-tile--light"><img src="Sponsoren/tverschil.webp" alt="'t Verskil Creatief Collectief" loading="lazy" /></a>
-                    <a href="#" class="sponsor-tile sponsor-tile--dark" aria-label="058 Digital"><img src="Sponsoren/058 Digital Logo.png" alt="058 Digital" loading="lazy" /></a>
+                    <a href="https://058digital.nl" target="_blank" rel="noopener noreferrer" class="sponsor-tile sponsor-tile--dark" aria-label="058 Digital"><img src="Sponsoren/058 Digital Logo.png" alt="058 Digital" loading="lazy" /></a>
                 </div>
             </article>
 
@@ -1260,7 +1264,7 @@
             const YOUTUBE_API_KEY = "AIzaSyCZx5wTUj_i7pq0Q3XYbFlTGEG0Y4qIC9Y";
             const YOUTUBE_CHANNEL_ID = "UCHVdIoiGJXXUrUM0HtP4_ZQ";
             const PROMO_VIDEO_ID = "qCw9S3FhgJ8";
-            const PAGE_SIZE = 8;
+            const PAGE_SIZE = 4;
             const NEWS_PAGE_SIZE = 4;
 
             const videoModal = document.getElementById("video-modal");
