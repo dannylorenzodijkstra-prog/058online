@@ -295,41 +295,8 @@
         .spotlight-meta {
             padding: 16px 20px 20px;
             display: grid;
-            gap: 8px;
+            gap: 6px;
         }
-
-        .featured-desc {
-            color: var(--text-body);
-            font-size: 0.88rem;
-            line-height: 1.58;
-            white-space: pre-line;
-            word-break: break-word;
-            display: -webkit-box;
-            -webkit-line-clamp: 3;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-
-            .featured-desc.expanded {
-                display: block;
-                overflow: visible;
-            }
-
-        .toggle-desc-btn {
-            background: none;
-            border: none;
-            color: var(--accent);
-            font-family: inherit;
-            font-size: 0.82rem;
-            font-weight: 700;
-            cursor: pointer;
-            padding: 0;
-            width: fit-content;
-        }
-
-            .toggle-desc-btn:hover {
-                text-decoration: underline;
-            }
 
         .video-frame {
             position: relative;
@@ -905,7 +872,7 @@
 
             .bento-top {
                 grid-template-columns: 1.25fr 0.95fr;
-                align-items: start;
+                align-items: stretch;
             }
 
             .split-row {
@@ -973,8 +940,6 @@
                     <div class="spotlight-meta">
                         <h2 id="featured-title">Nieuwste item wordt geladen...</h2>
                         <p id="featured-sub" style="color: var(--muted); font-size: 0.86rem;">Schuift automatisch door zodra er een nieuwe video op YouTube staat.</p>
-                        <p id="featured-desc" class="featured-desc" style="display: none;"></p>
-                        <button type="button" id="toggle-featured-desc" class="toggle-desc-btn" style="display: none;">Lees meer</button>
                     </div>
                 </article>
 
@@ -1127,8 +1092,6 @@
             const featuredIframe = document.getElementById("featured-iframe");
             const featuredTitle = document.getElementById("featured-title");
             const featuredSub = document.getElementById("featured-sub");
-            const featuredDesc = document.getElementById("featured-desc");
-            const toggleFeaturedDesc = document.getElementById("toggle-featured-desc");
             const videoList = document.getElementById("video-list");
             const videoStatus = document.getElementById("video-status");
             const videoSearch = document.getElementById("video-search");
@@ -1141,11 +1104,6 @@
             let currentPage = 1;
             let currentQuery = "";
             let isLoadingMore = false;
-
-            toggleFeaturedDesc.addEventListener("click", function () {
-                const expanded = featuredDesc.classList.toggle("expanded");
-                toggleFeaturedDesc.textContent = expanded ? "Lees minder" : "Lees meer";
-            });
 
             function openVideoModal(videoId) {
                 if (!videoId) return;
@@ -1169,24 +1127,10 @@
                 if (e.key === "Escape" && videoModal.classList.contains("active")) closeVideo();
             });
 
-            function setFeaturedVideo(videoId, title, publishedAt, subtitleOverride, description) {
+            function setFeaturedVideo(videoId, title, publishedAt, subtitleOverride) {
                 currentFeaturedId = videoId;
                 featuredIframe.src = "https://www.youtube.com/embed/" + encodeURIComponent(videoId) + "?rel=0";
                 featuredTitle.textContent = title || "Nieuwste 058online item";
-
-                const cleanDesc = String(description || "").trim();
-                featuredDesc.classList.remove("expanded");
-                if (cleanDesc) {
-                    featuredDesc.textContent = cleanDesc;
-                    featuredDesc.style.display = "block";
-                    const showToggle = cleanDesc.length > 160 || cleanDesc.split("\n").length > 3;
-                    toggleFeaturedDesc.style.display = showToggle ? "inline-flex" : "none";
-                    toggleFeaturedDesc.textContent = "Lees meer";
-                } else {
-                    featuredDesc.textContent = "";
-                    featuredDesc.style.display = "none";
-                    toggleFeaturedDesc.style.display = "none";
-                }
 
                 if (subtitleOverride) {
                     featuredSub.textContent = subtitleOverride;
@@ -1214,7 +1158,6 @@
                         return {
                             id: item.snippet.resourceId.videoId,
                             title: String(item.snippet.title || "Video"),
-                            description: String(item.snippet.description || ""),
                             publishedAt: item.snippet.publishedAt || "",
                             thumb: (thumbs.high && thumbs.high.url) || (thumbs.medium && thumbs.medium.url) || ""
                         };
@@ -1432,7 +1375,7 @@
                     nextPageToken = plData.nextPageToken || null;
                     currentPage = 1;
 
-                    setFeaturedVideo(newest.id, newest.title, newest.publishedAt, null, newest.description);
+                    setFeaturedVideo(newest.id, newest.title, newest.publishedAt);
                     renderVideos();
                 } catch (err) {
                     console.error("YouTube laden mislukt:", err);
