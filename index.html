@@ -509,6 +509,137 @@
             font-size: 0.9rem;
         }
 
+        /* Compacte Nieuws, Gezocht & Vermist kaart naast de uitgelichte video */
+        .news-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .news-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .filter-chip {
+            padding: 6px 11px;
+            border-radius: 999px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+        }
+
+            .filter-chip:hover {
+                color: var(--text);
+                border-color: var(--border-gold);
+            }
+
+            .filter-chip.active {
+                background: var(--accent);
+                border-color: var(--accent);
+                color: var(--accent-ink);
+            }
+
+        .news-panel-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .news-item-row {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+            text-decoration: none;
+            color: inherit;
+            display: grid;
+            gap: 6px;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+            .news-item-row:hover {
+                border-color: var(--border-gold);
+                background: var(--surface-hover);
+            }
+
+        .news-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 0.74rem;
+            color: var(--muted);
+        }
+
+        .news-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 0.66rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+            .news-badge.vermist {
+                background: rgba(255, 210, 0, 0.16);
+                border: 1px solid rgba(255, 210, 0, 0.4);
+                color: #ffd200;
+            }
+
+            .news-badge.gezocht {
+                background: rgba(239, 68, 68, 0.16);
+                border: 1px solid rgba(239, 68, 68, 0.42);
+                color: #f87171;
+            }
+
+            .news-badge.nieuws {
+                background: rgba(56, 189, 248, 0.16);
+                border: 1px solid rgba(56, 189, 248, 0.38);
+                color: #7dd3fc;
+            }
+
+        .news-item-row h3 {
+            font-size: 0.88rem;
+            line-height: 1.35;
+            font-weight: 700;
+            color: var(--text);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .news-panel-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding-top: 4px;
+            border-top: 1px solid var(--border);
+        }
+
+        .news-source-link {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .vlietzone-banner p + p {
+            margin-top: 8px;
+            color: var(--muted);
+        }
+
         .shop-item {
             background: var(--bg-elevated);
             border: 1px solid var(--border);
@@ -781,6 +912,7 @@
             <nav class="desktop-nav" aria-label="Hoofdnavigatie">
                 <a href="#" class="active">Home</a>
                 <a href="#videos">Video's</a>
+                <a href="#politie-nieuws">Nieuws</a>
                 <a href="#webshop">Shop</a>
                 <a href="#sponsoren">Sponsoren</a>
                 <a href="#contact">Contact</a>
@@ -815,14 +947,35 @@
                     </div>
                 </article>
 
-                <article class="card" id="oproep-vlietzone">
-                    <h2>Doe mee aan Vlietzone de film!</h2>
-                    <p>Eind februari 2027 starten de opnames van speelfilm Vlietzone in Leeuwarden — iedereen kan meedoen, met of zonder ervaring.</p>
-                    <p style="margin-top: 8px; color: var(--muted);">Van acteren en figureren tot techniek, decor, grime, catering of ondersteuning op de set: alle hulp is welkom.</p>
-                    <a href="https://www.verskil.nl/vlietzone-de-film" target="_blank" rel="noopener noreferrer" class="btn-white">Meld je direct aan</a>
+                <article class="card news-panel" id="politie-nieuws">
+                    <div>
+                        <span class="tag-pill">Politie · Regio Fryslân</span>
+                        <h2>Nieuws, Gezocht & Vermist</h2>
+                        <p style="font-size: 0.88rem; color: var(--muted);">Actuele meldingen uit regio Leeuwarden en Fryslân.</p>
+                    </div>
+                    <div class="news-filters" role="tablist" aria-label="Filter politieberichten">
+                        <button type="button" class="filter-chip active" data-filter="all">Alles</button>
+                        <button type="button" class="filter-chip" data-filter="nieuws">Nieuws</button>
+                        <button type="button" class="filter-chip" data-filter="gezocht">Gezocht</button>
+                        <button type="button" class="filter-chip" data-filter="vermist">Vermist</button>
+                    </div>
+                    <div id="news-list" class="news-panel-list"></div>
+                    <div id="news-status" class="video-status" style="margin-top: 0;">Berichten worden geladen...</div>
+                    <div class="news-panel-footer">
+                        <a href="https://www.politie.nl/nieuws" target="_blank" rel="noopener noreferrer" class="news-source-link">Alle berichten op Politie.nl →</a>
+                        <nav id="news-pagination" class="video-pagination" aria-label="Nieuwspagina's"></nav>
+                    </div>
                 </article>
             </div>
         </div>
+
+        <article class="card vlietzone-banner" id="oproep-vlietzone">
+            <span class="tag-pill">Oproep</span>
+            <h2>Doe mee aan Vlietzone de film!</h2>
+            <p>Eind februari 2027 starten de opnames van speelfilm Vlietzone in Leeuwarden — iedereen kan meedoen, met of zonder ervaring.</p>
+            <p>Van acteren en figureren tot techniek, decor, grime, catering of ondersteuning op de set: alle hulp is welkom.</p>
+            <a href="https://www.verskil.nl/vlietzone-de-film" target="_blank" rel="noopener noreferrer" class="btn-white">Meld je direct aan</a>
+        </article>
 
         <section class="cards">
             <section id="videos" class="card">
@@ -910,7 +1063,7 @@
         <nav aria-label="Mobiele navigatie">
             <a class="nav-item active" href="#"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" /></svg>Home</a>
             <a class="nav-item" href="#videos"><svg viewBox="0 0 24 24"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zm10 5l-5 3V8l5 3z" /></svg>Video's</a>
-            <a class="nav-item" href="#webshop"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0 0 20 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z" /></svg>Shop</a>
+            <a class="nav-item" href="#politie-nieuws"><svg viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1zm2 4v2h12V9H6zm0 4v2h8v-2H6z" /></svg>Nieuws</a>
             <a class="nav-item" href="#sponsoren"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>Sponsoren</a>
             <a class="nav-item" href="#contact"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" /></svg>Contact</a>
         </nav>
@@ -937,6 +1090,7 @@
             const YOUTUBE_CHANNEL_ID = "UCHVdIoiGJXXUrUM0HtP4_ZQ";
             const PROMO_VIDEO_ID = "qCw9S3FhgJ8";
             const PAGE_SIZE = 8;
+            const NEWS_PAGE_SIZE = 4;
 
             const videoModal = document.getElementById("video-modal");
             const modalIframe = document.getElementById("modal-iframe");
@@ -1236,6 +1390,151 @@
             }
             loadYoutubeVideos();
 
+            const newsList = document.getElementById("news-list");
+            const newsStatus = document.getElementById("news-status");
+            const newsPagination = document.getElementById("news-pagination");
+            const newsFilterBtns = Array.from(document.querySelectorAll(".filter-chip"));
+
+            let allPoliceItems = [];
+            let currentNewsFilter = "all";
+            let currentNewsPage = 1;
+
+            function formatDutchDate(dateStr) {
+                if (!dateStr) return "";
+                const d = new Date(dateStr);
+                if (Number.isNaN(d.getTime())) return "";
+                return d.toLocaleDateString("nl-NL", {
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric"
+                });
+            }
+
+            function renderNewsPagination(totalPages) {
+                newsPagination.textContent = "";
+                if (totalPages <= 1) {
+                    newsPagination.style.display = "none";
+                    return;
+                }
+                newsPagination.style.display = "inline-flex";
+
+                const counter = document.createElement("span");
+                counter.className = "page-counter";
+                counter.textContent = currentNewsPage + " / " + totalPages;
+                newsPagination.appendChild(counter);
+
+                const prevBtn = document.createElement("button");
+                prevBtn.type = "button";
+                prevBtn.className = "page-btn";
+                prevBtn.textContent = "‹";
+                prevBtn.setAttribute("aria-label", "Vorige nieuwspagina");
+                prevBtn.disabled = currentNewsPage <= 1;
+                prevBtn.addEventListener("click", function () {
+                    if (currentNewsPage > 1) {
+                        currentNewsPage--;
+                        renderPoliceNews();
+                    }
+                });
+                newsPagination.appendChild(prevBtn);
+
+                const nextBtn = document.createElement("button");
+                nextBtn.type = "button";
+                nextBtn.className = "page-btn";
+                nextBtn.textContent = "›";
+                nextBtn.setAttribute("aria-label", "Volgende nieuwspagina");
+                nextBtn.disabled = currentNewsPage >= totalPages;
+                nextBtn.addEventListener("click", function () {
+                    if (currentNewsPage < totalPages) {
+                        currentNewsPage++;
+                        renderPoliceNews();
+                    }
+                });
+                newsPagination.appendChild(nextBtn);
+            }
+
+            function renderPoliceNews() {
+                const filtered = currentNewsFilter === "all"
+                    ? allPoliceItems
+                    : allPoliceItems.filter(function (item) {
+                        return item.type === currentNewsFilter;
+                    });
+
+                const totalPages = Math.max(1, Math.ceil(filtered.length / NEWS_PAGE_SIZE));
+                if (currentNewsPage > totalPages) currentNewsPage = totalPages;
+
+                const start = (currentNewsPage - 1) * NEWS_PAGE_SIZE;
+                const toShow = filtered.slice(start, start + NEWS_PAGE_SIZE);
+                newsList.textContent = "";
+
+                if (!toShow.length) {
+                    newsStatus.textContent = "Momenteel geen actuele meldingen in deze categorie.";
+                } else {
+                    newsStatus.textContent = "";
+                    toShow.forEach(function (item) {
+                        const row = document.createElement("a");
+                        row.href = item.link;
+                        row.target = "_blank";
+                        row.rel = "noopener noreferrer";
+                        row.className = "news-item-row";
+
+                        const meta = document.createElement("div");
+                        meta.className = "news-meta";
+
+                        const badge = document.createElement("span");
+                        badge.className = "news-badge " + (item.type || "nieuws");
+                        badge.textContent = item.label || "Nieuws";
+
+                        const dateEl = document.createElement("span");
+                        dateEl.textContent = formatDutchDate(item.pubDate);
+
+                        meta.appendChild(badge);
+                        meta.appendChild(dateEl);
+
+                        const h3 = document.createElement("h3");
+                        h3.textContent = item.title;
+
+                        row.appendChild(meta);
+                        row.appendChild(h3);
+                        newsList.appendChild(row);
+                    });
+                }
+
+                renderNewsPagination(totalPages);
+            }
+
+            newsFilterBtns.forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    currentNewsFilter = btn.dataset.filter || "all";
+                    currentNewsPage = 1;
+                    newsFilterBtns.forEach(function (b) {
+                        b.classList.toggle("active", b === btn);
+                    });
+                    renderPoliceNews();
+                });
+            });
+
+            async function loadPoliceNews() {
+                if (location.protocol === "file:") {
+                    newsStatus.textContent = "Open via je live website om actuele Politie.nl berichten te laden.";
+                    return;
+                }
+                try {
+                    const res = await fetch("./politie.json", { cache: "no-store" });
+                    if (!res.ok) {
+                        newsStatus.textContent = "Nog geen politieberichten opgehaald. Start de GitHub Action één keer handmatig.";
+                        return;
+                    }
+                    const data = await res.json();
+                    allPoliceItems = Array.isArray(data.items) ? data.items : [];
+                    currentNewsPage = 1;
+                    renderPoliceNews();
+                } catch (err) {
+                    console.error("Politie.json laden mislukt:", err);
+                    newsStatus.textContent = "Kon politieberichten nu niet laden.";
+                }
+            }
+            loadPoliceNews();
+
             let manualLockUntil = 0;
             const navLinks = Array.from(document.querySelectorAll(".desktop-nav a, .bottom-nav .nav-item"));
             function setActiveNav(href) {
@@ -1256,7 +1555,7 @@
                         if (entry.isIntersecting) setActiveNav("#" + entry.target.id);
                     });
                 }, { rootMargin: "-30% 0px -55% 0px" });
-                ["videos", "webshop", "sponsoren", "contact"].forEach(function (id) {
+                ["videos", "politie-nieuws", "webshop", "sponsoren", "contact"].forEach(function (id) {
                     const el = document.getElementById(id);
                     if (el) obs.observe(el);
                 });
