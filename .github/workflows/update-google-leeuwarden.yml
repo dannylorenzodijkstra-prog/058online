@@ -1,0 +1,31 @@
+name: Update Google Nieuws Leeuwarden
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repository ophalen
+        uses: actions/checkout@v4
+
+      - name: Python instellen
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Google Nieuws Leeuwarden ophalen
+        run: python update_google_leeuwarden.py
+
+      - name: JSON committen als er wijzigingen zijn
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add google-leeuwarden.json
+          git diff --cached --quiet || (git commit -m "Update google-leeuwarden.json" && git push)
