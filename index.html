@@ -789,9 +789,9 @@
 
         .news-panel-footer {
             display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 6px;
             padding-top: 8px;
             margin-top: auto;
             border-top: 1px solid var(--border);
@@ -1399,8 +1399,11 @@
                     <div id="news-list" class="news-panel-list"></div>
                     <div id="news-status" class="video-status" style="margin-top: 0;">Berichten worden geladen...</div>
                     <div class="news-panel-footer">
-                        <a href="https://news.google.com/search?q=Leeuwarden&hl=nl&gl=NL&ceid=NL:nl" target="_blank" rel="noopener noreferrer" class="news-source-link">Meer nieuws via Google Nieuws →</a>
-                        <nav id="news-pagination" class="video-pagination" aria-label="Nieuwspagina's"></nav>
+                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                            <a href="https://news.google.com/search?q=Leeuwarden&hl=nl&gl=NL&ceid=NL:nl" target="_blank" rel="noopener noreferrer" class="news-source-link">Meer nieuws via Google Nieuws →</a>
+                            <nav id="news-pagination" class="video-pagination" aria-label="Nieuwspagina's"></nav>
+                        </div>
+                        <p style="font-size: 0.72rem; color: var(--muted); margin: 0;">Koppen en links via externe nieuwsbronnen; volledige artikelen openen bij de uitgever.</p>
                     </div>
                 </article>
             </div>
