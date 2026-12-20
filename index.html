@@ -684,12 +684,6 @@
             gap: 12px;
         }
 
-        .news-filters {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-        }
-
         .filter-chip {
             padding: 6px 11px;
             border-radius: 999px;
@@ -1398,14 +1392,9 @@
 
                 <article class="card news-panel" id="politie-nieuws">
                     <div>
-                        <span class="tag-pill">Nieuws · Leeuwarden & Politie</span>
-                        <h2>Nieuws, Gezocht & Vermist</h2>
-                        <p style="font-size: 0.88rem; color: var(--muted);">Leeuwarder nieuws en actuele politie-meldingen uit Fryslân.</p>
-                    </div>
-                    <div class="news-filters" role="tablist" aria-label="Filter nieuwsberichten">
-                        <button type="button" class="filter-chip active" data-filter="nieuws">Nieuws</button>
-                        <button type="button" class="filter-chip" data-filter="gezocht">Gezocht</button>
-                        <button type="button" class="filter-chip" data-filter="vermist">Vermist</button>
+                        <span class="tag-pill">Nieuws · Leeuwarden</span>
+                        <h2>Nieuws uit Leeuwarden</h2>
+                        <p style="font-size: 0.88rem; color: var(--muted);">Actuele lokale berichten uit Leeuwarden via Google Nieuws.</p>
                     </div>
                     <div id="news-list" class="news-panel-list"></div>
                     <div id="news-status" class="video-status" style="margin-top: 0;">Berichten worden geladen...</div>
@@ -1946,10 +1935,8 @@
             const newsList = document.getElementById("news-list");
             const newsStatus = document.getElementById("news-status");
             const newsPagination = document.getElementById("news-pagination");
-            const newsFilterBtns = Array.from(document.querySelectorAll(".filter-chip[data-filter]"));
 
-            let allPoliceItems = [];
-            let currentNewsFilter = "nieuws";
+            let allLeeuwardenItems = [];
             let currentNewsPage = 1;
 
             function formatDutchDate(dateStr) {
@@ -1985,7 +1972,7 @@
                 prevBtn.addEventListener("click", function () {
                     if (currentNewsPage > 1) {
                         currentNewsPage--;
-                        renderPoliceNews();
+                        renderLeeuwardenNews();
                     }
                 });
                 newsPagination.appendChild(prevBtn);
@@ -1999,41 +1986,22 @@
                 nextBtn.addEventListener("click", function () {
                     if (currentNewsPage < totalPages) {
                         currentNewsPage++;
-                        renderPoliceNews();
+                        renderLeeuwardenNews();
                     }
                 });
                 newsPagination.appendChild(nextBtn);
             }
 
-            function renderPoliceNews() {
-                const sourceLink = document.querySelector("#politie-nieuws .news-source-link");
-                if (sourceLink) {
-                    if (currentNewsFilter === "vermist") {
-                        sourceLink.href = "https://www.politie.nl/vermist?order=laatsteupdate-desc&subject=";
-                        sourceLink.textContent = "Alle vermissingen op Politie.nl →";
-                    } else if (currentNewsFilter === "gezocht") {
-                        sourceLink.href = "https://www.politie.nl/gezocht";
-                        sourceLink.textContent = "Alle gezochte personen op Politie.nl →";
-                    } else {
-                        sourceLink.href = "https://news.google.com/search?q=Leeuwarden&hl=nl&gl=NL&ceid=NL:nl";
-                        sourceLink.textContent = "Meer nieuws via Google Nieuws →";
-                    }
-                }
-
-                const targetType = currentNewsFilter === "nieuws" ? "leeuwarden" : currentNewsFilter;
-                const filtered = allPoliceItems.filter(function (item) {
-                    return item.type === targetType;
-                });
-
-                const totalPages = Math.max(1, Math.ceil(filtered.length / NEWS_PAGE_SIZE));
+            function renderLeeuwardenNews() {
+                const totalPages = Math.max(1, Math.ceil(allLeeuwardenItems.length / NEWS_PAGE_SIZE));
                 if (currentNewsPage > totalPages) currentNewsPage = totalPages;
 
                 const start = (currentNewsPage - 1) * NEWS_PAGE_SIZE;
-                const toShow = filtered.slice(start, start + NEWS_PAGE_SIZE);
+                const toShow = allLeeuwardenItems.slice(start, start + NEWS_PAGE_SIZE);
                 newsList.textContent = "";
 
                 if (!toShow.length) {
-                    newsStatus.textContent = "Momenteel geen actuele meldingen in deze categorie.";
+                    newsStatus.textContent = "Momenteel geen actuele berichten uit Leeuwarden.";
                 } else {
                     newsStatus.textContent = "";
                     toShow.forEach(function (item) {
@@ -2047,8 +2015,8 @@
                         meta.className = "news-meta";
 
                         const badge = document.createElement("span");
-                        badge.className = "news-badge " + (item.type || "nieuws");
-                        badge.textContent = item.label || "Nieuws";
+                        badge.className = "news-badge " + (item.type || "leeuwarden");
+                        badge.textContent = item.label || "Leeuwarden";
 
                         const dateEl = document.createElement("span");
                         dateEl.textContent = formatDutchDate(item.pubDate);
@@ -2068,56 +2036,32 @@
                 renderNewsPagination(totalPages);
             }
 
-            newsFilterBtns.forEach(function (btn) {
-                btn.addEventListener("click", function () {
-                    currentNewsFilter = btn.dataset.filter || "nieuws";
-                    currentNewsPage = 1;
-                    newsFilterBtns.forEach(function (b) {
-                        b.classList.toggle("active", b === btn);
-                    });
-                    renderPoliceNews();
-                });
-            });
-
-            async function loadPoliceNews() {
+            async function loadLeeuwardenNews() {
                 if (location.protocol === "file:") {
                     newsStatus.textContent = "Open via je live website om actuele berichten te laden.";
                     return;
                 }
                 try {
-                    const [polRes, gRes] = await Promise.allSettled([
-                        fetch("./politie.json", { cache: "no-store" }),
-                        fetch("./google-leeuwarden.json", { cache: "no-store" })
-                    ]);
-
-                    const combined = [];
-                    if (polRes.status === "fulfilled" && polRes.value.ok) {
-                        const data = await polRes.value.json();
-                        if (Array.isArray(data.items)) {
-                            combined.push(...data.items.filter(function (item) {
-                                return item.type !== "nieuws";
-                            }));
-                        }
+                    const res = await fetch("./google-leeuwarden.json", { cache: "no-store" });
+                    if (!res.ok) {
+                        newsStatus.textContent = "Nog geen berichten opgehaald. Start de GitHub Action één keer handmatig.";
+                        return;
                     }
-                    if (gRes.status === "fulfilled" && gRes.value.ok) {
-                        const data = await gRes.value.json();
-                        if (Array.isArray(data.items)) combined.push(...data.items);
-                    }
-
-                    if (!combined.length) {
-                        newsStatus.textContent = "Nog geen berichten opgehaald. Start de GitHub Actions één keer handmatig.";
+                    const data = await res.json();
+                    if (!Array.isArray(data.items) || !data.items.length) {
+                        newsStatus.textContent = "Momenteel geen actuele berichten uit Leeuwarden.";
                         return;
                     }
 
-                    allPoliceItems = combined;
+                    allLeeuwardenItems = data.items;
                     currentNewsPage = 1;
-                    renderPoliceNews();
+                    renderLeeuwardenNews();
                 } catch (err) {
                     console.error("Nieuws laden mislukt:", err);
                     newsStatus.textContent = "Kon nieuwsberichten nu niet laden.";
                 }
             }
-            loadPoliceNews();
+            loadLeeuwardenNews();
 
             let manualLockUntil = 0;
             const navLinks = Array.from(document.querySelectorAll(".desktop-nav a, .bottom-nav .nav-item"));

@@ -1,4 +1,4 @@
-const CACHE_NAME = "058online-v11";
+const CACHE_NAME = "058online-v12";
 const ASSETS = [
     "./",
     "./index.html",
