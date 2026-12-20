@@ -1351,7 +1351,7 @@
             <div class="header-actions">
                 <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Wissel tussen licht en donker thema" aria-pressed="false">
                     <svg id="theme-icon" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M12 3a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1zm0 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zm8-6a1 1 0 0 1-1 1h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zM6 12a1 1 0 0 1-1 1H4a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zm11.66-5.66a1 1 0 0 1 0 1.41l-.71.71a1 1 0 1 1-1.41-1.41l.71-.71a1 1 0 0 1 1.41 0zM7.46 16.54a1 1 0 0 1 0 1.41l-.71.71a1 1 0 1 1-1.41-1.41l.71-.71a1 1 0 0 1 1.41 0zm11.31 1.41a1 1 0 0 1-1.41 0l-.71-.71a1 1 0 1 1 1.41-1.41l.71.71a1 1 0 0 1 0 1.41zM7.46 7.46a1 1 0 0 1-1.41 0l-.71-.71A1 1 0 0 1 6.75 5.34l.71.71a1 1 0 0 1 0 1.41zM12 19a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1z" />
+                        <path d="M12 3a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1zm0 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zm8-6a1 1 0 0 1-1 1h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zM6 12a1 1 0 0 1-1 1H4a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zm11.66-5.66a1 1 0 0 1 0 1.41l-.71.71a1 1 0 1 1-1.41-1.41l.71-.71a1 1 0 0 1 1.41 0zM7.46 16.54a1 1 0 0 1 0 1.41l-.71.71a1 1 0 1 1-1.41-1.41l.71-.71a1 1 0 0 1 1.41 0zm11.31 1.41a1 1 0 0 1-1.41 0l-.71-.71a1 1 0 1 1-1.41-1.41l.71.71a1 1 0 0 1 0 1.41zM7.46 7.46a1 1 0 0 1-1.41 0l-.71-.71A1 1 0 0 1 6.75 5.34l.71.71a1 1 0 0 1 0 1.41zM12 19a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1z" />
                     </svg>
                     <span id="theme-label">Licht</span>
                 </button>
@@ -1400,18 +1400,17 @@
                     <div>
                         <span class="tag-pill">Nieuws · Leeuwarden & Politie</span>
                         <h2>Nieuws, Gezocht & Vermist</h2>
-                        <p style="font-size: 0.88rem; color: var(--muted);">Actuele meldingen uit regio Leeuwarden en Fryslân.</p>
+                        <p style="font-size: 0.88rem; color: var(--muted);">Leeuwarder nieuws en actuele politie-meldingen uit Fryslân.</p>
                     </div>
                     <div class="news-filters" role="tablist" aria-label="Filter nieuwsberichten">
                         <button type="button" class="filter-chip active" data-filter="nieuws">Nieuws</button>
-                        <button type="button" class="filter-chip" data-filter="leeuwarden">Leeuwarden</button>
                         <button type="button" class="filter-chip" data-filter="gezocht">Gezocht</button>
                         <button type="button" class="filter-chip" data-filter="vermist">Vermist</button>
                     </div>
                     <div id="news-list" class="news-panel-list"></div>
                     <div id="news-status" class="video-status" style="margin-top: 0;">Berichten worden geladen...</div>
                     <div class="news-panel-footer">
-                        <a href="https://www.politie.nl/nieuws" target="_blank" rel="noopener noreferrer" class="news-source-link">Alle berichten op Politie.nl →</a>
+                        <a href="https://news.google.com/search?q=Leeuwarden&hl=nl&gl=NL&ceid=NL:nl" target="_blank" rel="noopener noreferrer" class="news-source-link">Meer nieuws via Google Nieuws →</a>
                         <nav id="news-pagination" class="video-pagination" aria-label="Nieuwspagina's"></nav>
                     </div>
                 </article>
@@ -1605,7 +1604,7 @@
             const themeIcon = document.getElementById("theme-icon");
             const themeMeta = document.querySelector('meta[name="theme-color"]');
 
-            const SUN_PATH = '<path d="M12 3a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1zm0 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zm8-6a1 1 0 0 1-1 1h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zM6 12a1 1 0 0 1-1 1H4a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zm11.66-5.66a1 1 0 0 1 0 1.41l-.71.71a1 1 0 1 1-1.41-1.41l.71-.71a1 1 0 0 1 1.41 0zM7.46 16.54a1 1 0 0 1 0 1.41l-.71.71a1 1 0 1 1-1.41-1.41l.71-.71a1 1 0 0 1 1.41 0zm11.31 1.41a1 1 0 0 1-1.41 0l-.71-.71a1 1 0 1 1 1.41-1.41l.71.71a1 1 0 0 1 0 1.41zM7.46 7.46a1 1 0 0 1-1.41 0l-.71-.71A1 1 0 0 1 6.75 5.34l.71.71a1 1 0 0 1 0 1.41zM12 19a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1z" />';
+            const SUN_PATH = '<path d="M12 3a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1zm0 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zm8-6a1 1 0 0 1-1 1h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zM6 12a1 1 0 0 1-1 1H4a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zm11.66-5.66a1 1 0 0 1 0 1.41l-.71.71a1 1 0 1 1-1.41-1.41l.71-.71a1 1 0 0 1 1.41 0zM7.46 16.54a1 1 0 0 1 0 1.41l-.71.71a1 1 0 1 1-1.41-1.41l.71-.71a1 1 0 0 1 1.41 0zm11.31 1.41a1 1 0 0 1-1.41 0l-.71-.71a1 1 0 1 1-1.41-1.41l.71.71a1 1 0 0 1 0 1.41zM7.46 7.46a1 1 0 0 1-1.41 0l-.71-.71A1 1 0 0 1 6.75 5.34l.71.71a1 1 0 0 1 0 1.41zM12 19a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1z" />';
             const MOON_PATH = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />';
 
             function applyTheme(theme, persist) {
@@ -2012,17 +2011,18 @@
                     if (currentNewsFilter === "vermist") {
                         sourceLink.href = "https://www.politie.nl/vermist?order=laatsteupdate-desc&subject=";
                         sourceLink.textContent = "Alle vermissingen op Politie.nl →";
-                    } else if (currentNewsFilter === "leeuwarden") {
+                    } else if (currentNewsFilter === "gezocht") {
+                        sourceLink.href = "https://www.politie.nl/gezocht";
+                        sourceLink.textContent = "Alle gezochte personen op Politie.nl →";
+                    } else {
                         sourceLink.href = "https://news.google.com/search?q=Leeuwarden&hl=nl&gl=NL&ceid=NL:nl";
                         sourceLink.textContent = "Meer nieuws via Google Nieuws →";
-                    } else {
-                        sourceLink.href = "https://www.politie.nl/nieuws";
-                        sourceLink.textContent = "Alle berichten op Politie.nl →";
                     }
                 }
 
+                const targetType = currentNewsFilter === "nieuws" ? "leeuwarden" : currentNewsFilter;
                 const filtered = allPoliceItems.filter(function (item) {
-                    return item.type === currentNewsFilter;
+                    return item.type === targetType;
                 });
 
                 const totalPages = Math.max(1, Math.ceil(filtered.length / NEWS_PAGE_SIZE));
@@ -2093,7 +2093,11 @@
                     const combined = [];
                     if (polRes.status === "fulfilled" && polRes.value.ok) {
                         const data = await polRes.value.json();
-                        if (Array.isArray(data.items)) combined.push(...data.items);
+                        if (Array.isArray(data.items)) {
+                            combined.push(...data.items.filter(function (item) {
+                                return item.type !== "nieuws";
+                            }));
+                        }
                     }
                     if (gRes.status === "fulfilled" && gRes.value.ok) {
                         const data = await gRes.value.json();
