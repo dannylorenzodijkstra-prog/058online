@@ -1,6 +1,20 @@
 {
-  "updatedAt": "2026-12-21T14:52:25.123209+00:00",
+  "updatedAt": "2026-12-21T22:55:07.645697+00:00",
   "items": [
+    {
+      "type": "leeuwarden",
+      "label": "AD.nl",
+      "title": "Boyen en Kars uit de buurt van Leeuwarden steunen Serieus Request",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNbjVZdXlQTVZZajJzWTRpVXVid1ZpVDY4MFIwZk1hT0NoMGtITjN0Y0tSZmxGOTdBeGthTU9JcGxRd2NWemVXVWt0T3hOUjU3b2p1eTd5b283bUFtZy1JVGJNb0hxVHA3dWJONW9zcXZHc0UwbnhUV1liQk1sN2ZJYnV0WEdMeUVjTmx0UkF4bDlYajBpYnluMGppSUlHMmFHRjd5UUpIVGF4Vk55alE?oc=5",
+      "pubDate": "Mon, 21 Dec 2026 15:38:56 GMT"
+    },
+    {
+      "type": "leeuwarden",
+      "label": "Omrop Fryslân",
+      "title": "Bedrijfspand in Leeuwarden dicht vanwege 'centrale rol in drugshandel'",
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQU0lPZlBNdGFXWmdGYkxVOTh1QWhDaUZvYWxxc2hpUGQySFBxQ1BQZGlFY2NkcVJNeHdRZElweXNvdXVIMUdqZDRhemM2Q2hfZ3dVT3ZsclE0aEk0UXFPTXRWdklaUVZFdjEybXItTDRZaGdVbGt2WExpb3J0UzNCNEFCeS0wSTRMOE9OWnJfVGliSnp1RENIVEcycDhvakFYLTd2UWhsTTQ0U2lJOEFPcWdrU2lIQQ?oc=5",
+      "pubDate": "Mon, 21 Dec 2026 15:31:32 GMT"
+    },
     {
       "type": "leeuwarden",
       "label": "NOS",
@@ -10,10 +24,24 @@
     },
     {
       "type": "leeuwarden",
-      "label": "RTV Noord",
-      "title": "FC Groningen sluit het jaar af met 2-1 zege in Leeuwarden",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQR2RiQ2l2WEQ2VG1tZUhHWDdaYVpkcVNheGJqYkZPNnUwdXVuam9zR3NOdlFKYUFrdEJ6V1ZDb0hLcEpYemhpV1lpcUVFTTRENTZoMjlJWE5DM2JiQWtpVXp1VnRMOHlGT19TNmtlbWJzNmlqUjhwSVhLV21qUmRZOENJRGxzaGJpZmw0WHRJXzZ5NnAzUXdXalZwNA?oc=5",
-      "pubDate": "Sun, 20 Dec 2026 15:31:51 GMT"
+      "label": "Omrop Fryslân",
+      "title": "Topscorer El Arguioui wil met Cambuur 2027 in: \"Hoop dat ik het seizoen in Leeuwarden kan afmaken\"",
+      "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPamhYZlpuLXd3bnJ3Zk1LLVY0ZUxHTnJZeWJwemVuOUp3SGNuYTVUeE1wYVJMQTJhMXRhczdmMk9TMFMtWXF3SDdTX3I4eFhDS0R6djhvOGJEbEVUX01WNjhaakhjT25iUlppYjJrTUhnM3NFYU9kU1d3cFZJMzZUYnJ6dTV3RzZVT0FFTkRyZTZaWjFDd3hsUUJzS2pJSW92N1VoMVhYN2ZuN3RQbzZpdFVQTTktTlRUUmZwVXRZN0dMUURLX3ZHbHo4NTJWUG40ZXFuM3hNN3cwQQ?oc=5",
+      "pubDate": "Sun, 20 Dec 2026 17:26:00 GMT"
+    },
+    {
+      "type": "leeuwarden",
+      "label": "Leeuwarder Courant",
+      "title": "Jasmijn Sibma laat bij Wintermarathon in Leeuwarden ook alle mannen achter zich: ‘Dat was wel cool’",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQRTFNSWtkN0ZyU1o1ekdKQ2VNWDNtZnVWalZ1T0Z3VDE1b2xBUzlqdDM3NUxyVDRjSXZLR1BUUzhqTTR5SGIxWEJaeElobVFhQmsxRi1KZVZRZlFYLWVHVkpzTlVEeWlYWnE3aEQzM2dJbDlQdG9RLWJDeFNwOS0ydm1sTHJFZVhGZHpj?oc=5",
+      "pubDate": "Sun, 20 Dec 2026 16:16:44 GMT"
+    },
+    {
+      "type": "leeuwarden",
+      "label": "PSV Inside",
+      "title": "Smaakmaker Cambuur blijft wellicht in Leeuwarden bij PSV-move",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxONGlfNTc1MkQ0cmJUY3YwR3MyUXVZRWdmcktMdEhJWUIwSXdfMVN2MmxRLVNFREdYa1BDby0zMnBFSXZRZGZsQmpmRWFLMXlRQjhXcHJWSFphUkVXNTYxcDh2NnNhUk5zWmY5VU9kMmpoMFRuVksxQzVUeF91cmt6VVJxM3QxMFVDM29FTS1xSVBLRjR0aURJQQ?oc=5",
+      "pubDate": "Mon, 21 Dec 2026 15:13:00 GMT"
     },
     {
       "type": "leeuwarden",
@@ -24,31 +52,10 @@
     },
     {
       "type": "leeuwarden",
-      "label": "AD.nl",
-      "title": "Minder armoede, vaker een (bij)baan: zo gaat het met de kinderen in Leeuwarden",
-      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPekg5bEpQTHFGMklWYkI1WWJyOG9JMmJQSVJ5Y0xkRGpPYVQ4Vzl1X0hnS3BCMUNVcmUwZE1XNWdCYkpyOWFHRUQ2dDZxR1BLeGRacVA4M2RHMm91NW1GVEZhMDRVVUloamUxRkhfOEQyajNOMFlrQWZ4anFCNGI0cnJSWTBGZno5MU1TUmlYTkw0OW81bThUbTI3WklIVGFMM1hiTXFnX1UyNDk5TGYtTU9sTU8?oc=5",
-      "pubDate": "Mon, 21 Dec 2026 13:59:48 GMT"
-    },
-    {
-      "type": "leeuwarden",
-      "label": "Omrop Fryslân",
-      "title": "Veel schade bij botsing tussen twee busjes in Leeuwarden",
-      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQbzVYUEg1SzUtTDFjUVRPTkNwdVBMYS05ZjA5VzJSOXJUbXVJNUV0alpIY1ZkZ2dvdGxkWEZLb05vRUlSX3VyWldXWTl5bFlmLVZhS0FuVWRIVGhtcm5wQUhFZGlTNG5Kd3ZmN0FwVTJVNGQ3d2NHbjFMa2pRcWY1bVA1YTNRanY4cUJNbHRUS3Z4N2J1a01iLS02NDZPVnBENk50Wm1R?oc=5",
-      "pubDate": "Sat, 19 Dec 2026 06:20:12 GMT"
-    },
-    {
-      "type": "leeuwarden",
-      "label": "Leeuwarder Courant",
-      "title": "Niet meer stappen als jonge ouder? In Leeuwarden kan je raven met je kind. ‘Dit mag wel vaker, hoor’",
-      "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPeGxySDF0TGk5dnVINEp3STNiMVRvZ0gyRENRbktWbWhxREg0NmNrUG5ZQTJjclIxcWNpREtiX0xTMFFGUm9PaURNX2ViTFpnY2JHN2NuY0ZqSmlJeFVLbXgxbFRGSUZGR1BGVVdZcVJDc3R1WnhHZlMwWWc2NjlHd3M0SVN3RnpDSGRmbE1zUmxGd0lOLXA5MHFKZnhGWkxfNEY5REF4RFFxODVxRXFLdzZtam9yaUNZVTVwVzdMYmdCeDZqRTlhdmRCbVZhRi12RHJZR0MyeXh0Y1pZQXVsMUZqUlREUENXZWl3cQ?oc=5",
-      "pubDate": "Sun, 20 Dec 2026 18:35:00 GMT"
-    },
-    {
-      "type": "leeuwarden",
       "label": "RTV Noord",
-      "title": "De bal rolt in Leeuwarden waar Pelle Boevink onder de lat staat bij Groningen",
-      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOazlpWjNwb1A4eXRPMW5XY3JhLXZKMU15TDF4Q3hRNGJIcnkyekNpVnZFaGlhQW16MFFFT2lFMGZhOU9Ba2hVU01yWGcwdkhkbFRMX3VqWWZDVFJXYnBGSk02TkhnWkg0dWw4NWJQNTl2X1JXUUo1SWRTLVpHLWx0SHRxMjZKaUFLOHNyeUVOUTJscTdsZ3ZLQlJvSTRaeW1MTkpWYk9FN0Fic05WVjJoeUh3TXRxUQ?oc=5",
-      "pubDate": "Sun, 20 Dec 2026 13:34:18 GMT"
+      "title": "Tika de Jonge maakt gelijk in Leeuwarden (1-1)",
+      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNcHpGVkttT1FmdXBoNTZja0dPOVprOTlwLTRMWGtaLTl1eTY5b2RjSmJlOW43Tl9TWU8zRlR6VHgxRDdZYnBkMzJWOXVSVENmT0hWVTlYQkpqcWV5bEpjUHRUNGVfaVk1MFRGWnpYWVRScmI3WElnc2pwLXdhdmlvLXJFMnlmSmV0U2c?oc=5",
+      "pubDate": "Sun, 20 Dec 2026 14:48:45 GMT"
     },
     {
       "type": "leeuwarden",
@@ -59,10 +66,10 @@
     },
     {
       "type": "leeuwarden",
-      "label": "NieuwRechts",
-      "title": "Leeuwarden past vergunning aan om mega-azc door te drukken",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQOGVLTXV0UGhScHhfbHplbTJuLXlkMkRTejJSVDFOaU1wdzdnZnVEZlVvTmt2czBzN3FuLWhJSG5RTXN2d0czQjZ4aE03bXR0MHp1aGNqRnYtTloxdEdLUFg5R3gyeE9jLURvYVNBVEliU0FYSEEwM2plRVVIcmdDbW9keEtIeS1lY01MMWNzR2lNZw?oc=5",
-      "pubDate": "Mon, 21 Dec 2026 09:32:41 GMT"
+      "label": "De Dagelijkse Standaard",
+      "title": "Leeuwarden perst 450 asielzoekers naast vliegbasis met laffe truc en zet Friezen koud klem",
+      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQaFBRSmJac3NjaXZyM3ZUeFBPc0d1S2o4aVJ2NlBDeGtMcEc2Ty1JVmFZbXpHZENiOWFnM1RYNi1WaldpZndnNzluaVRNZmFjeGZvTEpwaG4zYVNSbXMxLWNWNjF0YzRTU1hNLUFWdGtKcGN3VHZ4UTVIbjhuZUNLNmZnNDVWeEZzM2x5dkNlVjZvMXR3QXNzNTZ3TjlQSGlTa2Y2Ym10UERNa2hoZ1dRVU5HTV94VkNyNFE?oc=5",
+      "pubDate": "Mon, 21 Dec 2026 07:05:00 GMT"
     },
     {
       "type": "leeuwarden",
@@ -73,17 +80,10 @@
     },
     {
       "type": "leeuwarden",
-      "label": "De Dagelijkse Standaard",
-      "title": "Leeuwarden perst 450 asielzoekers naast vliegbasis met laffe truc en zet Friezen koud klem",
-      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQaFBRSmJac3NjaXZyM3ZUeFBPc0d1S2o4aVJ2NlBDeGtMcEc2Ty1JVmFZbXpHZENiOWFnM1RYNi1WaldpZndnNzluaVRNZmFjeGZvTEpwaG4zYVNSbXMxLWNWNjF0YzRTU1hNLUFWdGtKcGN3VHZ4UTVIbjhuZUNLNmZnNDVWeEZzM2x5dkNlVjZvMXR3QXNzNTZ3TjlQSGlTa2Y2Ym10UERNa2hoZ1dRVU5HTV94VkNyNFE?oc=5",
-      "pubDate": "Mon, 21 Dec 2026 07:05:00 GMT"
-    },
-    {
-      "type": "leeuwarden",
-      "label": "FCUpdate.nl",
-      "title": "'PSV meldt zich in Leeuwarden en toont serieuze interesse in Cambuur-aanvaller'",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNS3JEZEtoMV90eFFHQkFtUXQ4QWJaeG5EcmFNdHRyR00tSGFyWFVnQVFWWkptSzJFZ0dubGNWYXpkaDFkaDAtcW5HMmpGX2h2MkY2UkpXSVkzR3UzRktDbTB5ZGhhRm16S1dJc0F3dVRGR3JZQkNBVk5WWTZXMG9aZG1XR1BuTkVyX19WODZkZnBtTGIyQmNYRElVbw?oc=5",
-      "pubDate": "Fri, 18 Dec 2026 13:10:09 GMT"
+      "label": "Leeuwarder Courant",
+      "title": "Jorian (12) uit Leeuwarden houdt trauma en FNS over aan vuurwerk bij Friese derby: ‘Denk eens na over de gevolgen’",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQVGNENnpaZ05vcjF5YlV2V2VxRm95QTVhU3g1MV85WThjTkhNQ0l0NzNBUkdnM09OeFduaUU2dy1jaEFNUTUtTEM1R0ItZDFpYWRfNkoyVXZWV0JMbkxLdS1qZEJWNnRPaGFsVEIzU3llMGlLUnJtRzlwMVhwT3BubDZYa3Nnc1ZZYmh2NTFfNDZLZ3hHb2JsWWhSZGxpU3VIb2c?oc=5",
+      "pubDate": "Mon, 21 Dec 2026 18:37:00 GMT"
     }
   ]
 }
