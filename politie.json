@@ -1,6 +1,24 @@
 {
-  "updatedAt": "2026-12-22T07:24:26.612Z",
+  "updatedAt": "2026-12-22T15:39:54.660Z",
   "items": [
+    {
+      "type": "gezocht",
+      "label": "Gezocht",
+      "title": "Kootstertille - Oplichting van oudere vrouw uit Kootstertille door nepagent",
+      "summary": "Een oudere vrouw uit Kootstertille werd op dinsdag 22 september rond 17:10 uur slachtoffer van oplichting door een nepagent. Een onbekende jongeman nam aan de Menno van Coehoorn...",
+      "link": "https://www.politie.nl/gezocht/opsporingsbericht/2026/september/oudere-vrouw-uit-kootstertille-slachtoffer-van-nepagent",
+      "pubDate": "Tue, 22 Dec 2026 10:12:00 GMT",
+      "ts": 1797934320000
+    },
+    {
+      "type": "gezocht",
+      "label": "Gezocht",
+      "title": "Drachten - Man doet aankoop met gestolen pinpas bij elektronicazaak in Drachten",
+      "summary": "Een oudere vrouw uit Drachten werd op maandag 3 augustus rond 15:30 uur slachtoffer van bankhelpdeskfraude. Herkent u deze verdachte? Meld het bij de politie!",
+      "link": "https://www.politie.nl/gezocht/opsporingsbericht/2026/november/01-man-doet-aankoop-met-gestolen-pinpas-bij-elektronicazaak-in-drachten",
+      "pubDate": "Tue, 22 Dec 2026 10:04:00 GMT",
+      "ts": 1797933840000
+    },
     {
       "type": "gezocht",
       "label": "Gezocht",
@@ -36,24 +54,6 @@
       "link": "https://www.politie.nl/nieuws/2026/december/10/drie-nepagenten-in-de-kraag-gevat.html",
       "pubDate": "Thu, 10 Dec 2026 14:54:00 GMT",
       "ts": 1796914440000
-    },
-    {
-      "type": "gezocht",
-      "label": "Gezocht",
-      "title": "Kootstertille - Oplichting van oudere vrouw uit Kootstertille door nepagent",
-      "summary": "Een oudere vrouw uit Kootstertille werd op dinsdag 22 september rond 17:10 uur slachtoffer van oplichting door een nepagent. Een onbekende jongeman nam aan de Menno van Coehoorn...",
-      "link": "https://www.politie.nl/gezocht/opsporingsbericht/2026/september/oudere-vrouw-uit-kootstertille-slachtoffer-van-nepagent",
-      "pubDate": "Wed, 02 Dec 2026 09:21:00 GMT",
-      "ts": 1796203260000
-    },
-    {
-      "type": "gezocht",
-      "label": "Gezocht",
-      "title": "Drachten - Man doet aankoop met gestolen pinpas bij elektronicazaak in Drachten",
-      "summary": "Een oudere vrouw uit Drachten werd op maandag 3 augustus rond 15:30 uur slachtoffer van bankhelpdeskfraude. Ze geeft haar pinpas mee aan de deur. We tonen de verdachte eerst met...",
-      "link": "https://www.politie.nl/gezocht/opsporingsbericht/2026/november/01-man-doet-aankoop-met-gestolen-pinpas-bij-elektronicazaak-in-drachten",
-      "pubDate": "Fri, 27 Nov 2026 13:17:00 GMT",
-      "ts": 1795785420000
     },
     {
       "type": "gezocht",
