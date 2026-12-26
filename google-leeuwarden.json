@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T12:48:45.869799+00:00",
+  "updatedAt": "2026-12-26T18:44:40.101455+00:00",
   "items": [
     {
       "type": "leeuwarden",
@@ -24,13 +24,6 @@
     },
     {
       "type": "leeuwarden",
-      "label": "Voetbal International",
-      "title": "Ook Villarreal meldt zich in Leeuwarden voor Hamache",
-      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNRjBZRkpmSGlwQVl0djA0UU40Z0x4S1R2Ri1vOXBZM3o0bUxla0V0VHl1RDgxUm5mcHNoS0pjRGVWY01MeXlXRGc4WlgtalRHWlo0cHlZek1EVzc0VWU5Vm9DVEs3Rnc1NXRpRGg1VzZrc2d4N1hOcVptNnpfenZnWGtIWQ?oc=5",
-      "pubDate": "Sat, 26 Dec 2026 12:10:38 GMT"
-    },
-    {
-      "type": "leeuwarden",
       "label": "AD.nl",
       "title": "Vrijdag 1 woninginbraak in Leeuwarden",
       "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQWTFNal90eHdoU3hVc0JYWFlxN1FoSU5JUDFEa2dVcFA3aWg0X09ZSlhZdXdnN0d0SlE1X1B2YzdmaWx3ZGJqaHNraTd0aXN5dWZ4YzhGMHRjYkdleDlaSENkSU9hd1FpS05WNS1MSXYwLW1fQk85Z3M3MWFIOHBydksxYjFFT2xELWxlZDI2V2M?oc=5",
@@ -38,17 +31,17 @@
     },
     {
       "type": "leeuwarden",
+      "label": "Voetbal International",
+      "title": "Ook Villarreal meldt zich in Leeuwarden voor Hamache",
+      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNRjBZRkpmSGlwQVl0djA0UU40Z0x4S1R2Ri1vOXBZM3o0bUxla0V0VHl1RDgxUm5mcHNoS0pjRGVWY01MeXlXRGc4WlgtalRHWlo0cHlZek1EVzc0VWU5Vm9DVEs3Rnc1NXRpRGg1VzZrc2d4N1hOcVptNnpfenZnWGtIWQ?oc=5",
+      "pubDate": "Sat, 26 Dec 2026 12:10:38 GMT"
+    },
+    {
+      "type": "leeuwarden",
       "label": "Reformatorisch Dagblad",
       "title": "Studenten brengen met Ontbijtfiets koffie en broodjes bij dakloze mensen in Leeuwarden",
       "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQdVZsNWppUmdUMkgzdnNad3h2aGFoaDN3Y2o1V21yRnRnV21neVY1aGlHVEs1ZmYwLUhUeFdLTnVqQUluckYwa1pWZkYyeHhQX3RXNGdVU3VYSVdIcjVYdm42Z25rSTFuWjU3bHh5WHBDTWNEYW1jNVl5S3UxVHVDSzhCd2RBQkZWYjc1NjVVYUlKS1JRYmFoRkpOTldZUTBjalFvZ0JnN3JISDVyZmxDdUtn?oc=5",
       "pubDate": "Wed, 23 Dec 2026 08:48:49 GMT"
-    },
-    {
-      "type": "leeuwarden",
-      "label": "112Fryslan",
-      "title": "Alerte buurtbewoner voorkomt erger bij containerbrand in Leeuwarden",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOY1gwWmo2aXhrNXB0TlF4azhTMk1Fd25PUE95Nkt4QWF5N1BLTWZOWXlMbEVNdG1nd3BpY0ozVzZfVFp5ZV9JZzdudEhPZTdiQmJDdXRORXB2SElFNHRjZjZoLURKZmlRQ0xYOVoyVlZwVThNZGhnNFFUZElVNXQ2WWJ3ZmFQTTd2M3lKOVN1REdPcEZy?oc=5",
-      "pubDate": "Fri, 25 Dec 2026 09:14:44 GMT"
     },
     {
       "type": "leeuwarden",
@@ -81,9 +74,16 @@
     {
       "type": "leeuwarden",
       "label": "AD.nl",
-      "title": "Ongeval met letsel op Groningerstraatweg in Leeuwarden",
-      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOWHJzeksyOW4xVWN4ZzByTWdnQTFwOUZoY2JoTFlkUzNITVRMQjZRejFqZ3V0RWxnMEwyX3Zfanh2SFpJdjlseW4zV09MNFlhb29EVzgxdlIxN2pHakxSaG1kNDZUU0xxQmVFQmF0clpXbWduT3hBNGo0N1NtSW03cWRrd1pveGRMalYtVjZSM3JHUVZEaHoteHlUQXZMM2FuRXNrSzkyTQ?oc=5",
-      "pubDate": "Thu, 24 Dec 2026 17:39:16 GMT"
+      "title": "Ongeval met letsel op van Miereveltplantsoen in Leeuwarden",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPZ0JvelVqd1BvdlNJRTNPdVUySmFnTHF4bGxTMjNZRmhZYTFGYWJmUURRV2FBcUYwcE5HMzlMM2RzVkI1NGFVOVRnUl9NZjNHRExELUlzV0Iyb0JQZVktYWVEMlBjN3BoTmtZTHVxMHotazdSeHpKQl8xYVJULWF2QkpPcUk4UVhiaXg2dXhUdlM5M01mclFyOC0yanRSVlMxdExxRHBtWGZsZUk0?oc=5",
+      "pubDate": "Thu, 24 Dec 2026 11:52:10 GMT"
+    },
+    {
+      "type": "leeuwarden",
+      "label": "AD.nl",
+      "title": "Ongeval met letsel op Franklinstraat in Leeuwarden",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQSFFKYW51X0dyV29iaDZ0WWpMNjZ0TzhtWndrWmRUd3NTREx0WHB6YVYzWFBEeGszVWpsWFFuNTRHSXdTY3dMTlFtUWdmRWQtVElGNHhZZXpGb0ZsWGxGMC04d2VsaElNMG02Zm5najBYbjdwM2RVTEVwY3gtRDVwNndEM0g2cmNYZm1fQ1RlYmhEOC01MzU4aF9zU1FJWUlJMGc?oc=5",
+      "pubDate": "Thu, 24 Dec 2026 11:53:31 GMT"
     }
   ]
 }
