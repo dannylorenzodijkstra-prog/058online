@@ -1,27 +1,6 @@
 {
-  "updatedAt": "2026-12-26T18:44:40.101455+00:00",
+  "updatedAt": "2026-12-26T23:30:37.729577+00:00",
   "items": [
-    {
-      "type": "leeuwarden",
-      "label": "AD.nl",
-      "title": "Persoon te water Borniastraat in Leeuwarden",
-      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNYnhrZjNxQzhkamdPZmhsTWhKZFBKUjVaNHFlVjlYUXc4Xy1sTV9Cakd3TTNXa3A0a0F1eHR6eUhZUUszSGk1ZF93YXpfcnU2ZmE1MUxjVVZIY2l6VWpTUjV6UGVMbUFkZHlrYlFQVTBnUGJuMHZSTnlkQ3ZNYTM2RjViRmNWT1cwVFc2cTY2WWMtbHlUYXk0TQ?oc=5",
-      "pubDate": "Fri, 25 Dec 2026 11:14:27 GMT"
-    },
-    {
-      "type": "leeuwarden",
-      "label": "Alarmeringen.nl",
-      "title": "Persoon te water Borniastraat in Leeuwarden",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQcFhRSmlUbkYxMVdkbzdxTUh3N3hvTkwtOC12WlhYYlZBU3BRY2RMalVWT1IwRC1UMG14bmhJcWVzTHc0YXNTWmJwOHhtbkY2TGdrZDd6XzdkYTl0TnRKMzBhODlQbkQ3QlI5a2dJYlhsUGlmXzdoZGhoRHNlQzJHX2REWjVfUlg3aFVhVGxUVEUtc3phZTRPYnNacnYyTFJTTjdCcmZqaHhra3p6UzM0Qw?oc=5",
-      "pubDate": "Fri, 25 Dec 2026 11:14:20 GMT"
-    },
-    {
-      "type": "leeuwarden",
-      "label": "112Fryslan",
-      "title": "Groot alarm vanwege kinderfietsje in het water Abbingapark Leeuwarden",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQbl9CZUIwWjE0cjRidG9Kdl8wTGIxOFlQXzNyWlJyVzg3ZDB1MzlUMGRTbTNaSTdEZEUwSDNNS2FqS3FHdHdoU0plZzJBWV9JQjFKaDJjSFczRTJzR0VOcG8tRFZnTUp0eWxyVkNQV1FjcVVXMnBBZkZMT3g4dmU2N0NEM2h3ODNqZTgyY0t6eWtQem5Hbmw0?oc=5",
-      "pubDate": "Fri, 25 Dec 2026 12:38:19 GMT"
-    },
     {
       "type": "leeuwarden",
       "label": "AD.nl",
@@ -38,10 +17,17 @@
     },
     {
       "type": "leeuwarden",
-      "label": "Reformatorisch Dagblad",
-      "title": "Studenten brengen met Ontbijtfiets koffie en broodjes bij dakloze mensen in Leeuwarden",
-      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQdVZsNWppUmdUMkgzdnNad3h2aGFoaDN3Y2o1V21yRnRnV21neVY1aGlHVEs1ZmYwLUhUeFdLTnVqQUluckYwa1pWZkYyeHhQX3RXNGdVU3VYSVdIcjVYdm42Z25rSTFuWjU3bHh5WHBDTWNEYW1jNVl5S3UxVHVDSzhCd2RBQkZWYjc1NjVVYUlKS1JRYmFoRkpOTldZUTBjalFvZ0JnN3JISDVyZmxDdUtn?oc=5",
-      "pubDate": "Wed, 23 Dec 2026 08:48:49 GMT"
+      "label": "Alarmeringen.nl",
+      "title": "Persoon te water Borniastraat in Leeuwarden",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQcFhRSmlUbkYxMVdkbzdxTUh3N3hvTkwtOC12WlhYYlZBU3BRY2RMalVWT1IwRC1UMG14bmhJcWVzTHc0YXNTWmJwOHhtbkY2TGdrZDd6XzdkYTl0TnRKMzBhODlQbkQ3QlI5a2dJYlhsUGlmXzdoZGhoRHNlQzJHX2REWjVfUlg3aFVhVGxUVEUtc3phZTRPYnNacnYyTFJTTjdCcmZqaHhra3p6UzM0Qw?oc=5",
+      "pubDate": "Fri, 25 Dec 2026 11:14:20 GMT"
+    },
+    {
+      "type": "leeuwarden",
+      "label": "112Fryslan",
+      "title": "Groot alarm vanwege kinderfietsje in het water Abbingapark Leeuwarden",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQbl9CZUIwWjE0cjRidG9Kdl8wTGIxOFlQXzNyWlJyVzg3ZDB1MzlUMGRTbTNaSTdEZEUwSDNNS2FqS3FHdHdoU0plZzJBWV9JQjFKaDJjSFczRTJzR0VOcG8tRFZnTUp0eWxyVkNQV1FjcVVXMnBBZkZMT3g4dmU2N0NEM2h3ODNqZTgyY0t6eWtQem5Hbmw0?oc=5",
+      "pubDate": "Fri, 25 Dec 2026 12:38:19 GMT"
     },
     {
       "type": "leeuwarden",
@@ -84,6 +70,20 @@
       "title": "Ongeval met letsel op Franklinstraat in Leeuwarden",
       "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQSFFKYW51X0dyV29iaDZ0WWpMNjZ0TzhtWndrWmRUd3NTREx0WHB6YVYzWFBEeGszVWpsWFFuNTRHSXdTY3dMTlFtUWdmRWQtVElGNHhZZXpGb0ZsWGxGMC04d2VsaElNMG02Zm5najBYbjdwM2RVTEVwY3gtRDVwNndEM0g2cmNYZm1fQ1RlYmhEOC01MzU4aF9zU1FJWUlJMGc?oc=5",
       "pubDate": "Thu, 24 Dec 2026 11:53:31 GMT"
+    },
+    {
+      "type": "leeuwarden",
+      "label": "AD.nl",
+      "title": "Persoon te water Borniastraat in Leeuwarden",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNYnhrZjNxQzhkamdPZmhsTWhKZFBKUjVaNHFlVjlYUXc4Xy1sTV9Cakd3TTNXa3A0a0F1eHR6eUhZUUszSGk1ZF93YXpfcnU2ZmE1MUxjVVZIY2l6VWpTUjV6UGVMbUFkZHlrYlFQVTBnUGJuMHZSTnlkQ3ZNYTM2RjViRmNWT1cwVFc2cTY2WWMtbHlUYXk0TQ?oc=5",
+      "pubDate": "Fri, 25 Dec 2026 11:14:27 GMT"
+    },
+    {
+      "type": "leeuwarden",
+      "label": "AD.nl",
+      "title": "Donderdag 1 woninginbraak in Leeuwarden",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNVHhmTldFaGYwNXh2VmxYeXNYV0JiVHlqTUdJdWxhV0s0N2pydV9xWkp1ZEh2UmF0TGdvWjhKOENaTlQ3V0V1Rzk0Q0NjNTdMU3lEVjNyeEpkMm0tMXhkWW1WemJ4UEJyVi1BUXA0Qnl1NFd4TXNKX2R6TXFYbXNBNWdkR3JqMjAzV3VaU2FENXR2NEk?oc=5",
+      "pubDate": "Fri, 25 Dec 2026 10:00:55 GMT"
     }
   ]
 }
