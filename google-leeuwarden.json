@@ -1,6 +1,13 @@
 {
-  "updatedAt": "2026-12-27T23:39:41.057297+00:00",
+  "updatedAt": "2026-12-28T05:54:56.118367+00:00",
   "items": [
+    {
+      "type": "leeuwarden",
+      "label": "Friesch Dagblad",
+      "title": "Leeuwarden groeit, Súdwest-Fryslân krimpt: inwonertal in 2026",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNSnNfWnVmN3JpeTBRUmtpTU9yckpKaU90emxyY2ZtNUxqcU1SX1ZEbGdQSkhSSDROSjBzVDJUcXhnR2V4M09qeS1sRGZja0J1SWFjbDRnalNxVmFoaFFhZGZrZUg4cnhQUjNqVHBlZ2ZCbktqWDk5M2Uwb0J6aFY0SWJsM05ramRILWNkM0dvTGlzUGxEQ1NuNS03ajM1djIt?oc=5",
+      "pubDate": "Mon, 28 Dec 2026 05:32:02 GMT"
+    },
     {
       "type": "leeuwarden",
       "label": "AD.nl",
@@ -24,10 +31,10 @@
     },
     {
       "type": "leeuwarden",
-      "label": "AD.nl",
-      "title": "Wat weet jij over het afgelopen jaar in Leeuwarden? Test je kennis met deze eindejaarsquiz",
-      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPOHJvbFlDd2NUV2xmdExjSHdsTmt0UzBWWWdjVUJ1Z3dQaVZiVWV2VFdUSUVobVBWTGlzM1BjWnR0UDJiQXdpa1dFeVpzeVBtemJzdjJGVzA0OWFual83UVhSZ2VyZzBwZ3d1TkRFT1g0cUFpV01aTUpVV1Z4MG9TNFpKTzNScjRXaXpxYWJaVTBqS2FfUHlBelZuSE9iblI1S0tpc3N2SnNhNkkzX0liZ1JvM0VCaDNnMkU4VG5GSHZZMzh2dk5J?oc=5",
-      "pubDate": "Sun, 27 Dec 2026 08:01:00 GMT"
+      "label": "112Fryslan",
+      "title": "Alerte buurtbewoner voorkomt erger bij containerbrand in Leeuwarden",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOY1gwWmo2aXhrNXB0TlF4azhTMk1Fd25PUE95Nkt4QWF5N1BLTWZOWXlMbEVNdG1nd3BpY0ozVzZfVFp5ZV9JZzdudEhPZTdiQmJDdXRORXB2SElFNHRjZjZoLURKZmlRQ0xYOVoyVlZwVThNZGhnNFFUZElVNXQ2WWJ3ZmFQTTd2M3lKOVN1REdPcEZy?oc=5",
+      "pubDate": "Fri, 25 Dec 2026 09:14:44 GMT"
     },
     {
       "type": "leeuwarden",
@@ -35,6 +42,13 @@
       "title": "Heb jij Kattie, Jack of Jopie gezien? Deze drie huisdieren worden in Leeuwarden vermist",
       "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPNDNacVNtekNIdUY3WkJuaGJHN3pDS0FmWFJxUk80N3UyT3IwOElFc2xHc2lTQVFERE1VQmlwNXFGR0RTdkNSVVA5Yi1QX1QwVTYwVTY3RFRsZEFtUGlJcW9aNUt2YlZDUURtdHZDNzRtV3d2Vk1XUlNoRTVPR1oxMmhQOUhnQlZkZl9DdkZjS2Z0cXlfRmkwYjBiQVFDeUJ5TWoxd3NOaElxUGxOdzFOMXBTNHgxeENlc20wQkphbTV5dw?oc=5",
       "pubDate": "Sun, 27 Dec 2026 10:11:20 GMT"
+    },
+    {
+      "type": "leeuwarden",
+      "label": "AD.nl",
+      "title": "Wat weet jij over het afgelopen jaar in Leeuwarden? Test je kennis met deze eindejaarsquiz",
+      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPOHJvbFlDd2NUV2xmdExjSHdsTmt0UzBWWWdjVUJ1Z3dQaVZiVWV2VFdUSUVobVBWTGlzM1BjWnR0UDJiQXdpa1dFeVpzeVBtemJzdjJGVzA0OWFual83UVhSZ2VyZzBwZ3d1TkRFT1g0cUFpV01aTUpVV1Z4MG9TNFpKTzNScjRXaXpxYWJaVTBqS2FfUHlBelZuSE9iblI1S0tpc3N2SnNhNkkzX0liZ1JvM0VCaDNnMkU4VG5GSHZZMzh2dk5J?oc=5",
+      "pubDate": "Sun, 27 Dec 2026 08:01:00 GMT"
     },
     {
       "type": "leeuwarden",
@@ -53,6 +67,13 @@
     {
       "type": "leeuwarden",
       "label": "AD.nl",
+      "title": "Middelbrand op Borniastraat in Leeuwarden",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNdjZza1NPRnNtdEh0WjE4d3FacFNadXBWczdFeWZoZ0Y4UDk4eng0eXZVaXIwZWRtZ0pJcmd4QzJOb3pmRUM4eEl4ZEQ1bUpLNG1NQ2l4OHgwNWdYTlhWLWdORFNhLTA5MG00NXlUZGJBZk5aN1VmdEhNUllrNC0zTExHdEY5YnBVSlltMFVFbnJqblJaMnc?oc=5",
+      "pubDate": "Fri, 25 Dec 2026 18:27:22 GMT"
+    },
+    {
+      "type": "leeuwarden",
+      "label": "AD.nl",
       "title": "Leeuwarden heeft gestemd voor de Top 2000: twee liedjes voor het eerst in de top tien",
       "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNVDRveGdDYjAybHhTMnl2YzJTaFpKQThYdlJkQjVGX1ZheHZLcVBiU0hLZlZjY0gzOElVdDJvWG5ibDM3QXpSaExJeU5qNkt1N1pGZ01TOTJyNnFWQllPYkYtZmZfR2FsemhpQnl4Y3lYSzJhOXQtX2RkQnVGNU85LV90bFktdVplcXRlWWpPY3h3VUFmVVU3dnhmMnhjOEZPaDBBcWFCbEE0LV9WY1dkQ0Vxb0FtX2ZCbUdCZ3FJUFQ?oc=5",
       "pubDate": "Fri, 25 Dec 2026 08:00:00 GMT"
@@ -63,27 +84,6 @@
       "title": "Auto slaat over de kop op N355 bij Leeuwarden en belandt met achterkant in greppel",
       "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQZF9ZQThnZ21jaGZMMDlkQmlVZDBvVkxCOUZkai1qRmtmbGUzaDB6dGVXMnI1VEpCaFU4QU42a0cxc1VJalFFSDJ5VFYtQ3hsZGQwaWQ1NGtPVTNNYURuaGF2OERxSTFrNmk0emVqcnRWRlBIUUpwTEppeWM1b09vWnFCVnFZQzhoMXJWaVVJSnY2bTZHZDlObGxHTWlSaU84Q044bTFzWTBqd2w2NVhndnk1RHdqakhObDBkcE1jbHRrazJfX2U4Vno2Z1Q?oc=5",
       "pubDate": "Thu, 24 Dec 2026 17:39:16 GMT"
-    },
-    {
-      "type": "leeuwarden",
-      "label": "AD.nl",
-      "title": "Persoon te water Borniastraat in Leeuwarden",
-      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNYnhrZjNxQzhkamdPZmhsTWhKZFBKUjVaNHFlVjlYUXc4Xy1sTV9Cakd3TTNXa3A0a0F1eHR6eUhZUUszSGk1ZF93YXpfcnU2ZmE1MUxjVVZIY2l6VWpTUjV6UGVMbUFkZHlrYlFQVTBnUGJuMHZSTnlkQ3ZNYTM2RjViRmNWT1cwVFc2cTY2WWMtbHlUYXk0TQ?oc=5",
-      "pubDate": "Fri, 25 Dec 2026 11:14:27 GMT"
-    },
-    {
-      "type": "leeuwarden",
-      "label": "Gemeente Leeuwarden",
-      "title": "Nieuwjaarsbijeenkomst maandag 4 januari 2027",
-      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOdUludkJsZjNCVUJ3YWZrZUtQM0JXSWgyeFdMTFl6Rmw3LXZvaV9faEdqSThzQjVPR2lqZWQ4R3licjVtaFZ3MnJqVlFERXgyLWVGay1QSWR3dkpLNmFZbWF2RjZVd3lNZzRTYkltZFNvSzI4N2I3WEh2S2xJckVud29XZlNHWW1OREcxeWtiNERKUlJDYlpNZ3JXN1NPd3RweDJNbmhPc0xKVTZxa3c?oc=5",
-      "pubDate": "Tue, 22 Dec 2026 13:55:19 GMT"
-    },
-    {
-      "type": "leeuwarden",
-      "label": "Omrop Fryslân",
-      "title": "Brand in wooncomplex Leeuwarden: vier mensen naar het ziekenhuis, dertig bewoners opgevangen in hotel, één kat dood",
-      "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNZGM4ZnY0a0tZd2NsQTVOYjNYZUdRU2xITTdiQTlRYjc2Mmppbmp0TWg0VWYyYlNNS0s5dHRpVVVUT0xBdWFqOGdnZVdaTWJheEFOdmZPeU0yclhDYTc5dXZMcVpyX29XS2dmd1dKWUxNTXpNZXVKVXhlZ1Bhal9zNV9EVW96VlpPWEhvaTFQczB2NVFsS0VIMVNsWjd4b25sY0xZVnUyM0dJRnFhOXVaWXp2YXQ3T3JyaGlndFEzcndEU1pSQmlaeXNEdzBxX0ZsNVN6al82OGtYVGs2OHlERVVMV3oyTXVMLTJNM1ViZXo?oc=5",
-      "pubDate": "Wed, 16 Dec 2026 08:00:00 GMT"
     }
   ]
 }
