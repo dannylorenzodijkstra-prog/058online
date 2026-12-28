@@ -1,24 +1,6 @@
 {
-  "updatedAt": "2026-12-28T05:27:58.524Z",
+  "updatedAt": "2026-12-28T15:55:31.358Z",
   "items": [
-    {
-      "type": "gezocht",
-      "label": "Gezocht",
-      "title": "Deze zaak is niet meer actueel.",
-      "summary": "",
-      "link": "https://www.politie.nl/gezocht/opsporingsbericht/2026/september/oudere-vrouw-uit-kootstertille-slachtoffer-van-nepagent",
-      "pubDate": "Wed, 23 Dec 2026 10:43:43 GMT",
-      "ts": 1798022623000
-    },
-    {
-      "type": "gezocht",
-      "label": "Gezocht",
-      "title": "Deze zaak is niet meer actueel.",
-      "summary": "",
-      "link": "https://www.politie.nl/gezocht/opsporingsbericht/2026/november/01-man-doet-aankoop-met-gestolen-pinpas-bij-elektronicazaak-in-drachten",
-      "pubDate": "Wed, 23 Dec 2026 10:09:09 GMT",
-      "ts": 1798020549000
-    },
     {
       "type": "gezocht",
       "label": "Gezocht",
@@ -54,15 +36,6 @@
       "link": "https://www.politie.nl/nieuws/2026/december/10/drie-nepagenten-in-de-kraag-gevat.html",
       "pubDate": "Thu, 10 Dec 2026 14:54:00 GMT",
       "ts": 1796914440000
-    },
-    {
-      "type": "gezocht",
-      "label": "Gezocht",
-      "title": "Deze zaak is niet meer actueel.",
-      "summary": "",
-      "link": "https://www.politie.nl/gezocht/opsporingsbericht/2026/augustus/01-ernstige-mishandeling-bij-tankstation-noorderdwarsvaart",
-      "pubDate": "Wed, 25 Nov 2026 09:58:54 GMT",
-      "ts": 1795600734000
     },
     {
       "type": "gezocht",
@@ -121,15 +94,6 @@
     {
       "type": "gezocht",
       "label": "Gezocht",
-      "title": "Deze zaak is niet meer actueel.",
-      "summary": "",
-      "link": "https://www.politie.nl/gezocht/opsporingsbericht/2026/oktober/01-man-pint-met-gestolen-pinpas-in-leeuwarden-almere-en-regio-alkmaar",
-      "pubDate": "Mon, 05 Oct 2026 11:49:36 GMT",
-      "ts": 1791200976000
-    },
-    {
-      "type": "gezocht",
-      "label": "Gezocht",
       "title": "Heerenveen - Brand bij bedrijf aan de Industrieweg in Heerenveen",
       "summary": "Bij een bedrijf aan de Industrieweg in Heerenveen woedde een brand op maandag 28 september. Inmiddels zijn er aanwijzingen dat het gaat om brandstichting. Heeft u iets gezien of...",
       "link": "https://www.politie.nl/gezocht/getuigenoproep/2026/september/politie-doet-onderzoek-naar-brand-aan-de-industrieweg-in-heerenveen",
@@ -180,6 +144,42 @@
       "link": "https://www.politie.nl/nieuws/2026/september/4/01-voetganger-ernstig-gewond-bij-aanrijding-met-politieauto-in-drachten.html",
       "pubDate": "Fri, 04 Sep 2026 13:33:00 GMT",
       "ts": 1788528780000
+    },
+    {
+      "type": "nieuws",
+      "label": "Nieuws",
+      "title": "Sneek - Aanhoudingen in onderzoek naar mogelijk geweldsincident in Sneek",
+      "summary": "De politie heeft in de afgelopen dagen drie aanhoudingen verricht voor een mogelijk geweldsincident op maandag 24 augustus in Sneek. Een 32-jarige man uit Sneek raakte ernstig g...",
+      "link": "https://www.politie.nl/nieuws/2026/september/1/01-aanhoudingen-in-onderzoek-naar-mogelijk-geweldsincident-in-sneek.html",
+      "pubDate": "Tue, 01 Sep 2026 10:04:00 GMT",
+      "ts": 1788257040000
+    },
+    {
+      "type": "gezocht",
+      "label": "Gezocht",
+      "title": "Leeuwarden - Eigenaar sieraden gezocht - Leeuwarden",
+      "summary": "Herkent u (één van) deze sieraden? In juli zijn er tijdens een controle bij een juwelierszaak in Leeuwarden diverse waardevolle goederen aangetroffen. De politie vermoedt dat de...",
+      "link": "https://www.politie.nl/gezocht/eigenaar-gezocht/2026/augustus/01-eigenaar-sieraden-gezocht-leeuwarden",
+      "pubDate": "Tue, 18 Aug 2026 14:43:00 GMT",
+      "ts": 1787064180000
+    },
+    {
+      "type": "gezocht",
+      "label": "Gezocht",
+      "title": "Wolvega - Oplichting/diefstal – Steenwijkerweg – Wolvega",
+      "summary": "Herken jij deze verdachte? Hij wordt verdacht van het stelen van sieraden van een oudere vrouw aan de Steenwijkerweg in Wolvega op maandag 18 mei. Meld het bij de politie via 08...",
+      "link": "https://www.politie.nl/gezocht/opsporingsbericht/2026/mei/01-oplichting-diefstal-steenwijkerweg-wolvega",
+      "pubDate": "Wed, 05 Aug 2026 09:30:00 GMT",
+      "ts": 1785922200000
+    },
+    {
+      "type": "gezocht",
+      "label": "Gezocht",
+      "title": "Drachten - Diefstal met geweld - Reidingpark - Drachten",
+      "summary": "In het centrum van Drachten vond in de nacht van 4 op 5 juli tussen 02.30 en 05.00 uur een diefstal met geweld plaats. We zoeken getuigen, waaronder een man en vrouw die rond 03...",
+      "link": "https://www.politie.nl/gezocht/getuigenoproep/2026/juli/01-diefstal-met-geweld---reidingpark---drachten",
+      "pubDate": "Wed, 05 Aug 2026 07:00:00 GMT",
+      "ts": 1785913200000
     }
   ]
 }
