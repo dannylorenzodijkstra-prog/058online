@@ -1,20 +1,6 @@
 {
-  "updatedAt": "2026-12-29T17:50:43.154095+00:00",
+  "updatedAt": "2026-12-29T23:24:28.770528+00:00",
   "items": [
-    {
-      "type": "leeuwarden",
-      "label": "Omrop Fryslân",
-      "title": "\"Het werk is leuk en ik leer de Nederlandse taal\": gemeente Leeuwarden helpt vluchtelingen aan een baan",
-      "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPUEJXUnlQVEZ0ZGdrXzI0UXpRdy1Cck5YRUNEbmg2M284MlNOb1o1dXU5VGFiSkhzMF9mMDlnZlZCZWNnNDA2QmxnZGlwV1NlT0hGRU5ickZXSUNjQWI0X2dSaXRrLUpHSGthNVduRHBGNVFXWXYwcERkTVIxTFNxVlJpWmlvU2tYcmV3RUdfZm4yZC1ibFNoWTA0RF83b19sbmRyUDE0T1d0eVEyekVESTdoVjJsSmZuZ00yUHAxcHgxZlZoNmU3SUQyV1JjSGVmSE5QdVJYSGNyeGFPTm5xSw?oc=5",
-      "pubDate": "Tue, 29 Dec 2026 14:50:26 GMT"
-    },
-    {
-      "type": "leeuwarden",
-      "label": "bnnvara",
-      "title": "Ook de buren van vliegbasis Leeuwarden verdienen bescherming",
-      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQYk5YcTdKQ3BKeC1ycVBtZW1ScGdpYk16VjEwamZBMFREYS1oQ1hwWkxDeWRSZXhIZkNHUF93aUN6LXpqTDRvTG9DS2szTFgzTXNvbU9GWUR4ZWFfY1JWQjRoZHRWZFBXQVZtS3U0U3RvbzMwRm9RNng3dFgyUS1sRDA2NXRqVEp0VEpYblg0eXIxa014UkdDYl9hdnJiVUE?oc=5",
-      "pubDate": "Tue, 29 Dec 2026 15:13:12 GMT"
-    },
     {
       "type": "leeuwarden",
       "label": "de Stentor",
@@ -24,10 +10,10 @@
     },
     {
       "type": "leeuwarden",
-      "label": "RTV Oost",
-      "title": "Treinverkeer tussen Zwolle en Leeuwarden ligt voorlopig stil",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOU1BOeGFMVEJhUTBycU1JNnlISjZ6WVVhWmpCaWhqSmc5NFhXZFJCOHBRVHZ6N29FSXFmQUo4Z1BPWVItQ1JoZWJxeUtkeEJvdlBKSmRpLUpVX3hoXy03Qmh6TVFIOTgtaGlvRVlyb2l6Qk5xQXZ6a25rb1RfdUtYdkpaZDM0bHlyWXRsMGhOQkFNZ3VjVmFVaVp5TQ?oc=5",
-      "pubDate": "Mon, 28 Dec 2026 16:09:53 GMT"
+      "label": "AD.nl",
+      "title": "Geen treinen tussen Meppel en Leeuwarden na aanrijding",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOYkNqYzBKMmh6a1pMNWpJSmM5elVFU1E0Z1g0X05pcFM3ZlJ2Q0RaZFBFc0FIekRpcENqWUJuN0MwWGFQS3hfMUtpdG9MLXZhaDNjUk43SG95bmw2aXl1WFhoQWZwNkFFNzJ4TDhqNGJuSnJkQVZuc0JoOFR6VXlDZGpDbjBjOURBRVZxNnBXWW1ocG8?oc=5",
+      "pubDate": "Mon, 28 Dec 2026 15:44:00 GMT"
     },
     {
       "type": "leeuwarden",
@@ -39,23 +25,30 @@
     {
       "type": "leeuwarden",
       "label": "AD.nl",
+      "title": "Flinke schade bij kop-staartbotsing tussen twee auto's op Newtonlaan in Leeuwarden",
+      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNOXlNOTJoc0liSHBfbDJRUmRLNHliM0x2NUtoWDhldzdtY0l4TjVfWUFlNFh4SkR6NmJNVWRzdUxWVGhENmw2LUVXYnZvSS1DT0JJQ0R5SzVScDlNV3JGU2ZWRUdxSG1qc1dwUGtlU045Y2JPMU1yZkljc1RzSlhRcDlmYmxtSWNhbGYyNjBXU0x1YmxTaV9tZjF0dzQ2RGZfbnFTN1pqa0EtdVpYX19MNlpaOHMzYVMwVWRPMTVwNi1jV3piWGp4NmZEZw?oc=5",
+      "pubDate": "Mon, 28 Dec 2026 12:09:07 GMT"
+    },
+    {
+      "type": "leeuwarden",
+      "label": "AD.nl",
       "title": "Auto volledig uitgebrand op parkeerterrein aan Roazendaal in Leeuwarden",
       "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOTnMxZXpLUW44VkM2VTBFYmdqVFZ0ZmlfV1ZqSzRad2syeHZEQVpiY2ZsaV82WXFnaUtiQV9Uc3NrcUhiQm42REtKNXlqNEszcVRBeDBvSFVWRUtodGhQcFgxQmZpVkJzaWFwaC01OHl2NzJZc1pobnRESTFxVTFLM0FMZUZNV0dXNDJKUWZUYTRzWTRpdkhxYjkwaUYzLXRhR2RnQXFHRG1zaGVWZTduWm4yUnZnS3IxMDF2N1hB?oc=5",
       "pubDate": "Tue, 29 Dec 2026 08:15:23 GMT"
     },
     {
       "type": "leeuwarden",
-      "label": "Omrop Fryslân",
-      "title": "Auto brandt volledig uit op parkeerterrein buiten Leeuwarden",
-      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQeU9TYmdpeDRYWVZzSHU0ZWtPNnhxQkVXZ012THc1dnRTd1p4b0NNN1ZmRlJrVy0ySlZrOHpabzRseW5FNl9nZ2I1cWFPQ29ZMHBUX2JuUUNGcDdWU0N3M2VmSTBqb1gwXzZmNUpoYzFMZnQ5UWJjcnRzcE55Um5HemI0OE1GUHRtc3FkRWtXTmVCb3duTHFmazdOSEZ3czJtd1JxSXBXN2lxN2c?oc=5",
-      "pubDate": "Tue, 29 Dec 2026 12:24:13 GMT"
+      "label": "bnnvara",
+      "title": "Ook de buren van vliegbasis Leeuwarden verdienen bescherming",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQYk5YcTdKQ3BKeC1ycVBtZW1ScGdpYk16VjEwamZBMFREYS1oQ1hwWkxDeWRSZXhIZkNHUF93aUN6LXpqTDRvTG9DS2szTFgzTXNvbU9GWUR4ZWFfY1JWQjRoZHRWZFBXQVZtS3U0U3RvbzMwRm9RNng3dFgyUS1sRDA2NXRqVEp0VEpYblg0eXIxa014UkdDYl9hdnJiVUE?oc=5",
+      "pubDate": "Tue, 29 Dec 2026 15:12:47 GMT"
     },
     {
       "type": "leeuwarden",
-      "label": "WâldNet",
-      "title": "Auto uitgebrand in Groene Ster bij Leeuwarden",
-      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQWDFRWGFQS0tXR2RZc3dwLUYzRVZMY1FWMWtydmc5bzl5ZlJiYXFqQVdJb2ptMUt2ODcwMGFYM2w3dnZjbU81SHRqTjVlWWFLNnUxeG9SMHdjMXFoTDRLUmg4ejZJQlQzVDBaNWllV0U1ZllNSkNMekRDRloza0ktbThDYlhfMm9zRVJVMmQ2OXZCalk?oc=5",
-      "pubDate": "Tue, 29 Dec 2026 08:32:18 GMT"
+      "label": "Omrop Fryslân",
+      "title": "Conifeer in brand in Gorredijk | Auto brandt volledig uit op parkeerterrein buiten Leeuwarden",
+      "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNWkZteFR4SG5FcE9Ubk5CVDctb2RWR0lOdzFuNlNxSVFKN3ByU2ZObnlnUmtjNGE1M2c5T2NNU2NRbC1ydHdIQ3NNaC1ZV2h1RnNERlFEd2tBUV9PQmdBOV9nQ2VHd2t5TVZaWGlYbHhjY0JTNG45MVNDUmd2S1A4VFpvY3lHemU1MzVDNmZGa1JmTjltaEJhNXFOZkM3RzkzMFRsYXh0UWhkcTExWDhVc2dGX0poRTBCYXI1Tmh5ckVZVHhXMnZnTl9vajdxczJDcGJ4eQ?oc=5",
+      "pubDate": "Tue, 29 Dec 2026 18:19:53 GMT"
     },
     {
       "type": "leeuwarden",
@@ -66,6 +59,13 @@
     },
     {
       "type": "leeuwarden",
+      "label": "RTV Oost",
+      "title": "Treinverkeer tussen Zwolle en Leeuwarden ligt voorlopig stil",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOU1BOeGFMVEJhUTBycU1JNnlISjZ6WVVhWmpCaWhqSmc5NFhXZFJCOHBRVHZ6N29FSXFmQUo4Z1BPWVItQ1JoZWJxeUtkeEJvdlBKSmRpLUpVX3hoXy03Qmh6TVFIOTgtaGlvRVlyb2l6Qk5xQXZ6a25rb1RfdUtYdkpaZDM0bHlyWXRsMGhOQkFNZ3VjVmFVaVp5TQ?oc=5",
+      "pubDate": "Mon, 28 Dec 2026 16:12:45 GMT"
+    },
+    {
+      "type": "leeuwarden",
       "label": "Friesch Dagblad",
       "title": "Leeuwarden groeit, Súdwest-Fryslân krimpt: inwonertal in 2026",
       "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNSnNfWnVmN3JpeTBRUmtpTU9yckpKaU90emxyY2ZtNUxqcU1SX1ZEbGdQSkhSSDROSjBzVDJUcXhnR2V4M09qeS1sRGZja0J1SWFjbDRnalNxVmFoaFFhZGZrZUg4cnhQUjNqVHBlZ2ZCbktqWDk5M2Uwb0J6aFY0SWJsM05ramRILWNkM0dvTGlzUGxEQ1NuNS03ajM1djIt?oc=5",
@@ -73,17 +73,17 @@
     },
     {
       "type": "leeuwarden",
+      "label": "Voetbal International",
+      "title": "Ook Villarreal meldt zich in Leeuwarden voor Hamache",
+      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNRjBZRkpmSGlwQVl0djA0UU40Z0x4S1R2Ri1vOXBZM3o0bUxla0V0VHl1RDgxUm5mcHNoS0pjRGVWY01MeXlXRGc4WlgtalRHWlo0cHlZek1EVzc0VWU5Vm9DVEs3Rnc1NXRpRGg1VzZrc2d4N1hOcVptNnpfenZnWGtIWQ?oc=5",
+      "pubDate": "Sat, 26 Dec 2026 12:10:38 GMT"
+    },
+    {
+      "type": "leeuwarden",
       "label": "Transport Online",
       "title": "Vrachtwagen verliest grote hoeveelheid steigermateriaal in Leeuwarden",
       "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQZF9ZeHdQZG51R2hKZE9ZNzBmMnAtT2stQklVeW9vUUxMVHA3bC03SVhqOElTV2d6a0ZpT1IzMzZtdnoxdVNKcFg0MHM2T3ZZSDZ5ZGh2eGlSdXV4cGxlYVFQdUphNEhnbmZtZWhIOUdKdnhKVFA1TnZIb0JTN1RveGxwdEYtdnVSTVZiZEpLR1c2Y2V0STlFZ0xBa3FSTXltUHFmdVhnQlZaTEtsN3c?oc=5",
       "pubDate": "Tue, 29 Dec 2026 11:16:40 GMT"
-    },
-    {
-      "type": "leeuwarden",
-      "label": "Tubantia",
-      "title": "Geen treinen tussen Meppel en Leeuwarden na aanrijding",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPc2ZSNHo3VU1TdHlSZ1NnVGVvamlhcV81Znpxdm9aR0s1NEQxbThPOTlNN3AyX0hYNUFnZDV1QXZuU0s4aktiWnJ6cm4yOXRNa1ZtZmJHY0RCWjNpZTR5eVBNV0NVZjNkMzlWZ3p2dmJTRFhla2p4ZUJNSmNvQjJwMFRSN1QzMk1BTjdwWWJaazUwd2hpWEQzY3VGSQ?oc=5",
-      "pubDate": "Mon, 28 Dec 2026 15:44:08 GMT"
     }
   ]
 }
