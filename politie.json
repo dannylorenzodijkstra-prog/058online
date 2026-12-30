@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-12-30T11:38:58.494Z",
+  "updatedAt": "2026-12-30T19:13:21.186Z",
   "items": [
+    {
+      "type": "gezocht",
+      "label": "Gezocht",
+      "title": "Jirnsum - Getuigen gezocht van afsteken vuurwerk in een discotheek in Jirnsum",
+      "summary": "We doen onderzoek naar het afsteken van vuurwerk in een toilet in een discotheek aan de Grousterdyk in Jirnsum. Dit gebeurde in de nacht van zaterdag 28 november op zondag 29 no...",
+      "link": "https://www.politie.nl/gezocht/getuigenoproep/2026/december/getuigen-gezocht-van-afsteken-vuurwerk-in-een-discotheek-in-jirnsum",
+      "pubDate": "Wed, 30 Dec 2026 15:26:00 GMT",
+      "ts": 1798644360000
+    },
     {
       "type": "gezocht",
       "label": "Gezocht",
@@ -171,15 +180,6 @@
       "link": "https://www.politie.nl/gezocht/opsporingsbericht/2026/mei/01-oplichting-diefstal-steenwijkerweg-wolvega",
       "pubDate": "Wed, 05 Aug 2026 09:30:00 GMT",
       "ts": 1785922200000
-    },
-    {
-      "type": "gezocht",
-      "label": "Gezocht",
-      "title": "Drachten - Diefstal met geweld - Reidingpark - Drachten",
-      "summary": "In het centrum van Drachten vond in de nacht van 4 op 5 juli tussen 02.30 en 05.00 uur een diefstal met geweld plaats. We zoeken getuigen, waaronder een man en vrouw die rond 03...",
-      "link": "https://www.politie.nl/gezocht/getuigenoproep/2026/juli/01-diefstal-met-geweld---reidingpark---drachten",
-      "pubDate": "Wed, 05 Aug 2026 07:00:00 GMT",
-      "ts": 1785913200000
     }
   ]
 }
