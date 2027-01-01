@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2027-01-01T12:21:07.301Z",
+  "updatedAt": "2027-01-01T20:43:13.185Z",
   "items": [
+    {
+      "type": "nieuws",
+      "label": "Nieuws",
+      "title": "Ameland - Vrouw door misdrijf om het leven gekomen op Ameland, partner als verdachte aangehouden",
+      "summary": "Vanochtend is er een overleden vrouw aangetroffen in een vakantiewoning op Ameland. De politie gaat uit van een misdrijf en heeft haar partner aangehouden op verdenking van betr...",
+      "link": "https://www.politie.nl/nieuws/2027/januari/1/vrouw-door-misdrijf-om-het-leven-gekomen-op-ameland-partner-als-verdachte-aangehouden",
+      "pubDate": "Fri, 01 Jan 2027 14:43:00 GMT",
+      "ts": 1798814580000
+    },
     {
       "type": "nieuws",
       "label": "Nieuws",
@@ -171,15 +180,6 @@
       "link": "https://www.politie.nl/nieuws/2026/september/4/01-voetganger-ernstig-gewond-bij-aanrijding-met-politieauto-in-drachten.html",
       "pubDate": "Fri, 04 Sep 2026 13:33:00 GMT",
       "ts": 1788528780000
-    },
-    {
-      "type": "nieuws",
-      "label": "Nieuws",
-      "title": "Sneek - Aanhoudingen in onderzoek naar mogelijk geweldsincident in Sneek",
-      "summary": "De politie heeft in de afgelopen dagen drie aanhoudingen verricht voor een mogelijk geweldsincident op maandag 24 augustus in Sneek. Een 32-jarige man uit Sneek raakte ernstig g...",
-      "link": "https://www.politie.nl/nieuws/2026/september/1/01-aanhoudingen-in-onderzoek-naar-mogelijk-geweldsincident-in-sneek.html",
-      "pubDate": "Tue, 01 Sep 2026 10:04:00 GMT",
-      "ts": 1788257040000
     }
   ]
 }
