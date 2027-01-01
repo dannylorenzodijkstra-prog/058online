@@ -1,6 +1,24 @@
 {
-  "updatedAt": "2027-01-01T03:37:19.832Z",
+  "updatedAt": "2027-01-01T12:21:07.301Z",
   "items": [
+    {
+      "type": "nieuws",
+      "label": "Nieuws",
+      "title": "Drachten - ME-inzet aan ’t Swin in Drachten tijdens de jaarwisseling",
+      "summary": "Aan ’t Swin in Drachten is tijdens de jaarwisseling de ME ingezet. Dit gebeurde in de nacht van donderdag 31 december 2026 op vrijdag 1 januari 2027, nadat er sprake was van ong...",
+      "link": "https://www.politie.nl/nieuws/2027/januari/1/01-me-inzet-aan-t-swin-in-drachten-tijdens-de-jaarwisseling",
+      "pubDate": "Fri, 01 Jan 2027 08:07:00 GMT",
+      "ts": 1798790820000
+    },
+    {
+      "type": "nieuws",
+      "label": "Nieuws",
+      "title": "Kollumerzwaag - Agenten bekogeld met vuurwerk in Kollumerzwaag",
+      "summary": "In Kollumerzwaag is op oudejaarsavond de Mobiele Eenheid ingezet. Dit gebeurde nadat er zwaar vuurwerk richting agenten werd afgestoken. Eén persoon is aangehouden.",
+      "link": "https://www.politie.nl/nieuws/2027/januari/1/agenten-bekogeld-met-vuurwerk-in-kollumerzwaag",
+      "pubDate": "Fri, 01 Jan 2027 07:22:00 GMT",
+      "ts": 1798788120000
+    },
     {
       "type": "gezocht",
       "label": "Gezocht",
@@ -162,24 +180,6 @@
       "link": "https://www.politie.nl/nieuws/2026/september/1/01-aanhoudingen-in-onderzoek-naar-mogelijk-geweldsincident-in-sneek.html",
       "pubDate": "Tue, 01 Sep 2026 10:04:00 GMT",
       "ts": 1788257040000
-    },
-    {
-      "type": "gezocht",
-      "label": "Gezocht",
-      "title": "Leeuwarden - Eigenaar sieraden gezocht - Leeuwarden",
-      "summary": "Herkent u (één van) deze sieraden? In juli zijn er tijdens een controle bij een juwelierszaak in Leeuwarden diverse waardevolle goederen aangetroffen. De politie vermoedt dat de...",
-      "link": "https://www.politie.nl/gezocht/eigenaar-gezocht/2026/augustus/01-eigenaar-sieraden-gezocht-leeuwarden",
-      "pubDate": "Tue, 18 Aug 2026 14:43:00 GMT",
-      "ts": 1787064180000
-    },
-    {
-      "type": "gezocht",
-      "label": "Gezocht",
-      "title": "Wolvega - Oplichting/diefstal – Steenwijkerweg – Wolvega",
-      "summary": "Herken jij deze verdachte? Hij wordt verdacht van het stelen van sieraden van een oudere vrouw aan de Steenwijkerweg in Wolvega op maandag 18 mei. Meld het bij de politie via 08...",
-      "link": "https://www.politie.nl/gezocht/opsporingsbericht/2026/mei/01-oplichting-diefstal-steenwijkerweg-wolvega",
-      "pubDate": "Wed, 05 Aug 2026 09:30:00 GMT",
-      "ts": 1785922200000
     }
   ]
 }
