@@ -1,27 +1,6 @@
 {
-  "updatedAt": "2027-01-01T02:35:37.506441+00:00",
+  "updatedAt": "2027-01-01T12:30:00.578020+00:00",
   "items": [
-    {
-      "type": "leeuwarden",
-      "label": "de Stentor",
-      "title": "Treinen tussen Meppel en Leeuwarden rijden weer na afwikkeling van incident",
-      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNRkVtVW0zYkp2OU56MUZNeEkxUzR0ZUQzUmgxWVVDcExOQm45c0FYYVpEekNGbVkxZ2FuclFSSXQ4SmxvamN6VkN5RDlBaDNtSDFsYkp5cTlQMHVkMTlEYXAxR2FxS0hQTUtpb1ZJRFNnVVR2V3MtU2p0TmdvTEg0VE5fLVpva1Itb01GanB2RjRVc0ZzRDNkWmRjYTktQjNpTjQ1QWpCbUxydUdxYU9QMkFqOXlSTjda?oc=5",
-      "pubDate": "Mon, 28 Dec 2026 15:44:00 GMT"
-    },
-    {
-      "type": "leeuwarden",
-      "label": "RTV Oost",
-      "title": "Treinverkeer tussen Zwolle en Leeuwarden ligt voorlopig stil",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOU1BOeGFMVEJhUTBycU1JNnlISjZ6WVVhWmpCaWhqSmc5NFhXZFJCOHBRVHZ6N29FSXFmQUo4Z1BPWVItQ1JoZWJxeUtkeEJvdlBKSmRpLUpVX3hoXy03Qmh6TVFIOTgtaGlvRVlyb2l6Qk5xQXZ6a25rb1RfdUtYdkpaZDM0bHlyWXRsMGhOQkFNZ3VjVmFVaVp5TQ?oc=5",
-      "pubDate": "Mon, 28 Dec 2026 16:12:45 GMT"
-    },
-    {
-      "type": "leeuwarden",
-      "label": "OOG Groningen",
-      "title": "Treinverkeer tussen Leeuwarden en Groningen Europapark hervat na storing",
-      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNX0l3MmtLbG1BbDZ5ellZcjVTMzBFUmRLMEotU2xzUHN4OEM3dWlyWUZGVEZTTDluNi1jU1dQRjdReENkYkZDNGZuUjlGZUtkOXFBdS1BazFkY3piUm5qRWhlRklJQ1ZVMXpNNWdJWlBta05aSnluNTcwY3V0SVFXRXVxSWxwRU04ZEVuNGJCRjVPMjFSRjBzQUpWNkJrYlh4T2wzWA?oc=5",
-      "pubDate": "Tue, 29 Dec 2026 20:30:00 GMT"
-    },
     {
       "type": "leeuwarden",
       "label": "AD.nl",
@@ -31,10 +10,10 @@
     },
     {
       "type": "leeuwarden",
-      "label": "Leeuwarder Courant",
-      "title": "ME aanwezig in Leeuwarden na bekogeling brandweer en zwaar illegaal vuurwerk afgestoken in Drachten",
-      "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOYUFkRmdHdG9zc3F0T19keUhxSWxJb1dtLU5KQ2dBYTdteDd4V0JTazVoR1NNOHEwY2pTZjRVTEpJcVBfU3dYY2hQYUp3RmtwNlJWMDVOVzVUeDNfSnBqeEdkeG5NTUZnWVY0Y2p1WTQ3RjNMQ0Z2Z25fWEp6SHYzM2o4cWpvSHRxQmVYbXNJOXFGS29rVWdIZXB3RFVqdkFvMk45T0FWa1VyN1VlNURBbUFVcFBnRERKeVB5TG9RUlpMMk1aSmdaRWdubFB6YnNhdHdoWjZxMWNmU1FlbHQzWW9R?oc=5",
-      "pubDate": "Thu, 31 Dec 2026 20:37:34 GMT"
+      "label": "Omrop Fryslân",
+      "title": "Minder vuurwerkslachtoffers in Leeuwarden en Heerenveen, meer drukte in Nij Smellinghe",
+      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQVVlZQmM5Y2JtMnRPRW41WTlGeHpZeFNuVWJ0WTRHQVNrdjU3REFuVzU1N3poMTdxdGJpVEVMakwtekRTQ0tSS0JyWnYyX0h6NUlZeUtudHVkdjk5UENRUXZGUnlQei1VdlVQUDhramZWZm5DcjcyLVZNQ01FZTBtVThuYnlBV2drUm5VZzFzaEJtTE5tQ3Y0NGpoNGpkZDN4Q1lkaElJTEtDYm8tMFMzaTFuRjJ6OXRXbWpOa0VhVDhoakhtWlNxTEw5eUQ?oc=5",
+      "pubDate": "Fri, 01 Jan 2027 07:33:44 GMT"
     },
     {
       "type": "leeuwarden",
@@ -45,17 +24,24 @@
     },
     {
       "type": "leeuwarden",
+      "label": "RTV NOF",
+      "title": "Vijftien vuurwerkslachtoffers in ziekenhuizen Leeuwarden en Drachten",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPX3FCdnBVUHZCZUJ2M1pfQlB0UF9Od1I1bzBtUW1TT3pmV0FlX1oyOWlib0pVcTNVYXpLXzdPZThQRmZGazk4NHNJWUdZVFpoNzJFODMtRWpySUtkQkNPWFZTUVJpSm9XWVZ3bVk0MEFTdVdtdFNrYnBtZHlpNHctVWRMbmFGQlZKRm0tc2RSdGlfX2pjVmdkbUlFVWtLZjg?oc=5",
+      "pubDate": "Fri, 01 Jan 2027 08:16:42 GMT"
+    },
+    {
+      "type": "leeuwarden",
+      "label": "Friesch Dagblad",
+      "title": "Studenten brengen met Ontbijtfiets koffie en broodjes bij dakloze mensen in Leeuwarden",
+      "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQbE1qMngzVFU5by12QmxRSkZSZ190djNsWFM2Ny1ucTl3REpfMDIxdTJQWjlkODR5OE84S0NIZWV5cmtHZUhVWlZzeGIxLURQZ3R3NW5EUnJTaXEyazRlMG1TTFQ3eHZnR2ZxTFNEOWxaSTBFaFFrYThzU2dzY3dkb1A4M0FKLTJmUW9RWEl5MDV1LS1qZVNZdVdzdzJtWG8zeUpFNjNrWVZqVnl5cFpILXdGOFh1TGFrcVA0ZFVYYU9sZk43cDBvSkZzRWlicDNPYUln?oc=5",
+      "pubDate": "Fri, 01 Jan 2027 06:58:07 GMT"
+    },
+    {
+      "type": "leeuwarden",
       "label": "Alarmeringen.nl",
       "title": "Voertuigbrand op Zuiderplein in Leeuwarden",
       "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQbzNfbWtqOWplRkl4bDB5V1p4UGQ3U1cyV0ZKc1ZNSW5iUS1lUEFLbVExVExLcjVISmdtRFNYeXlfZzFXajZscW4zdzlyV3ZUMkstUURNak9fWFN3Zk8zYlVkdS1raGdDM2NTYndvRTd0cHFRNlFLUVVkVm1Sa095cFNZenUxRHV6amFKX3kzYTZhUXhOVWtpdkdhdUhlM1ZFZ29iazJ3SS1SVUE?oc=5",
       "pubDate": "Thu, 31 Dec 2026 17:40:37 GMT"
-    },
-    {
-      "type": "leeuwarden",
-      "label": "RBNieuws.nl",
-      "title": "Ernstig gewonde bij geweldsincident in Leeuwarden tijdens nieuwjaarsnacht",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOLV8yX194bG1KaVBFYzk0YjhzNnNqaHBveG1tdVptTERBVk5reUtQRTEtT1pfYmZ2MmtWMF8tOGhBSUhSNjl1MGpzQUVjWHUyMUNXVkFsTlM2bVROS0pJanllVXl5c3pVemhCcURKTUVlcjFfaWc4a0RRNGtYSTJxOW5pNmxGNXhMRFdNQzNSWEZWcnBaN0lQQmR3?oc=5",
-      "pubDate": "Fri, 01 Jan 2027 00:49:35 GMT"
     },
     {
       "type": "leeuwarden",
@@ -66,24 +52,38 @@
     },
     {
       "type": "leeuwarden",
-      "label": "112Fryslan",
-      "title": "Bestelbus beschadigd door brand in Leeuwarden",
-      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5pcHlqN2tnTTY3X0NMZWpIdVdTeml4ai10aFRBYko0THJFckUxeXBxVnBjcW1VdTlPOXVBTVlYcF9tNDlxRUlveDRRNWRBbnczUng3WVF0VHd6bkxHZFlaZjVkc0dvOVJBMVVHcmNRVjBZQTRuOHpN?oc=5",
-      "pubDate": "Thu, 31 Dec 2026 18:01:39 GMT"
+      "label": "OOG Groningen",
+      "title": "Treinverkeer tussen Leeuwarden en Groningen Europapark hervat na storing",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNX0l3MmtLbG1BbDZ5ellZcjVTMzBFUmRLMEotU2xzUHN4OEM3dWlyWUZGVEZTTDluNi1jU1dQRjdReENkYkZDNGZuUjlGZUtkOXFBdS1BazFkY3piUm5qRWhlRklJQ1ZVMXpNNWdJWlBta05aSnluNTcwY3V0SVFXRXVxSWxwRU04ZEVuNGJCRjVPMjFSRjBzQUpWNkJrYlh4T2wzWA?oc=5",
+      "pubDate": "Tue, 29 Dec 2026 20:30:00 GMT"
     },
     {
       "type": "leeuwarden",
       "label": "Hardnieuws",
-      "title": "Brandweer snel klaar bij binnenbrand in appartement, Pieter Sipmawei in Leeuwarden",
-      "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQU2RMS2NEQ0Z6N2YtaTBlaDB0V3NEWWJZRm5YeVZPdlJ6enl0WUhCMDhNblFKbmlNOFNxelM0anRzMHlGc21MVlNhY1I4UUJ6TXdaUVU0UG1ZcHkxNm9wZVRvZVM3dERPaUM4d1BvMVlVX081Yl8wSXFLb0h6b3o5d01ZVmlwUU1FanBGY20yZnZXbFFhaVU0SGd6T1l6QVQzWGJlVkJ1YUtTbGNBdU5FUTN3cUZCVVRvRHdZNERQbVZyLUdBUUdkdTJwYWtyNTNPNGc?oc=5",
-      "pubDate": "Thu, 31 Dec 2026 17:40:00 GMT"
+      "title": "Aanhouding en zwaargewonde bij geweldsincident, Corellistraat in Leeuwarden",
+      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNbkVvc29qQ2xBNjNkR1NWWXAzenU2WThEOUJNcG1NRFRQQzYzZ2Z6QndtakF2WHNNZEdRNWxRX1BNVmdkcktqXzVNcTRDcXBaR1d4c0xaRF9kNkFsRGRtcDhUV2FpSTBQZUtkdzhwR3RhVHN5eVkzelM5Q2pLVDRxR1ZfYjJMb0pRTHBHSF9MOHZQMWVqTmZZTnI5X1I1R1JvNzhHWlltaE9WNDJhdXVCY0d1NlI4U0ZYSzNzVU5VdXB4NEpibVVxOQ?oc=5",
+      "pubDate": "Fri, 01 Jan 2027 00:10:00 GMT"
     },
     {
       "type": "leeuwarden",
-      "label": "WâldNet",
-      "title": "Fotonieuws: Auto uitgebrand in Groene Ster bij Leeuwarden",
-      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxONlJjQlZ2RnBpSVdIS3p3MTh0Q2FNQW54MW9nemtiZE9wM1JOa1VDN2lFdGRaWkt6WnV2SE56eFN1aUxraFRjTTZ3WkhvbklIcUlQeTVqRmRLOWx1UWxDQVJlUkVmT1h6cXItNUF0NE5DR1p0YUZvUC1wem40N1NQOXpzZ0tQUGV4OE1ERUxzX3hHUU5YajZ0OA?oc=5",
-      "pubDate": "Tue, 29 Dec 2026 09:38:19 GMT"
+      "label": "112Fryslan",
+      "title": "Auto in lichterlaaie in Vrijheidswijk Leeuwarden",
+      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1yNEdIVVhvU2lsMVNER2dIbC1hTmw4aTI0eXFMeVZxOTJKdnA0TzdwN2ExM05ELXJsNTd5aVJ6dVVoU1BJRlZxRkpwU19mM25HZElpM2xSUUJ5VnJmYzJJOFNxanhLOFdXdFp6dGtkUUd2WVBoQ2hYVUlJdw?oc=5",
+      "pubDate": "Fri, 01 Jan 2027 01:27:14 GMT"
+    },
+    {
+      "type": "leeuwarden",
+      "label": "AD.nl",
+      "title": "Mobiele Eenheid ingezet nadat brandweer wordt bekogeld in Leeuwarden",
+      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQZVdpeEN1Q3hBVG1JOUV3ZDJOcmFhZ3N1aE81aEFaZGJHeXNid2VadHIxQkI2SmZ6a0pOdkI3X3paYXpNZzljaTBMTFFhSk9VOGkzcnpwaHkwQU5BR1IwTjFxbWMydU44WDh1bU5sdm1ZVzN1N1Z6LUxFQ0M1WUNRMUJ2T3FYbTJrallCTzA1N2t0YmdBTHJ2ZHpFV29YelZ1NjBXeWZudFdBU0tWaFRkV2Ezb20tR1hFUnc?oc=5",
+      "pubDate": "Thu, 31 Dec 2026 19:17:54 GMT"
+    },
+    {
+      "type": "leeuwarden",
+      "label": "AD.nl",
+      "title": "Donderdag 1 woninginbraak in Leeuwarden",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOYlRnRTJVMS1xZ184TVg2c05XbHRXd2Rad1ZkaFZIdnJrZExtOXpoZmNiZWV5NXFFS2w1OGYyRWstWEFBMVlIc19JcGplX3hDTFRWT1I3YmVVNUs3RTZhWG9JQkM2ZlhUMzhabE9qWk9uSlVmVFltQVVHSWZqWExveXY1S3hBTGtDTDRMeXlDNUZ2WkE?oc=5",
+      "pubDate": "Fri, 01 Jan 2027 10:01:02 GMT"
     }
   ]
 }
